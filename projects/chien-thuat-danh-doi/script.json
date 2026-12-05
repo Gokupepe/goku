@@ -1,0 +1,204 @@
+{
+  "slug": "chien-thuat-danh-doi",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+12%",
+  "pitch": "+2Hz",
+  "tag": "CHIẾN THUẬT ĐÁNH ĐÔI",
+  "brand": "ACM TUẤN QUANG",
+  "players": {
+    "#uF": [
+      3.3,
+      8.0
+    ],
+    "#uB": [
+      2.4,
+      11.8
+    ],
+    "#o1": [
+      2.0,
+      1.6
+    ],
+    "#o2": [
+      3.6,
+      4.6
+    ],
+    "#sh": [
+      2.4,
+      11.8
+    ]
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "label": "",
+      "vo": "Đồng đội vừa lốp cầu cao, sao bạn vẫn đứng trên lưới?",
+      "html": "<div class='hl'><div class='l1'>Đồng đội vừa lốp cầu...</div><div class='l2 ' data-word='sao' data-anim='pop'>Sao bạn vẫn ở đây?</div></div>",
+      "plane": "<line data-word='lốp' data-anim='fade' x1='300' y1='1475' x2='250' y2='200' stroke='#f4f1ec' stroke-width='10' stroke-linecap='round' stroke-dasharray='22 18'/><ellipse data-word='lưới' data-anim='pop' cx='412' cy='1000' rx='95' ry='95' fill='none' stroke='#ffd23f' stroke-width='10'/>",
+      "moves": [
+        [
+          "lốp",
+          "#sh",
+          2.0,
+          1.4,
+          1.1,
+          0,
+          "lift"
+        ],
+        [
+          "cao",
+          "#o1",
+          2.0,
+          1.4,
+          0.6
+        ]
+      ]
+    },
+    {
+      "id": "danger",
+      "label": "",
+      "gray": true,
+      "vo": "Quả lốp cao đó cho đối thủ cơ hội đập cầu. Một mình đồng đội phải gánh cả nửa sân sau.",
+      "html": "<div class='hl'><div class='l1'>Một người</div><div class='l2 bad' data-word='gánh' data-anim='pop'>Gánh quá nhiều</div></div>",
+      "plane": "<rect data-word='nửa' data-anim='fade' x='381' y='1088' width='381' height='588' fill='url(#hatch)' stroke='#ff4d5e' stroke-width='6'/><line class='dl' data-word='đập' data-anim='draw' x1='250' y1='200' x2='612' y2='1538' stroke='#ff4d5e' stroke-width='12' stroke-linecap='round'/><polygon data-word='đập' data-anim='fade' points='612,1538 623,1493 581,1504' fill='#ff4d5e'/>",
+      "moves": [
+        [
+          "đập",
+          "#sh",
+          4.9,
+          12.3,
+          0.35
+        ],
+        [
+          "gánh",
+          "#uB",
+          3.2,
+          12.2,
+          0.6
+        ]
+      ]
+    },
+    {
+      "id": "rewind",
+      "label": "",
+      "vo": "Tua lại nào.",
+      "html": "<div class='hl'><div class='l1'>Tua lại</div></div>",
+      "moves": [
+        [
+          "@0",
+          "#sh",
+          2.4,
+          11.8,
+          0.5
+        ],
+        [
+          "@0",
+          "#uB",
+          2.4,
+          11.8,
+          0.5
+        ],
+        [
+          "@0",
+          "#o1",
+          2.0,
+          1.6,
+          0.5
+        ]
+      ]
+    },
+    {
+      "id": "fix",
+      "label": "",
+      "vo": "Đồng đội lốp cao phòng thủ? Lùi ngay về, dàn hàng ngang hai bên.",
+      "html": "<div class='hl'><div class='l1'>Lốp cao phòng thủ?</div><div class='l2 ok' data-word='ngang' data-anim='pop'>Dàn hàng ngang</div></div>",
+      "plane": "<line data-word='lốp' data-anim='fade' x1='300' y1='1475' x2='250' y2='200' stroke='#f4f1ec' stroke-width='10' stroke-linecap='round' stroke-dasharray='22 18'/><line class='dl' data-word='Lùi' data-anim='draw' x1='412' y1='1000' x2='562' y2='1288' stroke='#ff7a1a' stroke-width='12' stroke-linecap='round'/><polygon data-word='Lùi' data-anim='fade' points='562,1288 563,1242 524,1262' fill='#ff7a1a'/><line class='dl' data-word='ngang' data-anim='draw' x1='300' y1='1475' x2='200' y2='1288' stroke='#ff7a1a' stroke-width='12' stroke-linecap='round'/><polygon data-word='ngang' data-anim='fade' points='200,1288 200,1333 238,1313' fill='#ff7a1a'/><line data-word='bên' data-anim='fade' x1='200' y1='1288' x2='562' y2='1288' stroke='#ff7a1a' stroke-width='10' stroke-linecap='round' stroke-dasharray='22 18'/>",
+      "moves": [
+        [
+          "lốp",
+          "#sh",
+          2.0,
+          1.4,
+          1.1,
+          0,
+          "lift"
+        ],
+        [
+          "cao",
+          "#o1",
+          2.0,
+          1.4,
+          0.6
+        ],
+        [
+          "Lùi",
+          "#uF",
+          4.5,
+          10.3,
+          0.8
+        ],
+        [
+          "ngang",
+          "#uB",
+          1.6,
+          10.3,
+          0.7
+        ]
+      ]
+    },
+    {
+      "id": "ready",
+      "label": "",
+      "vo": "Giơ vợt sẵn sàng, đối thủ đập là đỡ được ngay.",
+      "html": "<div class='hl'><div class='l2 ok' data-word='Giơ' data-anim='pop'>Giơ vợt sẵn sàng</div></div>",
+      "plane": "<line class='dl' data-word='đập' data-anim='draw' x1='250' y1='175' x2='550' y2='1250' stroke='#ff4d5e' stroke-width='12' stroke-linecap='round'/><polygon data-word='đập' data-anim='fade' points='550,1250 560,1205 518,1217' fill='#ff4d5e'/><line class='dl' data-word='đỡ' data-anim='draw' x1='550' y1='1250' x2='425' y2='525' stroke='#ff7a1a' stroke-width='12' stroke-linecap='round'/><polygon data-word='đỡ' data-anim='fade' points='425,525 410,569 454,561' fill='#ff7a1a'/>",
+      "moves": [
+        [
+          "đập",
+          "#sh",
+          4.4,
+          10.0,
+          0.35
+        ],
+        [
+          "đỡ",
+          "#sh",
+          3.4,
+          4.2,
+          0.8,
+          0,
+          "lift"
+        ],
+        [
+          "đỡ",
+          "#o2",
+          3.4,
+          4.4,
+          0.6
+        ]
+      ]
+    },
+    {
+      "id": "rule",
+      "label": "",
+      "vo": "Nhớ nhé, đừng bao giờ để đồng đội phòng thủ một mình.",
+      "html": "<div class='hl'><div class='l1'>Đừng để đồng đội</div><div class='l2 ' data-word='một' data-anim='pop'>Thủ một mình</div></div>",
+      "plane": "<rect data-word='phòng' data-anim='fade' x='8' y='950' width='368' height='718' fill='rgba(255,122,26,0.18)' stroke='#ff7a1a' stroke-width='6'/><rect data-word='phòng' data-anim='fade' x='388' y='950' width='368' height='718' fill='rgba(255,122,26,0.18)' stroke='#ff7a1a' stroke-width='6'/>",
+      "moves": [
+        [
+          "Nhớ",
+          "#sh",
+          3.0,
+          2.0,
+          0.6
+        ]
+      ]
+    },
+    {
+      "id": "outro",
+      "label": "",
+      "tail": 1.0,
+      "vo": "Gửi ngay video này cho bạn đánh đôi của bạn, và theo dõi ACM Tuấn Quang để học thêm chiến thuật nhé!",
+      "html": "<div class='hl'><div class='l1'>Gửi ngay cho</div><div class='l2 ' data-word='đánh' data-anim='pop'>Bạn đánh đôi</div></div><div class='follow' data-word='theo' data-anim='pop'>THEO DÕI <b>ACM TUẤN QUANG</b></div>"
+    }
+  ]
+}
