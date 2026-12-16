@@ -5,6 +5,10 @@
   "pitch": "+2Hz",
   "tag": "CHIẾN THUẬT ĐÁNH ĐÔI",
   "brand": "ACM TUẤN QUANG",
+  "grid": {
+    "scene": "danger",
+    "word": "9"
+  },
   "players": {
     "#uF": [
       3.3,
@@ -57,21 +61,21 @@
       "id": "danger",
       "label": "",
       "gray": true,
-      "vo": "Quả lốp cao đó cho đối thủ cơ hội đập cầu. Một mình đồng đội phải gánh cả nửa sân sau.",
-      "html": "<div class='hl'><div class='l1'>Một người</div><div class='l2 bad' data-word='gánh' data-anim='pop'>Gánh quá nhiều</div></div>",
-      "plane": "<rect data-word='nửa' data-anim='fade' x='381' y='1088' width='381' height='588' fill='url(#hatch)' stroke='#ff4d5e' stroke-width='6'/><line class='dl' data-word='đập' data-anim='draw' x1='250' y1='200' x2='612' y2='1538' stroke='#ff4d5e' stroke-width='12' stroke-linecap='round'/><polygon data-word='đập' data-anim='fade' points='612,1538 623,1493 581,1504' fill='#ff4d5e'/>",
+      "vo": "Quả lốp đó cho đối thủ cơ hội đập. Chia nửa sân thành 9 ô sẽ thấy: bạn đứng lưới chỉ giữ 3 ô, đồng đội phải gánh 6 ô phía sau.",
+      "html": "<div class='hl'><div class='l1'>Lưới 9 ô: 1 người</div><div class='l2 bad' data-word='gánh' data-anim='pop'>Gánh 6 ô</div></div>",
+      "plane": "<line class='dl' data-word='đập' data-anim='draw' x1='250' y1='200' x2='638' y2='1550' stroke='#ff4d5e' stroke-width='12' stroke-linecap='round'/><polygon data-word='đập' data-anim='fade' points='638,1550 648,1505 605,1517' fill='#ff4d5e'/><rect data-word='3' data-anim='fade' x='6' y='844' width='750' height='269' fill='rgba(255,122,26,0.30)' stroke='#ff7a1a' stroke-width='6'/><rect data-word='6' data-anim='fade' x='6' y='1120' width='750' height='549' fill='url(#hatch)' stroke='#ff4d5e' stroke-width='6'/>",
       "moves": [
         [
           "đập",
           "#sh",
-          4.9,
-          12.3,
+          5.1,
+          12.4,
           0.35
         ],
         [
           "gánh",
           "#uB",
-          3.2,
+          3.4,
           12.2,
           0.6
         ]
@@ -144,6 +148,13 @@
           0.7
         ]
       ]
+    },
+    {
+      "id": "split",
+      "label": "",
+      "vo": "Giờ mỗi người giữ một bên, cột giữa chia đôi. Không ai phải gánh 6 ô nữa.",
+      "html": "<div class='hl'><div class='l1'>Mỗi người một bên</div><div class='l2 ok' data-word='Không' data-anim='pop'>Hết cảnh gánh 6 ô</div></div>",
+      "plane": "<rect data-word='một' data-anim='fade' x='6' y='844' width='372' height='825' fill='rgba(255,122,26,0.28)' stroke='#ff7a1a' stroke-width='6'/><rect data-word='bên' data-anim='fade' x='384' y='844' width='372' height='825' fill='rgba(255,210,63,0.22)' stroke='#ffd23f' stroke-width='6'/><line class='dl' data-word='chia' data-anim='draw' x1='381' y1='838' x2='381' y2='1675' stroke='#f4f1ec' stroke-width='12' stroke-linecap='round'/>"
     },
     {
       "id": "ready",

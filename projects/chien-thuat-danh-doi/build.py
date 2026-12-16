@@ -201,6 +201,10 @@ def main():
             events += pev
             plane.append(f"<g id='pl{i}' opacity='0'>{pf}</g>")
             anim.append(f"tl.set('#pl{i}',{{opacity:1}},{st});tl.set('#pl{i}',{{opacity:0}},{st+du:.3f});")
+        if cfg.get("grid", {}).get("scene") == s["id"]:
+            _, gev = resolve_words(f"<i data-word='{cfg['grid']['word']}'>", s["words"], st, "g")
+            anim.append(f"tl.fromTo('#grid',{{opacity:0}},{{opacity:1,duration:0.4,immediateRender:false}},{gev[0][2]});")
+            add(CACHE / "sfx_whoosh.wav", gev[0][2] - 0.1, 0.6)
         if s.get("gray"):
             anim.append(f"tl.fromTo('#stage',{{filter:'grayscale(0) brightness(1)'}},{{filter:'grayscale(1) brightness(0.8)',duration:0.25,immediateRender:false}},{st});")
             anim.append(f"tl.fromTo('#stage',{{filter:'grayscale(1) brightness(0.8)'}},{{filter:'grayscale(0) brightness(1)',duration:0.2,immediateRender:false}},{st+du-0.2:.3f});")
@@ -293,7 +297,18 @@ def court_svg():
             f"<rect x='-40' y='-40' width='{W+80:.0f}' height='{L+80:.0f}' rx='18' fill='#1b5a43'/>"
             f"<rect x='0' y='0' width='{W:.1f}' height='{L:.1f}' fill='#21704f'/>"
             f"<g stroke='#e9efe9' stroke-width='7' fill='none'>{''.join(ln)}</g>"
-            "{PLANE}</svg>")
+            f"{grid_svg()}{{PLANE}}</svg>")
+
+
+def grid_svg():
+    """Lưới 9 ô trên nửa sân mình: hàng 1-2-3 sát lưới, 7-8-9 cuối sân."""
+    xs, ys = [0, 6.1 / 3, 6.1 * 2 / 3, 6.1], [6.7, 6.7 + 6.7 / 3, 6.7 + 6.7 * 2 / 3, 13.4]
+    g = [f"<line x1='{x*S:.1f}' y1='{6.7*S:.1f}' x2='{x*S:.1f}' y2='{13.4*S:.1f}'/>" for x in xs[1:3]]
+    g += [f"<line x1='0' y1='{y*S:.1f}' x2='{6.1*S:.1f}' y2='{y*S:.1f}'/>" for y in ys[1:3]]
+    n = [f"<text x='{(xs[c]+xs[c+1])/2*S:.0f}' y='{(ys[r]+ys[r+1])/2*S+40:.0f}'>{r*3+c+1}</text>"
+         for r in range(3) for c in range(3)]
+    return (f"<g id='grid' opacity='0'><g stroke='#ffd23f' stroke-width='8' stroke-dasharray='30 20' opacity='0.85'>{''.join(g)}</g>"
+            f"<g fill='#ffd23f' fill-opacity='0.55' font-family='BC' font-weight='800' font-size='120' text-anchor='middle'>{''.join(n)}</g></g>")
 
 
 def page(cfg, body, caps, anim, total, plane, start_pos):

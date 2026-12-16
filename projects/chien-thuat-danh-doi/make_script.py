@@ -38,6 +38,7 @@ cfg = {
     "slug": "chien-thuat-danh-doi",
     "voice": "vi-VN-NamMinhNeural", "rate": "+12%", "pitch": "+2Hz",
     "tag": "CHIẾN THUẬT ĐÁNH ĐÔI", "brand": "ACM TUẤN QUANG",
+    "grid": {"scene": "danger", "word": "9"},
     "players": {"#uF": F0, "#uB": B0, "#o1": O1, "#o2": O2, "#sh": B0},
     "scenes": [
         {"id": "hook", "label": "",
@@ -47,10 +48,12 @@ cfg = {
                   + f"<ellipse data-word='lưới' data-anim='pop' cx='{P(F0[0])}' cy='{P(F0[1])}' rx='95' ry='95' fill='none' stroke='#ffd23f' stroke-width='10'/>",
          "moves": [["lốp", "#sh", 2.0, 1.4, 1.1, 0, "lift"], ["cao", "#o1", 2.0, 1.4, 0.6]]},
         {"id": "danger", "label": "", "gray": True,
-         "vo": "Quả lốp cao đó cho đối thủ cơ hội đập cầu. Một mình đồng đội phải gánh cả nửa sân sau.",
-         "html": hl("Một người", "Gánh quá nhiều", "gánh", "bad"),
-         "plane": zone(3.05, 8.7, 6.1, 13.4, "nửa", "url(#hatch)", RED) + arrow(O1, (4.9, 12.3), "đập", RED),
-         "moves": [["đập", "#sh", 4.9, 12.3, 0.35], ["gánh", "#uB", 3.2, 12.2, 0.6]]},
+         "vo": "Quả lốp đó cho đối thủ cơ hội đập. Chia nửa sân thành 9 ô sẽ thấy: bạn đứng lưới chỉ giữ 3 ô, đồng đội phải gánh 6 ô phía sau.",
+         "html": hl("Lưới 9 ô: 1 người", "Gánh 6 ô", "gánh", "bad"),
+         "plane": arrow(O1, (5.1, 12.4), "đập", RED)
+                  + zone(0.05, 6.75, 6.05, 8.9, "3", "rgba(255,122,26,0.30)", "#ff7a1a")
+                  + zone(0.05, 8.96, 6.05, 13.35, "6", "url(#hatch)", RED),
+         "moves": [["đập", "#sh", 5.1, 12.4, 0.35], ["gánh", "#uB", 3.4, 12.2, 0.6]]},
         {"id": "rewind", "label": "",
          "vo": "Tua lại nào.",
          "html": hl("Tua lại", "", ""),
@@ -62,6 +65,12 @@ cfg = {
                   + line(B1, F1, "bên", "#ff7a1a", dash=True),
          "moves": [["lốp", "#sh", 2.0, 1.4, 1.1, 0, "lift"], ["cao", "#o1", 2.0, 1.4, 0.6],
                    ["Lùi", "#uF", *F1, 0.8], ["ngang", "#uB", *B1, 0.7]]},
+        {"id": "split", "label": "",
+         "vo": "Giờ mỗi người giữ một bên, cột giữa chia đôi. Không ai phải gánh 6 ô nữa.",
+         "html": hl("Mỗi người một bên", "Hết cảnh gánh 6 ô", "Không", "ok"),
+         "plane": zone(0.05, 6.75, 3.03, 13.35, "một", "rgba(255,122,26,0.28)", "#ff7a1a")
+                  + zone(3.07, 6.75, 6.05, 13.35, "bên", "rgba(255,210,63,0.22)", "#ffd23f")
+                  + line((3.05, 6.7), (3.05, 13.4), "chia", "#f4f1ec", w=12)},
         {"id": "ready", "label": "",
          "vo": "Giơ vợt sẵn sàng, đối thủ đập là đỡ được ngay.",
          "html": hl("", "Giơ vợt sẵn sàng", "Giơ", "ok"),
