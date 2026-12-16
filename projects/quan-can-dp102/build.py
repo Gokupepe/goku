@@ -118,6 +118,8 @@ def render_shot(sh, d, out):
     z = f"1+0.10*on/{n}" if zin == "in" else f"1.10-0.10*on/{n}"
     zp = f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps={FPS}"
     look = ",hue=s=0,eq=contrast=1.18:brightness=-0.06" if sh.get("bw") else ",eq=saturation=1.12:contrast=1.04"
+    if sh.get("vivid"):  # mở đầu tươi sáng
+        look = ",eq=saturation=1.55:contrast=1.08:brightness=0.04:gamma=0.95,unsharp=5:5:0.6"
     inp = ["-ss", sh.get("in", 0), "-t", d + 0.5, "-i", path]
     if kind == "image":
         inp = ["-loop", "1", "-t", d + 0.5, "-i", path]
@@ -190,7 +192,7 @@ def main(vid):
         acc = 0.0
         for si, sh in enumerate(b["shots"][:n]):
             d = round(b["dur"] / n * FPS) / FPS if si < n - 1 else round((b["dur"] - acc) * FPS) / FPS
-            sh = dict(sh, bw=sh.get("bw", b.get("mood") == "neg"))
+            sh = dict(sh, bw=sh.get("bw", b.get("mood") == "neg"), vivid=b.get("mood") == "pop")
             key = hashlib.md5(json.dumps([sh, d, "v2"], sort_keys=True).encode()).hexdigest()[:10]
             out = CACHE / f"shot_{key}.mp4"
             render_shot(sh, d, out)
@@ -225,7 +227,7 @@ def main(vid):
         if b.get("kw"):
             a, _, c = b["kw"].partition("|")
             kwh = html.escape(a) + (f"<em>{html.escape(c)}</em>" if c else "")
-            cls = "head neg" if mood == "neg" else "head"
+            cls = {"neg": "head neg", "pop": "head pop"}.get(mood, "head")
             els.append(f"<div id='{bid}h' class='{cls} clip' data-start='{st}' data-duration='{du}'>"
                        f"<div class='lead'>{html.escape(b.get('lead',''))}</div><div class='kw'>{kwh}</div></div>")
             anim.append(f"tl.fromTo('#{bid}h .lead',{{y:-24,opacity:0}},{{y:0,opacity:1,duration:0.2,ease:'power3.out'}},{st});")
@@ -234,6 +236,16 @@ def main(vid):
                 anim.append(f"tl.to('#{bid}h .kw',{{opacity:0.35,duration:0.04,yoyo:true,repeat:3,ease:'none'}},{hk+0.08});")
             else:
                 anim.append(f"tl.fromTo('#{bid}h .kw',{{scale:1.35,opacity:0}},{{scale:1,opacity:1,duration:0.18,ease:'back.out(2)'}},{hk});")
+        if mood == "pop":
+            els.append(f"<div id='{bid}burst' class='burst clip' data-start='{st}' data-duration='{min(du,1.6)}'>"
+                       + "".join(f"<i style='--c:{c};--s:{z}px;left:{x}px;top:{y}px'></i>" for c, z, x, y in
+                                 (("#ffd23f", 520, 300, 280), ("#ff7a1a", 380, 760, 420), ("#2ee6c5", 300, 120, 560), ("#ff4fa3", 260, 880, 200)))
+                       + "</div>")
+            anim.append(f"tl.fromTo('#{bid}burst i',{{scale:0,opacity:0.95}},{{scale:1.6,opacity:0,duration:0.9,stagger:0.08,ease:'power2.out'}},{st});")
+            anim.append(f"tl.fromTo('#bg',{{scale:1.18}},{{scale:1,duration:0.5,ease:'power3.out',immediateRender:false}},{st});")
+            add(CACHE / "sfx_hit.wav", st, 0.9)
+            anim.append(f"tl.set('#shade',{{opacity:0.4}},{st});")
+            anim.append(f"tl.fromTo('#shade',{{opacity:0.4}},{{opacity:1,duration:0.4,immediateRender:false}},{st+du-0.4:.3f});")
         if mood == "neg":
             anim.append(f"tl.fromTo('#bg',{{x:-14}},{{x:0,duration:0.18,ease:'rough({{strength:3,points:8}})'}},{st});")
         if bi and beats[bi - 1].get("mood") == "neg" and mood != "neg":
@@ -330,6 +342,13 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:var(--gro
 .head .kw {{ font-weight:800; font-size:128px; line-height:0.95; margin-top:6px; text-transform:uppercase; transform-origin:left center;
   text-shadow:0 4px 24px rgba(0,0,0,0.6); }}
 .head .kw em {{ font-style:normal; color:var(--accent); }}
+.head.pop .kw {{ display:inline; color:#0d0f12; background:#ffd23f; padding:2px 22px; line-height:1.18; box-decoration-break:clone;
+  -webkit-box-decoration-break:clone; text-shadow:none; box-shadow:0 10px 30px rgba(0,0,0,0.35); }}
+.head.pop .kw em {{ color:#d6340f; }}
+.head.pop .lead {{ color:#fff; }}
+.burst {{ inset:0; pointer-events:none; }}
+.burst i {{ position:absolute; width:var(--s); height:var(--s); margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2); border-radius:50%;
+  border:18px solid var(--c); }}
 .head.neg .kw, .head.neg .kw em {{ color:#fff4ea; text-shadow:0 0 6px #fff, 0 0 18px #ff2e4d, 0 0 42px #ff2e4d, 0 0 90px #ff2e4d; }}
 .flash {{ inset:0; background:#fff; }}
 .sub {{ left:64px; right:150px; top:1390px; text-align:center; font-weight:800; font-size:62px; line-height:1.15; text-transform:uppercase;
