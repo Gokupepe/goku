@@ -1,0 +1,840 @@
+{
+ "common": {
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+2%",
+  "pitch": "+2Hz",
+  "brand": "ACM TUẤN QUANG"
+ },
+ "videos": {
+  "v1": {
+   "title": "Cầm chặt quá, tay mỏi nhừ",
+   "formula": "[Bảng 1: Review phụ kiện] × [Bảng 2: Sợ đau tay, chấn thương]",
+   "beats": [
+    {
+     "vo": "Đánh xong mà cổ tay mỏi nhừ?",
+     "shots": [
+      {
+       "src": "px:38079",
+       "in": 1.0,
+       "zoom": "in"
+      },
+      {
+       "src": "2902",
+       "in": 0.5,
+       "zoom": "out"
+      }
+     ],
+     "kw": "CỔ TAY |MỎI NHỪ?",
+     "lead": "Đánh xong mà...",
+     "kw_at": "mỏi",
+     "mood": "neg"
+    },
+    {
+     "vo": "Có khi tại bạn đang siết vợt quá chặt đó.",
+     "shots": [
+      {
+       "src": "px:20106",
+       "in": 2.0,
+       "zoom": "in"
+      },
+      {
+       "src": "2902",
+       "in": 3.5,
+       "zoom": "in"
+      }
+     ],
+     "kw": "SIẾT VỢT |QUÁ CHẶT",
+     "lead": "Có khi tại bạn",
+     "kw_at": "siết",
+     "mood": "neg"
+    },
+    {
+     "vo": "Tay ra mồ hôi, cán thì trơn, nên cứ phải nắm chặt vì sợ vợt bay.",
+     "shots": [
+      {
+       "src": "px:20106",
+       "in": 7.0,
+       "zoom": "out"
+      },
+      {
+       "src": "2904",
+       "in": 0.3,
+       "zoom": "in"
+      },
+      {
+       "src": "2902",
+       "in": 5.0,
+       "zoom": "out"
+      }
+     ],
+     "kw": "CÁN |TRƠN",
+     "lead": "Tay ra mồ hôi",
+     "kw_at": "trơn",
+     "mood": "neg"
+    },
+    {
+     "vo": "Mình thay quấn cán cao su Dolphin DP102.",
+     "shots": [
+      {
+       "src": "2878",
+       "in": 0.5,
+       "zoom": "in"
+      },
+      {
+       "src": "2891",
+       "in": 0.3,
+       "zoom": "out"
+      }
+     ],
+     "kw": "DOLPHIN |DP102",
+     "lead": "Đổi ngay",
+     "kw_at": "Dolphin",
+     "mood": "color"
+    },
+    {
+     "vo": "Mặt cán nhám, bám rít mà không bị nhớp dính.",
+     "shots": [
+      {
+       "src": "img:2d7f6db2",
+       "in": 0,
+       "zoom": "in"
+      },
+      {
+       "src": "2891",
+       "in": 4.0,
+       "zoom": "in"
+      }
+     ],
+     "kw": "BÁM RÍT |KHÔNG NHỚP",
+     "lead": "Mặt cán nhám",
+     "kw_at": "bám",
+     "mood": "color"
+    },
+    {
+     "vo": "Thấm hút mồ hôi, nên mình cầm lỏng tay hơn mà vẫn chắc.",
+     "shots": [
+      {
+       "src": "2890",
+       "in": 0.5,
+       "zoom": "in"
+      },
+      {
+       "src": "2890",
+       "in": 6.5,
+       "zoom": "out"
+      },
+      {
+       "src": "2884",
+       "in": 1.0,
+       "zoom": "in"
+      }
+     ],
+     "kw": "CẦM |LỎNG TAY",
+     "lead": "Thấm hút mồ hôi",
+     "kw_at": "lỏng",
+     "mood": "color"
+    },
+    {
+     "vo": "Cao su đàn hồi tốt, hạn chế nhão và bở khi sử dụng.",
+     "shots": [
+      {
+       "src": "2891",
+       "in": 5.0,
+       "zoom": "in"
+      },
+      {
+       "src": "img:2d7f6db2",
+       "in": 0,
+       "zoom": "out"
+      }
+     ],
+     "kw": "HẠN CHẾ |NHÃO, BỞ",
+     "lead": "Cao su đàn hồi",
+     "kw_at": "nhão",
+     "mood": "color"
+    },
+    {
+     "vo": "Đó là cảm nhận của mình. Tay hay ra mồ hôi thì thử đi. Link ở giỏ hàng nha.",
+     "shots": [
+      {
+       "src": "2890",
+       "in": 3.0,
+       "zoom": "in"
+      },
+      {
+       "src": "2882",
+       "in": 1.0,
+       "zoom": "out"
+      },
+      {
+       "src": "2878",
+       "in": 4.0,
+       "zoom": "in"
+      }
+     ],
+     "kw": "THỬ |NGAY",
+     "lead": "Tay hay ra mồ hôi?",
+     "kw_at": "Link",
+     "mood": "cta",
+     "tail": 0.6
+    }
+   ]
+  },
+  "v2": {
+   "title": "Đừng ôm vợt ra tiệm chỉ để quấn cán",
+   "formula": "[Bảng 1: Review phụ kiện] × [Bảng 2: Ít thời gian tập]",
+   "beats": [
+    {
+     "vo": "Quấn cái cán thôi mà, đừng ôm vợt ra tiệm nữa!",
+     "shots": [
+      {
+       "src": "px:15604",
+       "in": 3.0,
+       "zoom": "in"
+      },
+      {
+       "src": "2902",
+       "in": 1.0,
+       "zoom": "out"
+      }
+     ],
+     "kw": "ĐỪNG RA |TIỆM",
+     "lead": "Quấn cái cán thôi mà",
+     "kw_at": "tiệm",
+     "mood": "neg"
+    },
+    {
+     "vo": "Ngồi chờ muốn mệt, trong khi thời gian ra sân vốn đã ít.",
+     "shots": [
+      {
+       "src": "px:15604",
+       "in": 12.0,
+       "zoom": "out"
+      },
+      {
+       "src": "px:108956",
+       "in": 4.0,
+       "zoom": "in"
+      }
+     ],
+     "kw": "GIỜ RA SÂN |ĐÃ ÍT",
+     "lead": "Ngồi chờ muốn mệt",
+     "kw_at": "thời",
+     "mood": "neg"
+    },
+    {
+     "vo": "Giờ mình mua sẵn quấn cán Dolphin DP102, một vỉ 10 cuộn để ở nhà.",
+     "shots": [
+      {
+       "src": "2879",
+       "in": 0.5,
+       "zoom": "in"
+      },
+      {
+       "src": "2878",
+       "in": 1.0,
+       "zoom": "out"
+      },
+      {
+       "src": "2884",
+       "in": 0.5,
+       "zoom": "in"
+      }
+     ],
+     "kw": "VỈ |10 CUỘN",
+     "lead": "Mua sẵn để ở nhà",
+     "kw_at": "vỉ",
+     "mood": "color"
+    },
+    {
+     "vo": "Mỗi cuộn dài khoảng 1 mét 15, cán mòn là tự thay liền.",
+     "shots": [
+      {
+       "src": "img:33db9c0b",
+       "in": 0,
+       "zoom": "in"
+      },
+      {
+       "src": "2885",
+       "in": 0.5,
+       "zoom": "in"
+      }
+     ],
+     "kw": "KHOẢNG |1,15 M",
+     "lead": "Mỗi cuộn dài",
+     "kw_at": "khoảng",
+     "mood": "color"
+    },
+    {
+     "vo": "Cao su đàn hồi, hạn chế nhão và bở, cầm lại mềm êm.",
+     "shots": [
+      {
+       "src": "2891",
+       "in": 5.0,
+       "zoom": "in"
+      },
+      {
+       "src": "2890",
+       "in": 9.0,
+       "zoom": "out"
+      }
+     ],
+     "kw": "CẦM |MỀM ÊM",
+     "lead": "Cao su đàn hồi",
+     "kw_at": "mềm",
+     "mood": "color"
+    },
+    {
+     "vo": "Gỡ cán cũ, quấn từ đuôi lên, dán băng chốt ở đầu là xong.",
+     "shots": [
+      {
+       "src": "2902",
+       "in": 1.5,
+       "zoom": "in"
+      },
+      {
+       "src": "2886",
+       "in": 0.5,
+       "zoom": "in"
+      },
+      {
+       "src": "2891",
+       "in": 2.0,
+       "zoom": "out"
+      }
+     ],
+     "kw": "",
+     "lead": "Tự thay tại nhà",
+     "kw_at": "Gỡ",
+     "mood": "color",
+     "steps": [
+      [
+       "Gỡ cán cũ",
+       "Gỡ"
+      ],
+      [
+       "Quấn từ đuôi lên",
+       "quấn"
+      ],
+      [
+       "Dán băng chốt",
+       "dán"
+      ]
+     ]
+    },
+    {
+     "vo": "Bỏ sẵn vài cuộn trong balo, cần là có liền. Link ở giỏ hàng nha.",
+     "shots": [
+      {
+       "src": "2882",
+       "in": 0.5,
+       "zoom": "in"
+      },
+      {
+       "src": "2884",
+       "in": 2.0,
+       "zoom": "out"
+      },
+      {
+       "src": "2890",
+       "in": 2.0,
+       "zoom": "in"
+      }
+     ],
+     "kw": "CẦN LÀ |CÓ LIỀN",
+     "lead": "Bỏ sẵn trong balo",
+     "kw_at": "Link",
+     "mood": "cta",
+     "tail": 0.6
+    }
+   ]
+  },
+  "v3": {
+   "title": "Vợt ai cũng giống nhau",
+   "formula": "[Bảng 1: Review phụ kiện] × [Bảng 2: Muốn chơi đẹp, trông chuyên nghiệp]",
+   "beats": [
+    {
+     "vo": "Ra sân có hay cầm nhầm vợt người khác không?",
+     "shots": [
+      {
+       "src": "px:221845",
+       "in": 0.5,
+       "zoom": "in"
+      },
+      {
+       "src": "2902",
+       "in": 2.0,
+       "zoom": "out"
+      }
+     ],
+     "kw": "CẦM |NHẦM VỢT?",
+     "lead": "Ra sân có hay...",
+     "kw_at": "nhầm",
+     "mood": "neg"
+    },
+    {
+     "vo": "Ai cũng cán trắng cán đen, để chung một chỗ là hết biết cây nào của ai.",
+     "shots": [
+      {
+       "src": "px:108956",
+       "in": 8.0,
+       "zoom": "in"
+      },
+      {
+       "src": "px:221845",
+       "in": 3.0,
+       "zoom": "out"
+      },
+      {
+       "src": "2902",
+       "in": 5.0,
+       "zoom": "in"
+      }
+     ],
+     "kw": "AI CŨNG |GIỐNG AI",
+     "lead": "Cán trắng, cán đen",
+     "kw_at": "cây",
+     "mood": "neg"
+    },
+    {
+     "vo": "Đổi qua quấn cán Dolphin DP102, có vàng, xanh ngọc, đỏ, hồng, đen và trắng.",
+     "shots": [
+      {
+       "src": "img:2280385f",
+       "in": 0,
+       "zoom": "in"
+      },
+      {
+       "src": "2884",
+       "in": 0.5,
+       "zoom": "out"
+      },
+      {
+       "src": "2885",
+       "in": 2.0,
+       "zoom": "in"
+      }
+     ],
+     "kw": "CHỌN |MÀU RIÊNG",
+     "lead": "Dolphin DP102",
+     "kw_at": "vàng",
+     "mood": "color"
+    },
+    {
+     "vo": "Mình chọn màu vàng, đứng xa nhìn cái là nhận ra vợt mình.",
+     "shots": [
+      {
+       "src": "2882",
+       "in": 1.0,
+       "zoom": "in"
+      },
+      {
+       "src": "2890",
+       "in": 4.0,
+       "zoom": "out"
+      }
+     ],
+     "kw": "NHẬN RA |NGAY",
+     "lead": "Đứng xa nhìn cái",
+     "kw_at": "nhận",
+     "mood": "color"
+    },
+    {
+     "vo": "Mặt cán nhám, bám tay, thấm hút mồ hôi tốt.",
+     "shots": [
+      {
+       "src": "img:2d7f6db2",
+       "in": 0,
+       "zoom": "in"
+      },
+      {
+       "src": "2891",
+       "in": 5.0,
+       "zoom": "out"
+      }
+     ],
+     "kw": "BÁM TAY |THẤM HÚT",
+     "lead": "Không chỉ đẹp",
+     "kw_at": "bám",
+     "mood": "color"
+    },
+    {
+     "vo": "Cán cũ quấn xong nhìn gọn gàng như mới, cầm lại mềm êm.",
+     "shots": [
+      {
+       "src": "2904",
+       "in": 0.5,
+       "zoom": "in"
+      },
+      {
+       "src": "2891",
+       "in": 1.0,
+       "zoom": "out"
+      }
+     ],
+     "kw": "GỌN GÀNG |NHƯ MỚI",
+     "lead": "Cán cũ quấn xong",
+     "kw_at": "gọn",
+     "mood": "color"
+    },
+    {
+     "vo": "Cả nhóm mỗi người một màu cho dễ nhận. Bạn chọn màu nào? Link ở giỏ hàng nha.",
+     "shots": [
+      {
+       "src": "img:2280385f",
+       "in": 0,
+       "zoom": "in"
+      },
+      {
+       "src": "2890",
+       "in": 7.0,
+       "zoom": "in"
+      },
+      {
+       "src": "2878",
+       "in": 2.0,
+       "zoom": "out"
+      }
+     ],
+     "kw": "MỖI NGƯỜI |MỘT MÀU",
+     "lead": "Bạn chọn màu nào?",
+     "kw_at": "Link",
+     "mood": "cta",
+     "tail": 0.6
+    }
+   ]
+  },
+  "v4": {
+   "title": "Điểm quyết định mà vợt trượt tay",
+   "formula": "[Bảng 1: Review phụ kiện] × [Bảng 2: Muốn thắng kèo giao lưu]",
+   "beats": [
+    {
+     "vo": "Điểm quyết định, đập một cú mà vợt trượt trong tay.",
+     "shots": [
+      {
+       "src": "px:221845",
+       "in": 2.0,
+       "zoom": "in"
+      },
+      {
+       "src": "px:20106",
+       "in": 4.0,
+       "zoom": "out"
+      }
+     ],
+     "kw": "VỢT |TRƯỢT TAY",
+     "lead": "Điểm quyết định",
+     "kw_at": "trượt",
+     "mood": "neg"
+    },
+    {
+     "vo": "Thua kèo chỉ vì cái cán mòn, tiếc lắm luôn.",
+     "shots": [
+      {
+       "src": "2902",
+       "in": 0.3,
+       "zoom": "in"
+      },
+      {
+       "src": "2902",
+       "in": 4.5,
+       "zoom": "out"
+      }
+     ],
+     "kw": "THUA VÌ |CÁN MÒN",
+     "lead": "Tiếc lắm luôn",
+     "kw_at": "cán",
+     "mood": "neg"
+    },
+    {
+     "vo": "Pha nào cũng phải siết chặt vì sợ tuột, đánh sao nổi.",
+     "shots": [
+      {
+       "src": "px:20106",
+       "in": 9.0,
+       "zoom": "in"
+      },
+      {
+       "src": "2904",
+       "in": 6.0,
+       "zoom": "out"
+      }
+     ],
+     "kw": "SỢ |TUỘT VỢT",
+     "lead": "Pha nào cũng",
+     "kw_at": "tuột",
+     "mood": "neg"
+    },
+    {
+     "vo": "Cán mà đã bóng, lì như vầy thì thay đi.",
+     "shots": [
+      {
+       "src": "2902",
+       "in": 2.0,
+       "zoom": "in"
+      },
+      {
+       "src": "2904",
+       "in": 1.0,
+       "zoom": "out"
+      }
+     ],
+     "kw": "ĐẾN LÚC |THAY",
+     "lead": "Cán bóng, lì như vầy?",
+     "kw_at": "thay",
+     "mood": "color"
+    },
+    {
+     "vo": "Mình dùng quấn cán cao su Dolphin DP102, mềm êm, bề mặt nhám bám tay.",
+     "shots": [
+      {
+       "src": "2904",
+       "in": 4.0,
+       "zoom": "in"
+      },
+      {
+       "src": "img:2d7f6db2",
+       "in": 0,
+       "zoom": "out"
+      },
+      {
+       "src": "2891",
+       "in": 3.0,
+       "zoom": "in"
+      }
+     ],
+     "kw": "NHÁM |BÁM TAY",
+     "lead": "Dolphin DP102",
+     "kw_at": "nhám",
+     "mood": "color"
+    },
+    {
+     "vo": "Thấm hút mồ hôi tốt, hỗ trợ hạn chế trơn trượt.",
+     "shots": [
+      {
+       "src": "2890",
+       "in": 1.0,
+       "zoom": "in"
+      },
+      {
+       "src": "img:5f9ed706",
+       "in": 0,
+       "zoom": "out"
+      }
+     ],
+     "kw": "HẠN CHẾ |TRƠN TRƯỢT",
+     "lead": "Thấm hút mồ hôi",
+     "kw_at": "trơn",
+     "mood": "color"
+    },
+    {
+     "vo": "Đổi cán mới trước kèo, cầm vào là thấy khác liền.",
+     "shots": [
+      {
+       "src": "2891",
+       "in": 2.0,
+       "zoom": "in"
+      },
+      {
+       "src": "2882",
+       "in": 2.0,
+       "zoom": "out"
+      }
+     ],
+     "kw": "CẦM VÀO |THẤY KHÁC",
+     "lead": "Trước mỗi kèo",
+     "kw_at": "khác",
+     "mood": "color"
+    },
+    {
+     "vo": "Kèo tới, đừng để cái cán làm bạn tiếc. Link ở giỏ hàng nha.",
+     "shots": [
+      {
+       "src": "2890",
+       "in": 8.0,
+       "zoom": "out"
+      },
+      {
+       "src": "2878",
+       "in": 5.0,
+       "zoom": "in"
+      }
+     ],
+     "kw": "THAY CÁN |TRƯỚC TRẬN",
+     "lead": "Kèo tới rồi",
+     "kw_at": "Link",
+     "mood": "cta",
+     "tail": 0.6
+    }
+   ]
+  },
+  "v5": {
+   "title": "Sợ mua về vài bữa là nhão?",
+   "formula": "[Bảng 1: Review phụ kiện] × [Bảng 2: Sợ mua đồ phí tiền, không hợp]",
+   "beats": [
+    {
+     "vo": "Sợ mua quấn cán về, dùng vài bữa là nhão, phí tiền?",
+     "shots": [
+      {
+       "src": "2902",
+       "in": 0.5,
+       "zoom": "in"
+      },
+      {
+       "src": "px:108956",
+       "in": 12.0,
+       "zoom": "out"
+      }
+     ],
+     "kw": "PHÍ |TIỀN?",
+     "lead": "Dùng vài bữa là nhão?",
+     "kw_at": "phí",
+     "mood": "neg"
+    },
+    {
+     "vo": "Xem người mua thật nói gì về Dolphin DP102 nè.",
+     "shots": [
+      {
+       "src": "2878",
+       "in": 2.0,
+       "zoom": "in"
+      },
+      {
+       "src": "2879",
+       "in": 3.0,
+       "zoom": "out"
+      }
+     ],
+     "kw": "NÓI GÌ |VỀ DP102?",
+     "lead": "Người mua thật",
+     "kw_at": "nói",
+     "mood": "color"
+    },
+    {
+     "vo": "Có khách mua lại lần hai, khen dùng mãi mới hỏng để thay.",
+     "shots": [
+      {
+       "src": "2884",
+       "in": 0.5,
+       "zoom": "in"
+      }
+     ],
+     "kw": "",
+     "lead": "",
+     "kw_at": "khách",
+     "mood": "color",
+     "quote": {
+      "text": "Ngon nhé, đã mua lại lần 2 vì mãi mới hỏng để thay",
+      "who": "Khách mua DP102 vỉ 10 cái · 5 sao"
+     }
+    },
+    {
+     "vo": "Hãng tự chấm: độ êm 9, thấm hút 8, bám tay 8, độ bền 7 trên 10.",
+     "shots": [
+      {
+       "src": "2891",
+       "in": 1.0,
+       "zoom": "in"
+      },
+      {
+       "src": "2890",
+       "in": 5.0,
+       "zoom": "out"
+      }
+     ],
+     "kw": "",
+     "lead": "",
+     "kw_at": "Hãng",
+     "mood": "color",
+     "scores_title": "HÃNG DOLPHIN TỰ CHẤM",
+     "scores": [
+      [
+       "Độ êm",
+       9,
+       "êm"
+      ],
+      [
+       "Thấm hút",
+       8,
+       "thấm"
+      ],
+      [
+       "Bám tay",
+       8,
+       "bám"
+      ],
+      [
+       "Độ bền",
+       7,
+       "bền"
+      ]
+     ]
+    },
+    {
+     "vo": "Cao su đàn hồi tốt, hạn chế nhão và bở khi sử dụng.",
+     "shots": [
+      {
+       "src": "2891",
+       "in": 5.0,
+       "zoom": "in"
+      },
+      {
+       "src": "img:33db9c0b",
+       "in": 0,
+       "zoom": "out"
+      }
+     ],
+     "kw": "HẠN CHẾ |NHÃO, BỞ",
+     "lead": "Đúng nỗi lo của bạn",
+     "kw_at": "nhão",
+     "mood": "color"
+    },
+    {
+     "vo": "Trang sản phẩm đang được 4,8 trên 5 sao.",
+     "shots": [
+      {
+       "src": "2890",
+       "in": 2.0,
+       "zoom": "in"
+      },
+      {
+       "src": "2885",
+       "in": 3.0,
+       "zoom": "out"
+      }
+     ],
+     "kw": "",
+     "lead": "Trang sản phẩm",
+     "kw_at": "4,8",
+     "mood": "color",
+     "big": "4,8<span style='font-size:0.4em;color:#f4f1ec'>/5</span><small>ĐIỂM ĐÁNH GIÁ</small>"
+    },
+    {
+     "vo": "Vỉ 10 cuộn, mua một lần để dành thay dần. Link ở giỏ hàng nha.",
+     "shots": [
+      {
+       "src": "2878",
+       "in": 5.0,
+       "zoom": "in"
+      },
+      {
+       "src": "2884",
+       "in": 3.0,
+       "zoom": "out"
+      },
+      {
+       "src": "2882",
+       "in": 2.0,
+       "zoom": "in"
+      }
+     ],
+     "kw": "MUA 1 LẦN |THAY DẦN",
+     "lead": "Vỉ 10 cuộn",
+     "kw_at": "Link",
+     "mood": "cta",
+     "tail": 0.6
+    }
+   ]
+  }
+ }
+}
