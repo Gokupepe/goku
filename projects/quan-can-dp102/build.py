@@ -100,6 +100,8 @@ def source(name):
     """Trả về (đường dẫn, loại): portrait | cover4k | fill | image."""
     if name.startswith("img:"):
         return D / "img" / f"{name[4:]}-image.jpg", "image"
+    if name.startswith("pex:"):  # B-roll Pexels, đã cắt sẵn khung dọc 1080x1920
+        return D / "broll" / f"pex_{name[4:]}_p.mp4", "portrait"
     if name.startswith("px:"):
         return D / "broll" / f"px_{name[3:]}.mp4", "fill"
     p = D / "proxy" / f"IMG_{name}.mp4"

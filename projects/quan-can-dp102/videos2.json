@@ -633,6 +633,619 @@
      ]
     }
    ]
+  },
+  "v15": {
+   "style": "kinetic",
+   "title": "Chạm 21 điểm chưa chắc thắng",
+   "formula": "[Bảng 1: Luật & tính điểm] × [Bảng 2: Muốn thắng kèo giao lưu]",
+   "beats": [
+    {
+     "vo": "Tưởng chạm hai mươi mốt điểm là thắng? Chưa chắc đâu.",
+     "shots": [
+      {
+       "src": "pex:8053487",
+       "in": 2.0,
+       "zoom": "in"
+      },
+      {
+       "src": "pex:8053314",
+       "in": 1.0,
+       "zoom": "out"
+      }
+     ],
+     "kw": "21 ĐIỂM|LÀ THẮNG?",
+     "kw_at": "Tưởng",
+     "mood": "neg",
+     "bright": true,
+     "hl": [
+      "thắng",
+      "chắc"
+     ]
+    },
+    {
+     "vo": "Hoà hai mươi đều, phải hơn đối thủ hai điểm mới thắng.",
+     "shots": [
+      {
+       "src": "2890",
+       "in": 0.5,
+       "zoom": "in"
+      },
+      {
+       "src": "pex:8053662",
+       "in": 1.0,
+       "zoom": "in"
+      }
+     ],
+     "kw_at": "Hoà",
+     "hl": [
+      "hơn",
+      "hai",
+      "thắng"
+     ],
+     "katana": [
+      "21 ĐIỂM|LÀ THẮNG",
+      "20 ĐỀU|PHẢI HƠN 2",
+      "TƯỞNG LÀ",
+      "LUẬT ĐÚNG"
+     ]
+    },
+    {
+     "vo": "Kéo tới hai mươi chín đều, ai ghi điểm thứ ba mươi là thắng.",
+     "shots": [
+      {
+       "src": "pex:8053653",
+       "in": 3.0,
+       "zoom": "in"
+      },
+      {
+       "src": "pex:8795409",
+       "in": 4.0,
+       "zoom": "out"
+      }
+     ],
+     "kw": "29 ĐỀU|AI LÊN 30 THẮNG",
+     "kw_at": "Kéo",
+     "hl": [
+      "chín",
+      "mươi",
+      "thắng"
+     ]
+    },
+    {
+     "vo": "Mà giờ là tính điểm trực tiếp: pha nào thắng là có điểm, không cần đang giữ giao cầu.",
+     "shots": [
+      {
+       "src": "pex:8053314",
+       "in": 3.5,
+       "zoom": "in"
+      },
+      {
+       "src": "pex:8053481",
+       "in": 3.0,
+       "zoom": "out"
+      }
+     ],
+     "kw": "PHA NÀO THẮNG|CÓ ĐIỂM",
+     "kw_at": "tính",
+     "hl": [
+      "trực",
+      "tiếp",
+      "thắng",
+      "điểm"
+     ]
+    },
+    {
+     "vo": "Mấy điểm kéo dài đó, tim đập thình thịch, tay thì ướt sũng mồ hôi.",
+     "shots": [
+      {
+       "src": "px:20106",
+       "in": 2.0,
+       "zoom": "in"
+      },
+      {
+       "src": "px:38079",
+       "in": 1.0,
+       "zoom": "out"
+      }
+     ],
+     "kw": "TAY|ƯỚT SŨNG",
+     "kw_at": "tay",
+     "mood": "neg",
+     "hl": [
+      "ướt",
+      "sũng"
+     ]
+    },
+    {
+     "vo": "Cán trơn một cái, cầu bay ra ngoài là mất điểm quyết định.",
+     "shots": [
+      {
+       "src": "2902",
+       "in": 1.0,
+       "zoom": "in"
+      },
+      {
+       "src": "2904",
+       "in": 3.0,
+       "zoom": "out"
+      }
+     ],
+     "kw": "MẤT ĐIỂM|QUYẾT ĐỊNH",
+     "kw_at": "mất",
+     "mood": "neg",
+     "hl": [
+      "trơn",
+      "mất",
+      "quyết",
+      "định"
+     ]
+    },
+    {
+     "vo": "Mình quấn Dolphin DP102: thấm hút mồ hôi, mặt nhám bám rít mà không nhớp dính.",
+     "shots": [
+      {
+       "src": "2882",
+       "in": 0.5,
+       "zoom": "in"
+      },
+      {
+       "src": "2891",
+       "in": 2.0,
+       "zoom": "out"
+      },
+      {
+       "src": "2884",
+       "in": 1.5,
+       "zoom": "in"
+      }
+     ],
+     "kw": "DOLPHIN|DP102",
+     "kw_at": "Dolphin",
+     "sparkle": true,
+     "hl": [
+      "Dolphin",
+      "DP102",
+      "thấm",
+      "nhám",
+      "bám",
+      "rít"
+     ]
+    },
+    {
+     "vo": "Cao su đàn hồi, hạn chế nhão bở, đánh tới điểm cuối vẫn thấy cầm chắc.",
+     "shots": [
+      {
+       "src": "2890",
+       "in": 6.0,
+       "zoom": "out"
+      },
+      {
+       "src": "pex:8053309",
+       "in": 2.5,
+       "zoom": "in"
+      }
+     ],
+     "kw": "TỚI ĐIỂM CUỐI|VẪN CHẮC",
+     "kw_at": "đàn",
+     "hl": [
+      "đàn",
+      "hồi",
+      "chắc"
+     ]
+    },
+    {
+     "vo": "Kèo tới thử xem. Link ở giỏ hàng nha.",
+     "shots": [
+      {
+       "src": "2878",
+       "in": 1.0,
+       "zoom": "in"
+      },
+      {
+       "src": "2879",
+       "in": 0.5,
+       "zoom": "out"
+      }
+     ],
+     "kw": "KÈO TỚI|THỬ NGAY",
+     "kw_at": "Link",
+     "mood": "cta",
+     "hl": [
+      "thử",
+      "Link"
+     ],
+     "tail": 0.7
+    }
+   ]
+  },
+  "v14": {
+   "style": "split",
+   "title": "Đánh đôi đứng đâu cho đúng",
+   "formula": "[Bảng 1: Chiến thuật đánh đôi] × [Bảng 2: Không biết đứng đâu khi đánh đôi]",
+   "header": [
+    "ĐÁNH ĐÔI CƠ BẢN",
+    "3 điều phải nhớ"
+   ],
+   "beats": [
+    {
+     "vo": "Đánh đôi mà không biết đứng đâu, là hai người cứ chạy trùng chỗ, va vợt vào nhau.",
+     "shots": [
+      {
+       "src": "pex:8053487",
+       "in": 4.0,
+       "zoom": "in"
+      },
+      {
+       "src": "pex:8053662",
+       "in": 0.5,
+       "zoom": "in"
+      }
+     ],
+     "kw_at": "Đánh"
+    },
+    {
+     "vo": "Một: khi tấn công, đứng trước sau. Người sau đập cầu, người trước chặn lưới.",
+     "shots": [
+      {
+       "src": "pex:8053487",
+       "in": 6.5,
+       "zoom": "out"
+      },
+      {
+       "src": "pex:8053653",
+       "in": 1.0,
+       "zoom": "in"
+      }
+     ],
+     "sign": [
+      1,
+      "TẤN CÔNG: TRƯỚC – SAU",
+      "ok"
+     ],
+     "kw_at": "tấn"
+    },
+    {
+     "vo": "Hai: khi phòng thủ, đứng ngang hàng, mỗi người giữ một nửa sân.",
+     "shots": [
+      {
+       "src": "pex:8794913",
+       "in": 1.0,
+       "zoom": "in"
+      },
+      {
+       "src": "pex:8794912",
+       "in": 2.0,
+       "zoom": "out"
+      }
+     ],
+     "sign": [
+      2,
+      "THỦ: NGANG HÀNG",
+      "ok"
+     ],
+     "kw_at": "phòng"
+    },
+    {
+     "vo": "Ba: cầu đổi hướng liên tục, phải đổi cầm nhanh giữa thuận tay và trái tay.",
+     "shots": [
+      {
+       "src": "pex:8795409",
+       "in": 3.0,
+       "zoom": "in"
+      },
+      {
+       "src": "pex:8053314",
+       "in": 2.0,
+       "zoom": "out"
+      }
+     ],
+     "sign": [
+      3,
+      "ĐỔI CẦM NHANH",
+      "ok"
+     ],
+     "kw_at": "đổi"
+    },
+    {
+     "vo": "Cán mà trơn, vợt xoay lệch trong tay là đổi cầm không kịp.",
+     "shots": [
+      {
+       "src": "2902",
+       "in": 1.5,
+       "zoom": "in"
+      },
+      {
+       "src": "px:20106",
+       "in": 4.0,
+       "zoom": "out"
+      }
+     ],
+     "kw_at": "trơn",
+     "mood": "neg"
+    },
+    {
+     "vo": "Mình quấn Dolphin DP102: mặt nhám, bám rít, thấm hút mồ hôi, đổi cầm vẫn thấy chắc tay.",
+     "shots": [
+      {
+       "split": [
+        {
+         "src": "2902",
+         "in": 3.0,
+         "zoom": "in"
+        },
+        {
+         "src": "2891",
+         "in": 3.0,
+         "zoom": "in"
+        }
+       ]
+      },
+      {
+       "split": [
+        {
+         "src": "2904",
+         "in": 1.0,
+         "zoom": "in"
+        },
+        {
+         "src": "2890",
+         "in": 1.5,
+         "zoom": "in"
+        }
+       ]
+      }
+     ],
+     "kw_at": "Dolphin",
+     "tags": [
+      "CÁN CŨ",
+      "DP102"
+     ],
+     "checks": [
+      [
+       "Mặt nhám",
+       "nhám"
+      ],
+      [
+       "Bám rít",
+       "bám"
+      ],
+      [
+       "Thấm hút",
+       "thấm"
+      ],
+      [
+       "Chắc tay",
+       "chắc"
+      ]
+     ]
+    },
+    {
+     "vo": "Một vỉ mười cuộn, sáu màu, đủ quấn cho cả cặp đánh đôi.",
+     "shots": [
+      {
+       "src": "2878",
+       "in": 2.0,
+       "zoom": "in"
+      },
+      {
+       "src": "img:2280385f",
+       "in": 0,
+       "zoom": "in"
+      }
+     ],
+     "kw_at": "vỉ",
+     "stats": [
+      [
+       "10",
+       "cuộn / vỉ",
+       "mười"
+      ],
+      [
+       "6",
+       "màu",
+       "sáu"
+      ]
+     ]
+    },
+    {
+     "vo": "Lưu lại để nhớ đội hình nha. Link ở giỏ hàng.",
+     "shots": [
+      {
+       "src": "pex:8053481",
+       "in": 2.0,
+       "zoom": "in"
+      },
+      {
+       "src": "2884",
+       "in": 1.0,
+       "zoom": "out"
+      }
+     ],
+     "kw": "Lưu lại để nhớ!",
+     "kw_at": "Link",
+     "mood": "cta",
+     "tail": 0.7,
+     "boxes": [
+      "TRƯỚC – SAU",
+      "NGANG HÀNG",
+      "ĐỔI CẦM"
+     ]
+    }
+   ]
+  },
+  "v16": {
+   "style": "cinema",
+   "title": "Pha cầu dài nhất kèo",
+   "formula": "[Bảng 1: Bộ chân & di chuyển] × [Bảng 2: Sợ bị đồng đội trách]",
+   "beats": [
+    {
+     "vo": "Pha cầu dài nhất của kèo tối nay.",
+     "shots": [
+      {
+       "src": "pex:8053487",
+       "in": 1.0,
+       "zoom": "in"
+      }
+     ],
+     "chapter": "I · PHA CẦU",
+     "type": "Pha cầu|dài nhất",
+     "type_at": 0.25,
+     "kw_at": "Pha"
+    },
+    {
+     "vo": "Đối thủ đánh cao sâu, mình lùi về cuối sân.",
+     "shots": [
+      {
+       "src": "pex:8795409",
+       "in": 2.0,
+       "zoom": "in"
+      },
+      {
+       "src": "pex:8794912",
+       "in": 1.0,
+       "zoom": "out"
+      }
+     ],
+     "kw_at": "lùi"
+    },
+    {
+     "vo": "Đánh xong phải quay về giữa sân ngay, không thì đồng đội phải chạy thay.",
+     "shots": [
+      {
+       "src": "pex:8053653",
+       "in": 2.0,
+       "zoom": "in"
+      },
+      {
+       "src": "pex:8053940",
+       "in": 1.0,
+       "zoom": "out"
+      }
+     ],
+     "kw_at": "giữa",
+     "note": "Về giữa sân sau mỗi cú"
+    },
+    {
+     "vo": "Chân chạy liên tục, tay thì ướt đẫm mồ hôi.",
+     "shots": [
+      {
+       "src": "px:20106",
+       "in": 3.0,
+       "zoom": "in"
+      },
+      {
+       "src": "pex:8053662",
+       "in": 1.0,
+       "zoom": "out"
+      }
+     ],
+     "chapter": "II · BÀN TAY",
+     "kw_at": "ướt",
+     "mood": "neg"
+    },
+    {
+     "vo": "Cán vợt trơn đi, cầm không còn chắc.",
+     "shots": [
+      {
+       "src": "2902",
+       "in": 2.0,
+       "zoom": "out"
+      }
+     ],
+     "kw_at": "trơn",
+     "mood": "neg",
+     "note": "Cán trơn"
+    },
+    {
+     "vo": "Từ hôm đó, mình thay quấn cán Dolphin DP102, mặt nhám, thấm hút mồ hôi.",
+     "shots": [
+      {
+       "src": "2886",
+       "in": 0.5,
+       "zoom": "in"
+      },
+      {
+       "src": "2891",
+       "in": 2.0,
+       "zoom": "out"
+      }
+     ],
+     "chapter": "III · THAY CÁN",
+     "kw_at": "Dolphin",
+     "note": "Dolphin DP102"
+    },
+    {
+     "vo": "Giờ chạy cả pha dài, mình vẫn thấy vợt nằm chắc trong tay.",
+     "shots": [
+      {
+       "src": "2890",
+       "in": 3.0,
+       "zoom": "in"
+      },
+      {
+       "src": "pex:8053309",
+       "in": 3.0,
+       "zoom": "out"
+      }
+     ],
+     "kw_at": "chắc"
+    },
+    {
+     "vo": "Có vàng, xanh ngọc, đỏ, đen, trắng, hồng. Chọn một màu cho kèo tới nhé. Link ở giỏ hàng nha.",
+     "shots": [
+      {
+       "src": "img:2280385f",
+       "in": 0,
+       "zoom": "in"
+      },
+      {
+       "src": "2878",
+       "in": 2.0,
+       "zoom": "out"
+      },
+      {
+       "src": "2884",
+       "in": 1.0,
+       "zoom": "in"
+      }
+     ],
+     "kw_at": "Link",
+     "mood": "cta",
+     "tail": 0.9,
+     "swatches": [
+      [
+       "VÀNG",
+       "#ffd23f",
+       "vàng"
+      ],
+      [
+       "X.NGỌC",
+       "#2ec4b6",
+       "ngọc"
+      ],
+      [
+       "ĐỎ",
+       "#e03131",
+       "đỏ"
+      ],
+      [
+       "ĐEN",
+       "#1b1b1b",
+       "đen"
+      ],
+      [
+       "TRẮNG",
+       "#f4f4f4",
+       "trắng"
+      ],
+      [
+       "HỒNG",
+       "#ff7eb6",
+       "hồng"
+      ]
+     ]
+    }
+   ]
   }
  }
 }

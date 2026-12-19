@@ -570,20 +570,22 @@ class Split(Base):
                 self.e(f"<div id='{bid}tn' class='tag new clip' data-start='{st}' data-duration='{du}'>{ln}</div>")
                 self.a(f"tl.fromTo(['#{bid}to','#{bid}tn'],{{x:-260}},{{x:0,duration:0.3,stagger:0.12,ease:'back.out(1.8)'}},{st+0.3});")
             if b.get("sign"):
-                n, lab = b["sign"]
-                icon = CROSS.format(s=64, c="#d6340f")
+                n, lab = b["sign"][:2]
+                good = len(b["sign"]) > 2 and b["sign"][2] == "ok"
+                icon = CHECK.format(s=64, c="#1fa463") if good else CROSS.format(s=64, c="#d6340f")
                 strike = ("<svg class='strike' viewBox='0 0 100 100' preserveAspectRatio='none'><line x1='0' y1='88' x2='100' y2='12' "
                           "stroke='#e0262f' stroke-width='9' stroke-linecap='round' pathLength='1' stroke-dasharray='1' stroke-dashoffset='1' "
                           "vector-effect='non-scaling-stroke' style='stroke-width:12px'/></svg>")
                 self.e(f"<div id='{bid}s' class='sign clip' data-start='{st}' data-duration='{du}'><div class='n'>0{n}</div>"
-                       f"<div class='l'>{icon}{html.escape(lab)}{strike}</div></div>")
-                self.a(f"tl.fromTo('#{bid}s .strike line',{{attr:{{'stroke-dashoffset':1}}}},{{attr:{{'stroke-dashoffset':0}},duration:0.3,ease:'power2.in'}},{kt+0.45:.3f});")
-                self.A.add(sfx("slash"), kt + 0.45, 0.6)
+                       f"<div class='l'>{icon}{html.escape(lab)}{'' if good else strike}</div></div>")
+                if not good:
+                    self.a(f"tl.fromTo('#{bid}s .strike line',{{attr:{{'stroke-dashoffset':1}}}},{{attr:{{'stroke-dashoffset':0}},duration:0.3,ease:'power2.in'}},{kt+0.45:.3f});")
+                    self.A.add(sfx("slash"), kt + 0.45, 0.6)
                 self.a(f"tl.fromTo('#{bid}s .n',{{x:-300,opacity:0}},{{x:0,opacity:1,duration:0.28,ease:'power3.out'}},{st+0.05});")
                 self.a(f"tl.fromTo('#{bid}s .l',{{scaleX:0,transformOrigin:'left center'}},{{scaleX:1,duration:0.3,ease:'power3.out'}},{kt});")
                 self.a(f"tl.set('#dot{n}',{{backgroundColor:'#ff7a1a',color:'#ffffff'}},{st+0.05});")
                 self.A.add(sfx("tick"), st + 0.05, 0.9)
-                self.A.add(sfx("stamp"), kt, 0.7)
+                self.A.add(sfx("check" if good else "stamp"), kt, 0.7)
             if b.get("checks"):
                 items = "".join(f"<div class='ck'>{CHECK.format(s=40, c='#fff')}{html.escape(x)}</div>" for x, _ in b["checks"])
                 self.e(f"<div id='{bid}c' class='checks clip' data-start='{st}' data-duration='{du}'>{items}</div>")
@@ -608,7 +610,7 @@ class Split(Base):
                     for k in range(6):
                         self.A.add(sfx("tick"), rt + 0.1 + k * 0.13, 0.35)
             if mood == "cta":
-                boxes = "".join(f"<i>{x}</i>" for x in ("MÒN BÓNG", "TRƠN", "NHÃO"))
+                boxes = "".join(f"<i>{x}</i>" for x in b.get("boxes", ["MÒN BÓNG", "TRƠN", "NHÃO"]))
                 self.e(f"<div id='endc' class='endc clip' data-start='{st}' data-duration='{du}'><div class='q'>{html.escape(b['kw'])}</div>"
                        f"<div class='bx'>{boxes}</div><div class='pill'>{CART.format(s=56, c='#0d0f12')}LINK Ở GIỎ HÀNG</div></div>")
                 self.a(f"tl.fromTo('#endc',{{y:300,opacity:0}},{{y:0,opacity:1,duration:0.35,ease:'back.out(1.4)'}},{st+0.1});")
