@@ -108,6 +108,10 @@
       "lỏng",
       "siết",
       "chạm"
+     ],
+     "katana": [
+      "SIẾT CHẶT|CẢ PHA CẦU",
+      "LỎNG KHI CHỜ|SIẾT KHI CHẠM"
      ]
     },
     {
@@ -154,6 +158,7 @@
      ],
      "kw": "DOLPHIN|DP102",
      "kw_at": "Dolphin",
+     "sparkle": true,
      "hl": [
       "Dolphin",
       "DP102",
@@ -473,7 +478,7 @@
      ],
      "chapter": "I · VÕ ĐÀI",
      "type": "Nghi thức|trước trận",
-     "type_at": 0.6,
+     "type_at": 0.25,
      "kw_at": "Võ"
     },
     {

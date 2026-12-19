@@ -30,6 +30,7 @@ SFX2 = {
     "boom": "aevalsrc='0.9*sin(2*PI*(38+60*exp(-t*6))*t)*exp(-t*2.2)':d=1.8:s=48000",
     "shimmer": "aevalsrc='0.12*(sin(2*PI*1760*t)+sin(2*PI*2217*t)+sin(2*PI*2637*t))*(1-exp(-t*6))*exp(-t*1.6)':d=1.8:s=48000",
     "type": "anoisesrc=d=0.04:c=white:a=0.5,highpass=f=3000,afade=t=out:d=0.04,volume=0.4",
+    "slash": "anoisesrc=d=0.3:c=white:a=0.9,highpass=f=1800,afade=t=in:d=0.05,afade=t=out:st=0.06:d=0.24,volume=0.8",
     "stamp": "aevalsrc='0.9*sin(2*PI*(70+200*exp(-t*40))*t)*exp(-t*14)':d=0.3:s=48000",
 }
 
@@ -285,8 +286,68 @@ CHECK = "<svg width='{s}' height='{s}' viewBox='0 0 24 24' fill='none' stroke='{
 CROSS = "<svg width='{s}' height='{s}' viewBox='0 0 24 24' fill='none' stroke='{c}' stroke-width='3.2' stroke-linecap='round'><path d='M6 6l12 12M18 6L6 18'/></svg>"
 
 
+FX_CSS = """
+.spk { pointer-events:none; }
+.spk i { position:absolute; width:14px; height:14px; border-radius:50%; background:#fff8e1;
+  box-shadow:0 0 10px 4px rgba(255,214,120,0.9), 0 0 24px 8px rgba(255,170,60,0.45); }
+.leak { inset:0; mix-blend-mode:screen; pointer-events:none; }
+.leak i { position:absolute; width:900px; height:900px; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,150,60,0.55) 0%, rgba(255,110,40,0.18) 45%, transparent 70%); }
+.kat { inset:0; background:rgba(13,15,18,0.55); }
+.kat .box { position:absolute; left:70px; right:70px; top:560px; height:360px; }
+.kat .half { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; }
+.kat .lab { font-weight:700; font-size:34px; letter-spacing:0.2em; color:#b9b4ac; }
+.kat .old { font-weight:800; font-size:118px; line-height:0.98; text-transform:uppercase; color:#d9d4cc; }
+.kat .h1 { clip-path:polygon(0 0,100% 0,100% 15%,0 85%); }
+.kat .h2 { clip-path:polygon(0 85%,100% 15%,100% 100%,0 100%); }
+.kat .blade { position:absolute; left:-40px; right:-40px; top:50%; height:10px; margin-top:-5px; background:#fff; border-radius:5px;
+  transform-origin:left center; transform:rotate(-13deg); box-shadow:0 0 14px #fff, 0 0 30px #ff7a1a, 0 0 60px #ff7a1a; }
+.kat .new { position:absolute; left:70px; right:70px; top:620px; }
+.kat .new .lab { color:#ff7a1a; }
+.kat .new .t { font-weight:800; font-size:118px; line-height:0.98; text-transform:uppercase; color:#ffd23f; text-shadow:0 6px 30px rgba(0,0,0,0.6); }
+.kat .wf { position:absolute; inset:0; background:#fff; opacity:0; }
+"""
+
+
 class Base:
     css = ""
+
+    def sparkle(self, sid, st, du, box=(80, 500, 920, 900), n=26):
+        x0, y0, w, h = box
+        dots = []
+        for i in range(n):  # vị trí "ngẫu nhiên" có seed cố định
+            x = x0 + (i * 397 % 1000) / 1000 * w
+            y = y0 + (i * 613 % 1000) / 1000 * h
+            sc = 0.5 + (i * 211 % 100) / 100
+            dots.append(f"<i style='left:{x:.0f}px;top:{y:.0f}px;transform:scale({sc:.2f})'></i>")
+        self.e(f"<div id='{sid}' class='spk clip' style='inset:0' data-start='{st}' data-duration='{du}'>{''.join(dots)}</div>")
+        self.a(f"tl.fromTo('#{sid} i',{{opacity:0}},{{opacity:1,duration:0.18,yoyo:true,repeat:{max(int(du/0.36)-1,1)},stagger:{{each:0.07,from:'random'}},ease:'sine.inOut'}},{st});")
+
+    def light_leak(self, total):
+        self.e(f"<div id='leak' class='leak clip' data-start='0' data-duration='{total}'><i style='left:-380px;top:180px'></i>"
+               f"<i style='left:560px;top:1100px'></i></div>")
+        self.a(f"tl.fromTo('#leak i:nth-child(1)',{{x:0,y:0,opacity:0.5}},{{x:420,y:260,opacity:0.9,duration:{total},ease:'sine.inOut'}},0);")
+        self.a(f"tl.fromTo('#leak i:nth-child(2)',{{x:0,y:0,opacity:0.8}},{{x:-380,y:-300,opacity:0.4,duration:{total},ease:'sine.inOut'}},0);")
+
+    def katana(self, kid, st, du, old, new, lab_old="CÁCH CŨ", lab_new="CÁCH MỚI"):
+        """#27 chữ katana: cụm CŨ bị chém chéo -13°, tách đôi văng ra, cụm MỚI trượt lên."""
+        def blk(t):
+            return f"<div class='lab'>{html.escape(lab_old)}</div><div class='old'>{'<br>'.join(html.escape(x) for x in t.split('|'))}</div>"
+        newt = "<br>".join(html.escape(x) for x in new.split("|"))
+        self.e(f"<div id='{kid}' class='kat clip' data-start='{st}' data-duration='{du}'><div class='box'>"
+               f"<div class='half h1'>{blk(old)}</div><div class='half h2'>{blk(old)}</div><div class='blade'></div></div>"
+               f"<div class='new'><div class='lab'>{html.escape(lab_new)}</div><div class='t'>{newt}</div></div><div class='wf'></div></div>")
+        c = st + 0.75
+        self.a(f"tl.fromTo('#{kid}',{{opacity:0}},{{opacity:1,duration:0.15}},{st});")
+        self.a(f"tl.fromTo('#{kid} .box',{{y:30,opacity:0}},{{y:0,opacity:1,duration:0.2,ease:'power2.out'}},{st});")
+        self.a(f"tl.fromTo('#{kid} .blade',{{scaleX:0,opacity:1}},{{scaleX:1,duration:0.23,ease:'power3.in'}},{c:.3f});")
+        self.a(f"tl.fromTo('#{kid} .wf',{{opacity:0.9}},{{opacity:0,duration:0.1,immediateRender:false}},{c+0.23:.3f});")
+        self.a(f"tl.to('#{kid} .blade',{{opacity:0,duration:0.2}},{c+0.3:.3f});")
+        self.a(f"tl.to('#{kid} .h1',{{x:-140,y:-70,rotation:-7,opacity:0,duration:0.6,ease:'power2.out'}},{c+0.25:.3f});")
+        self.a(f"tl.to('#{kid} .h2',{{x:140,y:70,rotation:6,opacity:0,duration:0.6,ease:'power2.out'}},{c+0.25:.3f});")
+        self.a(f"tl.fromTo('#{kid} .new',{{y:80,opacity:0}},{{y:0,opacity:1,duration:0.3,ease:'back.out(1.6)'}},{c+0.5:.3f});")
+        self.A.add(sfx("slash"), c, 0.9)
+        self.A.add(sfx("hit"), c + 0.23, 0.8)
 
     def __init__(self, cfg, beats, cuts, total, mix):
         self.cfg, self.beats, self.cuts, self.total, self.A = cfg, beats, cuts, total, mix
@@ -323,6 +384,7 @@ html, body {{ width:1080px; height:1920px; overflow:hidden; background:var(--gro
 #root > .clip {{ position:absolute; }}
 #bg {{ inset:0; width:1080px; height:1920px; object-fit:cover; transform-origin:50% 45%; }}
 {self.css}
+{FX_CSS}
 </style>
 </head>
 <body>
@@ -347,9 +409,9 @@ class Kinetic(Base):
     css = """
 #shade { inset:0; background:radial-gradient(ellipse at 50% 45%, transparent 35%, rgba(13,15,18,0.55) 100%); }
 #prog { left:0; top:0; height:14px; width:1080px; background:var(--accent); transform-origin:left center; }
-#brand { right:150px; top:150px; font-weight:800; font-size:30px; letter-spacing:0.12em; color:#fff; padding:8px 18px;
+#brand { left:70px; top:262px; font-weight:800; font-size:30px; letter-spacing:0.12em; color:#fff; padding:8px 18px;
   border:3px solid #fff; border-radius:10px; }
-.stk { left:70px; top:250px; max-width:860px; transform-origin:left center; transform:rotate(-4deg); }
+.stk { left:70px; top:340px; max-width:860px; transform-origin:left center; transform:rotate(-4deg); }
 .stk span { display:inline; font-weight:800; font-size:104px; line-height:1.22; text-transform:uppercase; color:#0d0f12;
   background:#ffd23f; padding:2px 24px; box-decoration-break:clone; -webkit-box-decoration-break:clone; box-shadow:10px 10px 0 #0d0f12; }
 .stk.neg span { background:#ff2e4d; color:#fff; }
@@ -360,7 +422,7 @@ class Kinetic(Base):
 .wd.neg { color:#ff4d63; }
 .flash { inset:0; background:#fff; }
 .frame { inset:0; border:26px solid #ff2e4d; }
-.tick { left:0; right:0; bottom:200px; height:130px; background:var(--accent); overflow:hidden; display:flex; align-items:center; }
+.tick { left:0; right:0; top:1340px; height:130px; background:var(--accent); overflow:hidden; display:flex; align-items:center; }
 .tick .row { display:flex; gap:60px; white-space:nowrap; font-weight:800; font-size:76px; color:#0d0f12; padding-left:40px; }
 .tick .row span { display:flex; align-items:center; gap:24px; }
 .big2 { left:60px; right:60px; top:560px; text-align:center; font-weight:800; font-size:120px; line-height:1; text-transform:uppercase; }
@@ -382,7 +444,12 @@ class Kinetic(Base):
                 self.e(f"<div id='fl{bi}' class='flash clip' data-start='{st}' data-duration='0.14'></div>")
                 self.a(f"tl.fromTo('#fl{bi}',{{opacity:0.85}},{{opacity:0,duration:0.14}},{st});")
                 self.A.add(sfx("whoosh"), st - 0.2, 0.75)
-            if b.get("kw"):
+            if b.get("katana"):
+                self.katana(f"{bid}kt", st, du, *b["katana"])
+            if b.get("sparkle"):
+                self.sparkle(f"{bid}sp", kt, st + du - kt, box=(80, 520, 900, 760))
+                self.A.add(sfx("shimmer"), kt, 0.5)
+            if b.get("kw") and not b.get("katana"):
                 cls = {"neg": "stk neg", "cta": "stk cta"}.get(mood, "stk")
                 lines = "<br>".join(f"<span>{html.escape(x)}</span>" for x in b["kw"].split("|"))
                 self.e(f"<div id='{bid}k' class='{cls} clip' data-start='{st}' data-duration='{du}'>{lines}</div>")
@@ -407,7 +474,7 @@ class Kinetic(Base):
             ws = b["words"]
             w0 = self.w0(b)
             for wi, w in enumerate(ws):
-                if b.get("big") or not norm(w[0]):
+                if b.get("big") or b.get("katana") or not norm(w[0]):
                     continue
                 s = w0 + w[1]
                 e = w0 + ws[wi + 1][1] if wi + 1 < len(ws) else st + du - 0.02
@@ -431,7 +498,7 @@ class Kinetic(Base):
 class Split(Base):
     css = """
 #shade { inset:0; background:linear-gradient(rgba(13,15,18,0.55) 0%, transparent 22%, transparent 70%, rgba(13,15,18,0.75) 100%); }
-#hdr { left:50px; right:50px; top:140px; background:#f4f1ec; color:#0d0f12; border-radius:24px; padding:20px 30px;
+#hdr { left:50px; right:50px; top:262px; background:#f4f1ec; color:#0d0f12; border-radius:24px; padding:20px 30px;
   display:flex; align-items:center; justify-content:space-between; box-shadow:0 12px 40px rgba(0,0,0,0.35); }
 #hdr .t { font-weight:800; font-size:50px; line-height:1; text-transform:uppercase; }
 #hdr .t small { display:block; font-weight:700; font-size:26px; letter-spacing:0.14em; color:var(--accent); margin-bottom:6px; }
@@ -440,13 +507,14 @@ class Split(Base):
   display:flex; align-items:center; justify-content:center; }
 #hdr .dots i.on { background:var(--accent); color:#fff; }
 .tag { left:50px; font-weight:800; font-size:40px; padding:8px 24px; border-radius:999px; letter-spacing:0.08em; }
-.tag.old { top:330px; background:#2b3036; color:#fff; }
+.tag.old { top:420px; background:#2b3036; color:#fff; }
 .tag.new { top:1000px; background:var(--accent); color:#0d0f12; }
 .div { left:0; top:956px; width:1080px; height:8px; background:var(--accent); transform-origin:left center; }
 .sign { left:50px; top:640px; display:flex; align-items:stretch; }
 .sign .n { background:var(--accent); color:#0d0f12; font-weight:800; font-size:150px; line-height:1; padding:14px 28px; border-radius:24px 0 0 24px; }
-.sign .l { background:#f4f1ec; color:#0d0f12; padding:18px 34px; border-radius:0 24px 24px 0; display:flex; align-items:center; gap:20px;
+.sign .l { position:relative; background:#f4f1ec; color:#0d0f12; padding:18px 34px; border-radius:0 24px 24px 0; display:flex; align-items:center; gap:20px;
   font-weight:800; font-size:76px; text-transform:uppercase; line-height:0.95; }
+.sign .strike { position:absolute; left:20px; top:10px; width:calc(100% - 40px); height:calc(100% - 20px); overflow:visible; }
 .checks { left:50px; right:50px; top:1060px; display:grid; grid-template-columns:1fr 1fr; gap:18px; }
 .ck { background:rgba(244,241,236,0.96); color:#0d0f12; border-radius:18px; padding:16px 20px; display:flex; align-items:center; gap:14px;
   font-weight:800; font-size:48px; text-transform:uppercase; }
@@ -455,7 +523,7 @@ class Split(Base):
 .stat { flex:1; background:rgba(244,241,236,0.96); color:#0d0f12; border-radius:22px; padding:24px; text-align:center; }
 .stat b { display:block; font-size:120px; line-height:1; color:var(--accent); }
 .stat span { font-weight:700; font-size:40px; text-transform:uppercase; }
-.cap { left:70px; right:70px; top:1560px; text-align:center; }
+.cap { left:70px; right:70px; top:1395px; text-align:center; }
 .cap span { display:inline; background:#f4f1ec; color:#0d0f12; font-weight:700; font-size:54px; line-height:1.4; padding:4px 18px;
   border-radius:10px; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
 .endc { left:70px; right:70px; top:620px; background:#f4f1ec; color:#0d0f12; border-radius:30px; padding:40px; }
@@ -489,8 +557,13 @@ class Split(Base):
             if b.get("sign"):
                 n, lab = b["sign"]
                 icon = CROSS.format(s=64, c="#d6340f")
+                strike = ("<svg class='strike' viewBox='0 0 100 100' preserveAspectRatio='none'><line x1='0' y1='88' x2='100' y2='12' "
+                          "stroke='#e0262f' stroke-width='9' stroke-linecap='round' pathLength='1' stroke-dasharray='1' stroke-dashoffset='1' "
+                          "vector-effect='non-scaling-stroke' style='stroke-width:12px'/></svg>")
                 self.e(f"<div id='{bid}s' class='sign clip' data-start='{st}' data-duration='{du}'><div class='n'>0{n}</div>"
-                       f"<div class='l'>{icon}{html.escape(lab)}</div></div>")
+                       f"<div class='l'>{icon}{html.escape(lab)}{strike}</div></div>")
+                self.a(f"tl.fromTo('#{bid}s .strike line',{{attr:{{'stroke-dashoffset':1}}}},{{attr:{{'stroke-dashoffset':0}},duration:0.3,ease:'power2.in'}},{kt+0.45:.3f});")
+                self.A.add(sfx("slash"), kt + 0.45, 0.6)
                 self.a(f"tl.fromTo('#{bid}s .n',{{x:-300,opacity:0}},{{x:0,opacity:1,duration:0.28,ease:'power3.out'}},{st+0.05});")
                 self.a(f"tl.fromTo('#{bid}s .l',{{scaleX:0,transformOrigin:'left center'}},{{scaleX:1,duration:0.3,ease:'power3.out'}},{kt});")
                 self.a(f"tl.set('#dot{n}',{{backgroundColor:'#ff7a1a',color:'#ffffff'}},{st+0.05});")
@@ -504,12 +577,21 @@ class Split(Base):
                     self.a(f"tl.fromTo('#{bid}c .ck:nth-child({i+1})',{{scale:0.5,opacity:0}},{{scale:1,opacity:1,duration:0.22,ease:'back.out(2.2)'}},{rt});")
                     self.A.add(sfx("check"), rt, 0.55)
             if b.get("stats"):
-                tiles = "".join(f"<div class='stat'><b>{html.escape(v)}</b><span>{html.escape(l)}</span></div>" for v, l, _ in b["stats"])
+                tiles = "".join(f"<div class='stat'><b>0</b><span>{html.escape(l)}</span></div>" for v, l, _ in b["stats"])
                 self.e(f"<div id='{bid}t' class='stats clip' data-start='{st}' data-duration='{du}'>{tiles}</div>")
                 for i, (_, _, w) in enumerate(b["stats"]):
                     rt = find(w, b["words"], self.w0(b))
                     self.a(f"tl.fromTo('#{bid}t .stat:nth-child({i+1})',{{y:120,opacity:0}},{{y:0,opacity:1,duration:0.3,ease:'back.out(1.8)'}},{rt});")
                     self.A.add(sfx("tick"), rt, 0.8)
+                    v = b["stats"][i][0]  # #4 đếm số: chạy từ 0 tới đích trong ~1 giây
+                    m = re.match(r"([^0-9]*)([0-9]+(?:,[0-9]+)?)(.*)", v)
+                    pre, num, suf = m.groups()
+                    dec = len(num.split(",")[1]) if "," in num else 0
+                    tgt = float(num.replace(",", "."))
+                    self.a(f"(function(){{const el=document.querySelector('#{bid}t .stat:nth-child({i+1}) b');const o={{v:0}};"
+                           f"tl.fromTo(o,{{v:0}},{{v:{tgt},duration:1,ease:'power2.out',onUpdate:()=>{{el.textContent='{pre}'+o.v.toFixed({dec}).replace('.',',')+'{suf}';}}}},{rt});}})();")
+                    for k in range(6):
+                        self.A.add(sfx("tick"), rt + 0.1 + k * 0.13, 0.35)
             if mood == "cta":
                 boxes = "".join(f"<i>{x}</i>" for x in ("MÒN BÓNG", "TRƠN", "NHÃO"))
                 self.e(f"<div id='endc' class='endc clip' data-start='{st}' data-duration='{du}'><div class='q'>{html.escape(b['kw'])}</div>"
@@ -544,33 +626,43 @@ class Cinema(Base):
 .tw { left:80px; right:80px; top:780px; text-align:center; font-weight:500; font-size:96px; line-height:1.05; color:#fff;
   text-shadow:0 4px 30px rgba(0,0,0,0.7); }
 .tw span { opacity:0; }
-.cap { left:90px; right:90px; bottom:70px; height:150px; display:flex; align-items:center; justify-content:center; text-align:center;
+.cap { left:90px; right:90px; top:1380px; height:130px; text-shadow:0 2px 14px rgba(0,0,0,0.95); display:flex; align-items:center; justify-content:center; text-align:center;
   font-weight:500; font-size:50px; line-height:1.18; color:#f4f1ec; }
-.note { left:80px; top:1420px; font-weight:700; font-size:64px; color:#fff; border-left:8px solid var(--accent); padding-left:26px;
+.note { left:80px; top:1180px; font-weight:700; font-size:64px; color:#fff; border-left:8px solid var(--accent); padding-left:26px;
   text-shadow:0 4px 20px rgba(0,0,0,0.8); }
-.sw { left:80px; right:80px; top:1300px; display:flex; justify-content:space-between; }
+.sw { left:80px; right:80px; top:1100px; display:flex; justify-content:space-between; }
 .sw div { text-align:center; font-weight:700; font-size:30px; color:#f4f1ec; letter-spacing:0.06em; }
 .sw i { display:block; width:120px; height:120px; border-radius:50%; margin:0 auto 14px; border:5px solid rgba(255,255,255,0.85);
   box-shadow:0 10px 30px rgba(0,0,0,0.5); }
-.endl { left:0; right:0; top:1520px; text-align:center; font-weight:700; font-size:52px; color:#fff; }
+.endl { left:0; right:0; top:1290px; text-align:center; font-weight:700; font-size:52px; color:#fff; }
 .endl u { text-decoration:none; border-bottom:5px solid var(--accent); padding-bottom:4px; }
+.tc { left:70px; top:300px; }
+.tc .blk { position:absolute; left:-20px; top:-14px; right:-34px; bottom:-14px; background:rgba(13,15,18,0.62); border-left:10px solid var(--accent);
+  transform-origin:left center; }
+.tc .lab { position:relative; font-weight:700; font-size:30px; letter-spacing:0.4em; color:var(--accent); }
+.tc .tt { position:relative; font-weight:800; font-size:92px; line-height:1; color:#fff; }
 #brand { left:0; right:0; top:300px; text-align:center; text-shadow:0 2px 16px rgba(0,0,0,0.8); font-weight:800; font-size:34px; letter-spacing:0.3em; color:#fff; }
 """
 
     def build(self):
         T = self.total
+        self.light_leak(T)
         self.e(f"<div id='barT' class='bar clip' data-start='0' data-duration='{T}'></div>")
         self.e(f"<div id='barB' class='bar clip' data-start='0' data-duration='{T}'></div>")
-        self.a("tl.fromTo('#barT',{y:-250},{y:0,duration:0.9,ease:'power2.inOut'},0);")
-        self.a("tl.fromTo('#barB',{y:250},{y:0,duration:0.9,ease:'power2.inOut'},0);")
+        self.a("tl.fromTo('#barT',{y:-250},{y:0,duration:0.45,ease:'power2.out'},0);")
+        self.a("tl.fromTo('#barB',{y:250},{y:0,duration:0.45,ease:'power2.out'},0);")
         self.A.add(sfx("boom"), 0.0, 0.8)
         chaps = [(i, b) for i, b in enumerate(self.beats) if b.get("chapter")]
         for k, (i, b) in enumerate(chaps):
-            end = chaps[k + 1][1]["start"] if k + 1 < len(chaps) else T
             cid = f"ch{k}"
-            self.e(f"<div id='{cid}' class='clip' style='left:0;right:0;top:120px;text-align:center;font-weight:700;font-size:30px;"
-                   f"letter-spacing:0.5em;color:#ff7a1a' data-start='{b['start']}' data-duration='{end - b['start']:.3f}'>{html.escape(b['chapter'])}</div>")
-            self.a(f"tl.fromTo('#{cid}',{{opacity:0}},{{opacity:1,duration:0.8}},{b['start']+0.3:.3f});")
+            lab, _, tt = b["chapter"].partition(" · ")
+            t0 = b["start"] + (0.15 if k else 1.9)
+            hold = 2.2
+            self.e(f"<div id='{cid}' class='tc clip' data-start='{t0:.3f}' data-duration='{hold:.2f}'><div class='blk'></div>"
+                   f"<div class='lab'>PHẦN {html.escape(lab)}</div><div class='tt'>{html.escape(tt)}</div></div>")
+            self.a(f"tl.fromTo('#{cid} .blk',{{scaleX:0}},{{scaleX:1,duration:0.35,ease:'power3.out'}},{t0:.3f});")
+            self.a(f"tl.fromTo('#{cid} .lab, #{cid} .tt',{{opacity:0,x:-20}},{{opacity:1,x:0,duration:0.35,stagger:0.12}},{t0+0.25:.3f});")
+            self.a(f"tl.to('#{cid}',{{opacity:0,duration:0.35}},{t0+hold-0.4:.3f});")
         for bi, b in enumerate(self.beats):
             st, du = b["start"], b["dur"]
             self.vo(b)
@@ -590,6 +682,7 @@ class Cinema(Base):
                 self.a(f"tl.fromTo('#{bid}n',{{opacity:0,x:-30}},{{opacity:1,x:0,duration:0.6,ease:'power2.out'}},{kt});")
                 self.A.add(sfx("shimmer"), kt, 0.5)
             if b.get("swatches"):
+                self.sparkle(f"{bid}sp", st + 0.3, du - 0.3, box=(60, 500, 940, 560), n=18)
                 sw = "".join(f"<div><i style='background:{c}'></i>{html.escape(n)}</div>" for n, c, _ in b["swatches"])
                 self.e(f"<div id='{bid}w' class='sw clip' data-start='{st}' data-duration='{du}'>{sw}</div>")
                 for i, (_, _, w) in enumerate(b["swatches"]):
