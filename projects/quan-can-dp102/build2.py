@@ -312,6 +312,21 @@ FX_CSS = """
 class Base:
     css = ""
 
+    def word_caps(self, b, bi, span, anim):
+        """Phụ đề từng chữ một: mỗi chữ hiện tới khi chữ sau bắt đầu (hoặc tắt nếu nghỉ lâu)."""
+        ws, w0 = b["words"], self.w0(b)
+        for wi, w in enumerate(ws):
+            txt = w[0]
+            if not norm(txt):
+                continue
+            s0 = w0 + w[1]
+            nxt = w0 + ws[wi + 1][1] if wi + 1 < len(ws) else b["start"] + b["dur"] - 0.03
+            s1 = min(nxt, w0 + w[2] + 0.45)
+            cid = f"c{bi}_{wi}"
+            inner = f"<span>{html.escape(txt)}</span>" if span else html.escape(txt)
+            self.e(f"<div id='{cid}' class='cap clip' data-start='{s0:.3f}' data-duration='{max(s1 - s0, 0.06):.3f}'>{inner}</div>")
+            self.a(anim.replace("#ID", f"#{cid}").replace("T0", f"{s0:.3f}"))
+
     def sparkle(self, sid, st, du, box=(80, 500, 920, 900), n=26):
         x0, y0, w, h = box
         dots = []
@@ -416,9 +431,9 @@ class Kinetic(Base):
   background:#ffd23f; padding:2px 24px; box-decoration-break:clone; -webkit-box-decoration-break:clone; box-shadow:10px 10px 0 #0d0f12; }
 .stk.neg span { background:#ff2e4d; color:#fff; }
 .stk.cta span { background:var(--accent); color:#0d0f12; }
-.wd { left:40px; right:40px; top:880px; text-align:center; font-weight:800; font-size:150px; line-height:1; text-transform:uppercase;
-  color:#fff; -webkit-text-stroke:5px #0d0f12; paint-order:stroke fill; text-shadow:0 10px 30px rgba(0,0,0,0.6); }
-.wd.hl { color:#ffd23f; font-size:176px; }
+.wd { left:40px; right:40px; top:1060px; text-align:center; font-weight:800; font-size:100px; line-height:1; text-transform:uppercase;
+  color:#fff; -webkit-text-stroke:4px #0d0f12; paint-order:stroke fill; text-shadow:0 10px 30px rgba(0,0,0,0.6); }
+.wd.hl { color:#ffd23f; font-size:117px; }
 .wd.neg { color:#ff4d63; }
 .flash { inset:0; background:#fff; }
 .frame { inset:0; border:26px solid #ff2e4d; }
@@ -523,8 +538,8 @@ class Split(Base):
 .stat { flex:1; background:rgba(244,241,236,0.96); color:#0d0f12; border-radius:22px; padding:24px; text-align:center; }
 .stat b { display:block; font-size:120px; line-height:1; color:var(--accent); }
 .stat span { font-weight:700; font-size:40px; text-transform:uppercase; }
-.cap { left:70px; right:70px; top:1395px; text-align:center; }
-.cap span { display:inline; background:#f4f1ec; color:#0d0f12; font-weight:700; font-size:54px; line-height:1.4; padding:4px 18px;
+.cap { left:70px; right:70px; top:1470px; text-align:center; }
+.cap span { display:inline; background:#f4f1ec; color:#0d0f12; font-weight:700; font-size:36px; line-height:1.4; padding:3px 14px;
   border-radius:10px; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
 .endc { left:70px; right:70px; top:620px; background:#f4f1ec; color:#0d0f12; border-radius:30px; padding:40px; }
 .endc .q { font-weight:800; font-size:78px; line-height:1; text-transform:uppercase; }
@@ -603,15 +618,8 @@ class Split(Base):
                 self.A.add(sfx("ding"), kt, 0.6)
             if bi:
                 self.A.add(sfx("slide"), st - 0.05, 0.7)
-            # phụ đề hộp trắng theo cụm
-            for ci, ch in enumerate(chunk_words(b["words"], max_words=7, max_gap=0.5)):
-                c0 = self.w0(b) + ch[0][1]
-                nx = b["words"].index(ch[-1]) + 1
-                c1 = self.w0(b) + b["words"][nx][1] if nx < len(b["words"]) else st + du - 0.03
-                cid = f"c{bi}_{ci}"
-                txt = " ".join(w[0] for w in ch)
-                self.e(f"<div id='{cid}' class='cap clip' data-start='{c0:.3f}' data-duration='{c1 - c0:.3f}'><span>{html.escape(txt)}</span></div>")
-                self.a(f"tl.fromTo('#{cid}',{{y:30,opacity:0}},{{y:0,opacity:1,duration:0.16,ease:'power2.out'}},{c0:.3f});")
+            # phụ đề hộp trắng, từng chữ một
+            self.word_caps(b, bi, True, "tl.fromTo('#ID',{y:14,scale:0.85},{y:0,scale:1,duration:0.08,ease:'power2.out'},T0);")
         for i, c in enumerate(self.cuts):
             if i:
                 self.A.add(sfx("swish"), c, 0.35)
@@ -626,8 +634,8 @@ class Cinema(Base):
 .tw { left:80px; right:80px; top:780px; text-align:center; font-weight:500; font-size:96px; line-height:1.05; color:#fff;
   text-shadow:0 4px 30px rgba(0,0,0,0.7); }
 .tw span { opacity:0; }
-.cap { left:90px; right:90px; top:1380px; height:130px; text-shadow:0 2px 14px rgba(0,0,0,0.95); display:flex; align-items:center; justify-content:center; text-align:center;
-  font-weight:500; font-size:50px; line-height:1.18; color:#f4f1ec; }
+.cap { left:90px; right:90px; top:1440px; height:80px; text-shadow:0 2px 14px rgba(0,0,0,0.95); display:flex; align-items:center; justify-content:center; text-align:center;
+  font-weight:500; font-size:34px; line-height:1.18; color:#f4f1ec; }
 .note { left:80px; top:1180px; font-weight:700; font-size:64px; color:#fff; border-left:8px solid var(--accent); padding-left:26px;
   text-shadow:0 4px 20px rgba(0,0,0,0.8); }
 .sw { left:80px; right:80px; top:1100px; display:flex; justify-content:space-between; }
@@ -694,15 +702,8 @@ class Cinema(Base):
                 self.e(f"<div id='brand' class='clip' data-start='{st}' data-duration='{du}'>{html.escape(self.cfg['brand'])}</div>")
                 self.a(f"tl.fromTo('#brand',{{opacity:0}},{{opacity:1,duration:0.8}},{st+0.2});")
                 self.A.add(sfx("shimmer"), kt, 0.6)
-            # phụ đề thường, mờ dần
-            for ci, ch in enumerate(chunk_words(b["words"], max_words=8, max_gap=0.5)):
-                c0 = self.w0(b) + ch[0][1]
-                nx = b["words"].index(ch[-1]) + 1
-                c1 = self.w0(b) + b["words"][nx][1] if nx < len(b["words"]) else st + du - 0.03
-                cid = f"c{bi}_{ci}"
-                txt = " ".join(w[0] for w in ch)
-                self.e(f"<div id='{cid}' class='cap clip' data-start='{c0:.3f}' data-duration='{c1 - c0:.3f}'>{html.escape(txt)}</div>")
-                self.a(f"tl.fromTo('#{cid}',{{opacity:0}},{{opacity:1,duration:0.25}},{c0:.3f});")
+            # phụ đề thường, từng chữ một, mờ vào nhẹ
+            self.word_caps(b, bi, False, "tl.fromTo('#ID',{opacity:0},{opacity:1,duration:0.08},T0);")
         for i, c in enumerate(self.cuts):
             if i and any(abs(c - b["start"]) < 1e-3 and b.get("chapter") for b in self.beats):
                 self.A.add(sfx("boom"), c, 0.45)
