@@ -1,0 +1,74 @@
+[
+  {
+    "id": "hook",
+    "start": 0.0,
+    "dur": 2.8333333333333335,
+    "vo": "Cầu lông sắp có thay đổi lớn nhất trong gần 20 năm!"
+  },
+  {
+    "id": "date",
+    "start": 2.8333,
+    "dur": 5.233333333333333,
+    "vo": "Từ ngày 4 tháng 1 năm 2027, cầu lông chính thức bước vào kỷ nguyên 15 điểm."
+  },
+  {
+    "id": "intro",
+    "start": 8.0667,
+    "dur": 4.2,
+    "vo": "Tóm gọn luật mới trong đúng một phút, xem hết để không bị bắt lỗi khi ra sân nhé."
+  },
+  {
+    "id": "r1",
+    "start": 12.2667,
+    "dur": 4.466666666666667,
+    "vo": "Một. Trận đấu vẫn đánh ba ván, thắng hai ván là thắng trận."
+  },
+  {
+    "id": "r2",
+    "start": 16.7333,
+    "dur": 5.833333333333333,
+    "vo": "Hai. Mỗi ván giảm từ 21 xuống còn 15 điểm, và vẫn là pha nào cũng tính điểm."
+  },
+  {
+    "id": "r3",
+    "start": 22.5667,
+    "dur": 6.166666666666667,
+    "vo": "Ba. Hòa 14 đều thì phải thắng cách 2 điểm, ví dụ 16 14, hoặc 17 15."
+  },
+  {
+    "id": "r4",
+    "start": 28.7333,
+    "dur": 7.266666666666667,
+    "vo": "Bốn. Mỗi ván tối đa 21 điểm. Hòa 20 đều, ai ghi điểm thứ 21 trước là thắng ván."
+  },
+  {
+    "id": "r5",
+    "start": 36.0,
+    "dur": 6.933333333333334,
+    "vo": "Năm. Nghỉ giữa ván dời từ điểm 11 xuống điểm 8. Đổi sân ở ván quyết định cũng ở điểm 8."
+  },
+  {
+    "id": "myth",
+    "start": 42.9333,
+    "dur": 6.433333333333334,
+    "vo": "Cuối cùng, một hiểu lầm rất phổ biến. Khi giao cầu, đầu vợt có bắt buộc phải chúc xuống, thấp hơn tay không?"
+  },
+  {
+    "id": "height",
+    "start": 49.3667,
+    "dur": 8.666666666666666,
+    "vo": "Không cần nữa. Từ năm 2018 đã chuyển sang chiều cao cố định: lúc chạm cầu, toàn bộ quả cầu phải thấp hơn 1 mét 15 tính từ mặt sân."
+  },
+  {
+    "id": "note",
+    "start": 58.0333,
+    "dur": 6.533333333333333,
+    "vo": "Lưu ý: thể thức 3 ván 21 điểm vẫn được giữ làm phương án thay thế, nên ban tổ chức giải vẫn có thể chọn đánh 21."
+  },
+  {
+    "id": "outro",
+    "start": 64.5667,
+    "dur": 10.2,
+    "vo": "Luật mới áp dụng từ 4 tháng 1 năm 2027. Bạn nắm hết chưa? Lưu video lại và gửi ngay cho hội cầu lông của bạn nhé!"
+  }
+]

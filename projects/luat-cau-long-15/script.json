@@ -1,0 +1,83 @@
+{
+  "slug": "luat-cau-long-15-diem",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+12%",
+  "pitch": "+2Hz",
+  "brand": "ACM TUẤN QUANG",
+  "note": "Mỗi phần tử có data-word='x' sẽ hiện đúng lúc từ x được đọc (lần xuất hiện kế tiếp trong câu). data-anim: pop | fade | strike | draw | check.",
+  "scenes": [
+    {
+      "id": "hook",
+      "label": "",
+      "vo": "Cầu lông sắp có thay đổi lớn nhất trong gần 20 năm!",
+      "html": "<div class='center'><div class='t-mid' data-word='Cầu' data-anim='fade'>CẦU LÔNG</div><div class='t-xl accent' data-word='lớn' data-anim='pop'>ĐỔI LUẬT</div><div class='t-sm' data-word='20' data-anim='fade'>Thay đổi lớn nhất gần 20 năm</div></div>"
+    },
+    {
+      "id": "date",
+      "label": "",
+      "vo": "Từ ngày 4 tháng 1 năm 2027, cầu lông chính thức bước vào kỷ nguyên 15 điểm.",
+      "html": "<div class='center'><div class='t-sm' data-word='Từ' data-anim='fade'>ÁP DỤNG TỪ</div><div class='t-xl accent' data-word='4' data-anim='pop'>04.01.2027</div><div class='t-lg' data-word='kỷ' data-anim='pop'>KỶ NGUYÊN 15 ĐIỂM</div></div>"
+    },
+    {
+      "id": "intro",
+      "label": "",
+      "vo": "Tóm gọn luật mới trong đúng một phút, xem hết để không bị bắt lỗi khi ra sân nhé.",
+      "html": "<div class='center'><div class='pill' data-word='một' data-anim='pop'>1 PHÚT</div><div class='t-lg' data-word='Tóm' data-anim='fade'>LUẬT TÍNH ĐIỂM MỚI</div><div class='t-sm' data-word='xem' data-anim='fade'>Xem hết để ra sân không bị bắt lỗi</div></div>"
+    },
+    {
+      "id": "r1",
+      "label": "LUẬT 1 · VẪN ĐÁNH 3 VÁN",
+      "vo": "Một. Trận đấu vẫn đánh ba ván, thắng hai ván là thắng trận.",
+      "html": "<div class='center'><div class='num' data-word='Một' data-anim='pop'>01</div><div class='games'><div class='game' data-word='ba' data-anim='pop'>VÁN 1<span class='ck' data-word='thắng' data-anim='check'></span></div><div class='game' data-word='ba' data-anim='pop'>VÁN 2<span class='ck' data-word='hai' data-anim='check'></span></div><div class='game dim' data-word='ba' data-anim='pop'>VÁN 3</div></div><div class='t-sm' data-word='thắng' data-anim='fade'>Thắng 2 ván là thắng trận</div></div>"
+    },
+    {
+      "id": "r2",
+      "label": "LUẬT 2 · VÁN 15 ĐIỂM",
+      "vo": "Hai. Mỗi ván giảm từ 21 xuống còn 15 điểm, và vẫn là pha nào cũng tính điểm.",
+      "html": "<div class='center'><div class='num' data-word='Hai' data-anim='pop'>02</div><div class='swap'><span class='old' data-word='21' data-anim='fade'>21<i class='line' data-word='xuống' data-anim='strike'></i></span><span class='arrow' data-word='xuống' data-anim='fade'>→</span><span class='new accent' data-word='15' data-anim='pop'>15</span></div><div class='pill ghost' data-word='pha' data-anim='pop'>PHA NÀO CŨNG TÍNH ĐIỂM</div></div>"
+    },
+    {
+      "id": "r3",
+      "label": "LUẬT 3 · HÒA 14 ĐỀU",
+      "vo": "Ba. Hòa 14 đều thì phải thắng cách 2 điểm, ví dụ 16 14, hoặc 17 15.",
+      "html": "<div class='center'><div class='num' data-word='Ba' data-anim='pop'>03</div><div class='score' data-word='14' data-anim='pop'>14<b>:</b>14</div><div class='pill' data-word='cách' data-anim='pop'>THẮNG CÁCH 2 ĐIỂM</div><div class='ex'><div data-word='16' data-anim='fade'><span class='accent'>16</span> : 14 <span class='ck' data-word='16' data-anim='check'></span></div><div data-word='17' data-anim='fade'><span class='accent'>17</span> : 15 <span class='ck' data-word='17' data-anim='check'></span></div></div></div>"
+    },
+    {
+      "id": "r4",
+      "label": "LUẬT 4 · TỐI ĐA 21 ĐIỂM",
+      "vo": "Bốn. Mỗi ván tối đa 21 điểm. Hòa 20 đều, ai ghi điểm thứ 21 trước là thắng ván.",
+      "html": "<div class='center'><div class='num' data-word='Bốn' data-anim='pop'>04</div><div class='pill' data-word='tối' data-anim='pop'>TỐI ĐA 21 ĐIỂM</div><div class='score' data-word='20' data-anim='pop'><span class='accent' data-word='ghi' data-anim='tint'>21</span><b>:</b>20</div><div class='t-sm' data-word='thắng' data-anim='fade'>Điểm thứ 21 quyết định ván</div></div>"
+    },
+    {
+      "id": "r5",
+      "label": "LUẬT 5 · NGHỈ Ở ĐIỂM 8",
+      "vo": "Năm. Nghỉ giữa ván dời từ điểm 11 xuống điểm 8. Đổi sân ở ván quyết định cũng ở điểm 8.",
+      "html": "<div class='center'><div class='num' data-word='Năm' data-anim='pop'>05</div><div class='t-mid' data-word='Nghỉ' data-anim='fade'>NGHỈ GIỮA VÁN</div><div class='swap sm'><span class='old' data-word='11' data-anim='fade'>11<i class='line' data-word='xuống' data-anim='strike'></i></span><span class='arrow' data-word='xuống' data-anim='fade'>→</span><span class='new accent' data-word='8' data-anim='pop'>8</span></div><div class='t-mid' data-word='Đổi' data-anim='fade'>ĐỔI SÂN VÁN 3</div><div class='swap sm'><span class='old' data-word='Đổi' data-anim='fade'>11<i class='line' data-word='quyết' data-anim='strike'></i></span><span class='arrow' data-word='quyết' data-anim='fade'>→</span><span class='new accent' data-word='8#2' data-anim='pop'>8</span></div></div>"
+    },
+    {
+      "id": "myth",
+      "label": "HIỂU LẦM PHỔ BIẾN · GIAO CẦU",
+      "vo": "Cuối cùng, một hiểu lầm rất phổ biến. Khi giao cầu, đầu vợt có bắt buộc phải chúc xuống, thấp hơn tay không?",
+      "html": "<div class='center'><div class='t-sm' data-word='giao' data-anim='fade'>KHI GIAO CẦU</div><div class='q'><div data-word='đầu' data-anim='fade'>Đầu vợt chúc xuống?<i class='line' data-word='không' data-anim='strike'></i></div><div data-word='thấp' data-anim='fade'>Thấp hơn tay?<i class='line' data-word='không' data-anim='strike'></i></div></div><div class='stamp' data-word='không' data-anim='pop'>ĐÃ BỎ</div></div>"
+    },
+    {
+      "id": "height",
+      "label": "GIAO CẦU · CHIỀU CAO CỐ ĐỊNH",
+      "vo": "Không cần nữa. Từ năm 2018 đã chuyển sang chiều cao cố định: lúc chạm cầu, toàn bộ quả cầu phải thấp hơn 1 mét 15 tính từ mặt sân.",
+      "html": "<div class='center'><div class='pill' data-word='cố' data-anim='pop'>CHIỀU CAO CỐ ĐỊNH</div><svg class='chart' width='760' height='640' viewBox='0 0 760 640' fill='none'><path class='axis' data-word='chiều' data-anim='draw' d='M90 40 V580 H720' stroke='#a7a39c' stroke-width='6'/><text x='20' y='590' fill='#a7a39c' font-size='30' font-family='BC'>0 m</text><path data-word='1' data-anim='wipe' d='M90 200 H720' stroke='#ff7a1a' stroke-width='8' stroke-dasharray='26 18'/><text data-word='1' data-anim='fade' x='560' y='180' fill='#ff7a1a' font-size='52' font-weight='800' font-family='BC'>1,15 m</text><g data-word='toàn' data-anim='pop'><path d='M352 250 L448 250 L420 352 L380 352 Z' fill='#f4f1ec'/><path d='M372 290 H428 M366 320 H434' stroke='#0d1214' stroke-width='4'/><circle cx='400' cy='372' r='24' fill='#ff7a1a'/></g><text data-word='mặt' data-anim='fade' x='300' y='630' fill='#f4f1ec' font-size='34' font-family='BC'>MẶT SÂN</text></svg><div class='t-sm' data-word='toàn' data-anim='fade'>Cả quả cầu phải nằm dưới vạch</div></div>"
+    },
+    {
+      "id": "note",
+      "label": "LƯU Ý",
+      "vo": "Lưu ý: thể thức 3 ván 21 điểm vẫn được giữ làm phương án thay thế, nên ban tổ chức giải vẫn có thể chọn đánh 21.",
+      "html": "<div class='center'><div class='pill ghost' data-word='Lưu' data-anim='pop'>LƯU Ý</div><div class='t-lg' data-word='21' data-anim='pop'>3 VÁN × 21 ĐIỂM</div><div class='t-mid accent' data-word='thay' data-anim='fade'>VẪN LÀ PHƯƠNG ÁN THAY THẾ</div><div class='t-sm' data-word='ban' data-anim='fade'>Ban tổ chức giải có thể chọn</div></div>"
+    },
+    {
+      "id": "outro",
+      "label": "",
+      "vo": "Luật mới áp dụng từ 4 tháng 1 năm 2027. Bạn nắm hết chưa? Lưu video lại và gửi ngay cho hội cầu lông của bạn nhé!",
+      "html": "<div class='center'><div class='t-sm' data-word='Luật' data-anim='fade'>ÁP DỤNG TỪ</div><div class='t-xl accent' data-word='4' data-anim='pop'>04.01.2027</div><div class='t-lg' data-word='nắm' data-anim='pop'>NẮM HẾT CHƯA?</div><div class='pill' data-word='Lưu' data-anim='pop'>LƯU LẠI · GỬI CHO HỘI CẦU LÔNG</div></div>",
+      "tail": 1.2
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "thong-so-vot-cau",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "+15%",
+  "pitch": "+2Hz",
+  "tag": "GIẢI MÃ THÔNG SỐ",
+  "brand": "ACM TUẤN QUANG",
+  "scenes": [
+    {
+      "id": "hook",
+      "label": "",
+      "vo": "4U, G5, nặng đầu, speed 77, đọc thông số vợt với quả cầu mà rối não? Xem hết video này là hiểu hết.",
+      "html": "<div class='center' style='top:220px;height:1150px'><div style='position:relative;width:760px;height:900px;display:flex;justify-content:center;align-items:center'><svg width='330' height='840' viewBox='0 0 300 760' fill='none'><defs><pattern id='strh' width='22' height='22' patternUnits='userSpaceOnUse'><path d='M0 0H22M0 0V22' stroke='#5b6b6b' stroke-width='3'/></pattern></defs><ellipse cx='150' cy='190' rx='120' ry='165' fill='url(#strh)' stroke='#ff7a1a' stroke-width='16'/><path d='M150 355 L150 560' stroke='#ff7a1a' stroke-width='12'/><rect x='128' y='560' width='44' height='190' rx='14' fill='#ff7a1a'/></svg><div class='tag a' style='left:30px;top:150px' data-word='4U' data-anim='pop'>4U?</div><div class='tag' style='right:20px;top:90px' data-word='G5' data-anim='pop'>G5?</div><div class='tag' style='left:0;top:470px' data-word='Nặng' data-anim='pop'>NẶNG ĐẦU?</div><div class='tag a' style='right:0;top:560px' data-word='77' data-anim='pop'>SPEED 77?</div></div><div class='pill' data-word='hiểu' data-anim='pop'>GIẢI MÃ HẾT TRONG 1 VIDEO</div></div>"
+    },
+    {
+      "id": "u",
+      "label": "THÔNG SỐ 1",
+      "title": "TRỌNG LƯỢNG <em>“U”</em>",
+      "wipe": true,
+      "vo": "U là trọng lượng. Số càng lớn, vợt càng nhẹ. 3U khoảng 88 gam, 4U khoảng 83 gam, 5U khoảng 78 gam.",
+      "html": "<div class='center'><div class='scale' data-word='Số' data-anim='fade'><div class='bar'></div><div class='ends'><span>NẶNG</span><span>SỐ CÀNG LỚN → CÀNG NHẸ</span><span>NHẸ</span></div></div><div class='row'><div class='card' data-word='3U' data-anim='pop'><div class='big'>3U</div><div class='s'>≈ 88 g</div></div><div class='card on' data-word='4U' data-anim='pop'><div class='big accent'>4U</div><div class='s'>≈ 83 g</div></div><div class='card' data-word='5U' data-anim='pop'><div class='big'>5U</div><div class='s'>≈ 78 g</div></div></div></div>"
+    },
+    {
+      "id": "g",
+      "label": "THÔNG SỐ 2",
+      "title": "CỠ CÁN <em>“G”</em>",
+      "vo": "G là cỡ cán. Ở đa số hãng vợt, số G càng cao thì cán càng nhỏ.",
+      "html": "<div class='center'><div class='oct'><div data-word='G' data-anim='pop'><svg width='240' height='240' viewBox='0 0 240 240'><polygon points='222.0,162.2 162.2,222.0 77.8,222.0 18.0,162.2 18.0,77.8 77.8,18.0 162.2,18.0 222.0,77.8' fill='none' stroke='#f4f1ec' stroke-width='8'/></svg>G4<span class='s' style='font-size:34px;color:#a7a39c;font-weight:500'>TO</span></div><div data-word='G#2' data-anim='pop'><svg width='200' height='200' viewBox='0 0 200 200'><polygon points='185.0,135.2 135.2,185.0 64.8,185.0 15.0,135.2 15.0,64.8 64.8,15.0 135.2,15.0 185.0,64.8' fill='none' stroke='#f4f1ec' stroke-width='8'/></svg>G5</div><div data-word='cao' data-anim='pop'><svg width='160' height='160' viewBox='0 0 160 160'><polygon points='148.0,108.2 108.2,148.0 51.8,148.0 12.0,108.2 12.0,51.8 51.8,12.0 108.2,12.0 148.0,51.8' fill='none' stroke='#f4f1ec' stroke-width='8'/></svg><span class='accent'>G6</span><span style='font-size:34px;color:#a7a39c;font-weight:500'>NHỎ</span></div></div><div class='pill' data-word='nhỏ' data-anim='pop'>G CÀNG CAO = CÁN CÀNG NHỎ</div><div class='t-sm' data-word='đa' data-anim='fade'>Mỗi hãng có thể khác, nhớ xem bảng size</div></div>"
+    },
+    {
+      "id": "bal",
+      "label": "THÔNG SỐ 3",
+      "title": "ĐIỂM <em>CÂN BẰNG</em>",
+      "vo": "Điểm cân bằng. Nặng đầu cho cú đập uy lực. Nhẹ đầu linh hoạt hơn khi phòng thủ và đánh lưới. Cân bằng thì dung hòa cả hai.",
+      "html": "<div class='center' style='gap:26px'><div class='card wide' data-word='Nặng' data-anim='fade'><div><div class='h accent'>NẶNG ĐẦU</div><div class='s'>Đập cầu uy lực</div></div><svg width='200' height='60' viewBox='0 0 200 60'><path d='M10 30H190' stroke='#a7a39c' stroke-width='6'/><circle cx='170' cy='30' r='24' fill='#ff7a1a'/></svg></div><div class='card wide' data-word='Nhẹ' data-anim='fade'><div><div class='h'>NHẸ ĐẦU</div><div class='s'>Thủ và đánh lưới nhanh</div></div><svg width='200' height='60' viewBox='0 0 200 60'><path d='M10 30H190' stroke='#a7a39c' stroke-width='6'/><circle cx='30' cy='30' r='24' fill='#f4f1ec'/></svg></div><div class='card wide' data-word='Cân#2' data-anim='fade'><div><div class='h'>CÂN BẰNG</div><div class='s'>Dung hòa cả hai</div></div><svg width='200' height='60' viewBox='0 0 200 60'><path d='M10 30H190' stroke='#a7a39c' stroke-width='6'/><circle cx='100' cy='30' r='24' fill='#f4f1ec'/></svg></div></div>"
+    },
+    {
+      "id": "flex",
+      "label": "THÔNG SỐ 4",
+      "title": "ĐỘ CỨNG <em>THÂN VỢT</em>",
+      "vo": "Độ cứng thân vợt. Thân dẻo hợp với người vung tay chậm, mới chơi. Thân cứng dành cho người vung nhanh, trình cao.",
+      "html": "<div class='center'><div class='row'><div class='card on' style='width:410px' data-word='dẻo' data-anim='pop'><svg width='160' height='300' viewBox='0 0 160 300' fill='none'><path d='M80 290 Q60 180 110 60' stroke='#ff7a1a' stroke-width='12'/><ellipse cx='112' cy='45' rx='34' ry='44' stroke='#ff7a1a' stroke-width='10' transform='rotate(20 112 45)'/></svg><div class='h accent'>DẺO</div><div class='s'>Vung chậm<br/>Người mới chơi</div></div><div class='card' style='width:410px' data-word='cứng#2' data-anim='pop'><svg width='160' height='300' viewBox='0 0 160 300' fill='none'><path d='M80 290 L80 90' stroke='#f4f1ec' stroke-width='12'/><ellipse cx='80' cy='50' rx='34' ry='44' stroke='#f4f1ec' stroke-width='10'/></svg><div class='h'>CỨNG</div><div class='s'>Vung nhanh<br/>Trình độ cao</div></div></div></div>"
+    },
+    {
+      "id": "mat",
+      "label": "THÔNG SỐ 5",
+      "title": "<em>CHẤT LIỆU</em>",
+      "vo": "Chất liệu. Vợt carbon nhẹ và phản hồi tốt hơn vợt nhôm hay thép.",
+      "html": "<div class='center'><div class='row'><div class='card on' style='width:410px;position:relative' data-word='carbon' data-anim='pop'><span class='ck' data-word='tốt' data-anim='check'></span><div class='h accent'>CARBON</div><ul><li>Nhẹ hơn</li><li>Phản hồi tốt</li><li>Dân chơi chọn</li></ul></div><div class='card off' style='width:410px' data-word='nhôm' data-anim='fade'><div class='h'>NHÔM / THÉP</div><ul><li class='bad'>Nặng hơn</li><li class='bad'>Kém phản hồi</li></ul></div></div></div>"
+    },
+    {
+      "id": "ten",
+      "label": "THÔNG SỐ 6",
+      "title": "SỨC CĂNG <em>DÂY</em>",
+      "vo": "Căng dây. Mới chơi thì bắt đầu ở mức thấp trong khoảng cho phép của vợt, điểm ngọt rộng hơn, dễ đánh hơn. Căng cao kiểm soát tốt, nhưng đòi hỏi kỹ thuật chuẩn.",
+      "html": "<div class='center'><svg data-word='Căng' data-anim='fade' width='200' height='500' viewBox='0 0 300 760' fill='none'><defs><pattern id='strt' width='22' height='22' patternUnits='userSpaceOnUse'><path d='M0 0H22M0 0V22' stroke='#5b6b6b' stroke-width='3'/></pattern></defs><ellipse cx='150' cy='190' rx='120' ry='165' fill='url(#strt)' stroke='#f4f1ec' stroke-width='16'/><path d='M150 355 L150 560' stroke='#f4f1ec' stroke-width='12'/><rect x='128' y='560' width='44' height='190' rx='14' fill='#f4f1ec'/></svg><div class='scale' style='position:relative' data-word='thấp' data-anim='fade'><div class='bar' style='background:linear-gradient(90deg,#9fd3e6,#ff7a1a)'></div><div class='knob' style='left:40px' data-word='thấp' data-anim='pop'></div><div class='knob' style='left:720px;border-color:#e0493a' data-word='cao' data-anim='pop'></div><div class='ends'><span>THẤP: DỄ ĐÁNH</span><span>CAO: KIỂM SOÁT</span></div></div><div class='pill ghost' data-word='kỹ' data-anim='pop'>CĂNG CAO CẦN KỸ THUẬT CHUẨN</div></div>"
+    },
+    {
+      "id": "shut",
+      "label": "PHẦN 2",
+      "title": "<em>QUẢ CẦU</em>",
+      "wipe": true,
+      "vo": "Giờ đến quả cầu! Cầu lông vũ bay chuẩn nhất, dùng trong thi đấu, nhưng dễ hỏng. Cầu nhựa bền hơn nhiều, rất hợp để tập.",
+      "html": "<div class='center'><div class='row'><div class='card' style='width:410px' data-word='vũ' data-anim='pop'><svg width='150' height='202' viewBox='0 0 200 270' fill='none'><path d='M40 30 L160 30 L130 170 L70 170 Z' fill='#f4f1ec'/><path d='M60 40 L80 150 M100 30 L100 150 M140 40 L120 150' stroke='#0d1214' stroke-width='4' opacity='0.5'/><path d='M70 170 Q100 255 130 170 Z' fill='#ff7a1a'/></svg><div class='h'>LÔNG VŨ</div><ul><li data-word='chuẩn' data-anim='fade'>Bay chuẩn nhất</li><li data-word='thi' data-anim='fade'>Dùng thi đấu</li><li class='bad' data-word='hỏng' data-anim='fade'>Dễ hỏng</li></ul></div><div class='card on' style='width:410px' data-word='nhựa' data-anim='pop'><svg width='150' height='202' viewBox='0 0 200 270' fill='none'><path d='M40 30 L160 30 L130 170 L70 170 Z' fill='#ffd54a'/><path d='M58 70 H142 M66 110 H134' stroke='#0d1214' stroke-width='5' opacity='0.5'/><path d='M70 170 Q100 255 130 170 Z' fill='#ff7a1a'/></svg><div class='h accent'>NHỰA</div><ul><li data-word='bền' data-anim='fade'>Bền hơn nhiều</li><li data-word='tập' data-anim='fade'>Hợp để tập</li></ul></div></div></div>"
+    },
+    {
+      "id": "speed",
+      "label": "PHẦN 2",
+      "title": "SỐ <em>TỐC ĐỘ</em>",
+      "vo": "Số tốc độ, từ 76 đến 79. Sân nóng hoặc ở vùng cao thì chọn số thấp hơn. Sân lạnh thì chọn số cao hơn.",
+      "html": "<div class='center'><div class='row' style='gap:18px'><div class='tile' style='background:#9fd3e6' data-word='76' data-anim='pop'>76</div><div class='tile' style='background:#cfe6d9' data-word='76' data-anim='pop'>77</div><div class='tile' style='background:#ffb27a' data-word='79' data-anim='pop'>78</div><div class='tile' style='background:#ff7a1a' data-word='79' data-anim='pop'>79</div></div><div class='scale' style='width:740px' data-word='79' data-anim='fade'><div class='bar' style='background:linear-gradient(90deg,#9fd3e6,#ff7a1a)'></div><div class='ends'><span>CHẬM</span><span>NHANH</span></div></div><div class='chip' data-word='nóng' data-anim='pop'>SÂN NÓNG / VÙNG CAO → SỐ THẤP</div><div class='chip cool' data-word='lạnh' data-anim='pop'>SÂN LẠNH → SỐ CAO</div></div>"
+    },
+    {
+      "id": "pick",
+      "label": "BẢNG TÓM TẮT",
+      "title": "NGƯỜI MỚI <em>NÊN CHỌN</em>",
+      "vo": "Gợi ý cho người mới: vợt 4U, cân bằng, thân dẻo, khung carbon, đánh với cầu nhựa.",
+      "html": "<div class='center'><div class='check' data-word='Gợi' data-anim='fade'><div class='it'><span>Trọng lượng</span><span class='v'>4U <span class='ck' data-word='4U' data-anim='check'></span></span></div><div class='it'><span>Điểm cân bằng</span><span class='v'>CÂN BẰNG <span class='ck' data-word='bằng' data-anim='check'></span></span></div><div class='it'><span>Thân vợt</span><span class='v'>DẺO <span class='ck' data-word='dẻo' data-anim='check'></span></span></div><div class='it'><span>Chất liệu</span><span class='v'>CARBON <span class='ck' data-word='carbon' data-anim='check'></span></span></div><div class='it'><span>Quả cầu</span><span class='v'>CẦU NHỰA <span class='ck' data-word='nhựa' data-anim='check'></span></span></div></div></div>"
+    },
+    {
+      "id": "outro",
+      "label": "",
+      "tail": 1.2,
+      "vo": "Lưu video này lại cho lần đi mua vợt tới, và follow ACM Tuấn Quang để xem thêm nhé!",
+      "html": "<div class='center'><div class='t-mid' data-word='Lưu' data-anim='fade'>ĐI MUA VỢT?</div><div class='pill' data-word='Lưu' data-anim='pop'>LƯU VIDEO NÀY LẠI</div><div class='t-lg accent' data-word='follow' data-anim='pop'>ACM TUẤN QUANG</div><div class='t-sm' data-word='xem' data-anim='fade'>Follow để xem thêm mẹo cầu lông</div></div>"
+    }
+  ]
+}

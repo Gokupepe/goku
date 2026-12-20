@@ -1,0 +1,44 @@
+[
+  {
+    "id": "hook",
+    "start": 0.0,
+    "dur": 3.1333333333333333,
+    "vo": "Đồng đội vừa lốp cầu cao, sao bạn vẫn đứng trên lưới?"
+  },
+  {
+    "id": "danger",
+    "start": 3.1333,
+    "dur": 5.333333333333333,
+    "vo": "Quả lốp cao đó cho đối thủ cơ hội đập cầu. Một mình đồng đội phải gánh cả nửa sân sau."
+  },
+  {
+    "id": "rewind",
+    "start": 8.4667,
+    "dur": 1.1666666666666667,
+    "vo": "Tua lại nào."
+  },
+  {
+    "id": "fix",
+    "start": 9.6333,
+    "dur": 4.666666666666667,
+    "vo": "Đồng đội lốp cao phòng thủ? Lùi ngay về, dàn hàng ngang hai bên."
+  },
+  {
+    "id": "ready",
+    "start": 14.3,
+    "dur": 2.966666666666667,
+    "vo": "Giơ vợt sẵn sàng, đối thủ đập là đỡ được ngay."
+  },
+  {
+    "id": "rule",
+    "start": 17.2667,
+    "dur": 2.966666666666667,
+    "vo": "Nhớ nhé, đừng bao giờ để đồng đội phòng thủ một mình."
+  },
+  {
+    "id": "outro",
+    "start": 20.2333,
+    "dur": 6.366666666666666,
+    "vo": "Gửi ngay video này cho bạn đánh đôi của bạn, và theo dõi ACM Tuấn Quang để học thêm chiến thuật nhé!"
+  }
+]

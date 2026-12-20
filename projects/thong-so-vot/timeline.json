@@ -1,0 +1,68 @@
+[
+  {
+    "id": "hook",
+    "start": 0.0,
+    "dur": 7.833333333333333,
+    "vo": "4U, G5, nặng đầu, speed 77, đọc thông số vợt với quả cầu mà rối não? Xem hết video này là hiểu hết."
+  },
+  {
+    "id": "u",
+    "start": 7.8333,
+    "dur": 9.166666666666666,
+    "vo": "U là trọng lượng. Số càng lớn, vợt càng nhẹ. 3U khoảng 88 gam, 4U khoảng 83 gam, 5U khoảng 78 gam."
+  },
+  {
+    "id": "g",
+    "start": 17.0,
+    "dur": 5.0,
+    "vo": "G là cỡ cán. Ở đa số hãng vợt, số G càng cao thì cán càng nhỏ."
+  },
+  {
+    "id": "bal",
+    "start": 22.0,
+    "dur": 8.6,
+    "vo": "Điểm cân bằng. Nặng đầu cho cú đập uy lực. Nhẹ đầu linh hoạt hơn khi phòng thủ và đánh lưới. Cân bằng thì dung hòa cả hai."
+  },
+  {
+    "id": "flex",
+    "start": 30.6,
+    "dur": 7.333333333333333,
+    "vo": "Độ cứng thân vợt. Thân dẻo hợp với người vung tay chậm, mới chơi. Thân cứng dành cho người vung nhanh, trình cao."
+  },
+  {
+    "id": "mat",
+    "start": 37.9333,
+    "dur": 4.266666666666667,
+    "vo": "Chất liệu. Vợt carbon nhẹ và phản hồi tốt hơn vợt nhôm hay thép."
+  },
+  {
+    "id": "ten",
+    "start": 42.2,
+    "dur": 9.433333333333334,
+    "vo": "Căng dây. Mới chơi thì bắt đầu ở mức thấp trong khoảng cho phép của vợt, điểm ngọt rộng hơn, dễ đánh hơn. Căng cao kiểm soát tốt, nhưng đòi hỏi kỹ thuật chuẩn."
+  },
+  {
+    "id": "shut",
+    "start": 51.6333,
+    "dur": 8.233333333333333,
+    "vo": "Giờ đến quả cầu! Cầu lông vũ bay chuẩn nhất, dùng trong thi đấu, nhưng dễ hỏng. Cầu nhựa bền hơn nhiều, rất hợp để tập."
+  },
+  {
+    "id": "speed",
+    "start": 59.8667,
+    "dur": 8.266666666666667,
+    "vo": "Số tốc độ, từ 76 đến 79. Sân nóng hoặc ở vùng cao thì chọn số thấp hơn. Sân lạnh thì chọn số cao hơn."
+  },
+  {
+    "id": "pick",
+    "start": 68.1333,
+    "dur": 5.733333333333333,
+    "vo": "Gợi ý cho người mới: vợt 4U, cân bằng, thân dẻo, khung carbon, đánh với cầu nhựa."
+  },
+  {
+    "id": "outro",
+    "start": 73.8667,
+    "dur": 5.966666666666667,
+    "vo": "Lưu video này lại cho lần đi mua vợt tới, và follow ACM Tuấn Quang để xem thêm nhé!"
+  }
+]

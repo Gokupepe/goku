@@ -2,3 +2,14 @@ cache/
 build/
 output/
 __pycache__/
+projects/*/hf/
+projects/*/*.mp4
+projects/*/*.wav
+projects/*/storyboard/
+projects/*/*.mov
+projects/*/proxy/
+projects/*/broll/
+projects/*/src/
+projects/*/img/
+projects/*/out/
+projects/*/final/
