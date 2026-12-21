@@ -49,13 +49,15 @@ VIDEO = dict(
              shots=[S("pex:8053940", 0.5), S("2891", 1.0, "out")], hl=["bóng", "lì,", "lỏng"]),
         # spotlight: 3 nhịp quét tìm -> impact -> giọng đọc -> giữ
         dict(kind="spot", vo="Thử cái này nè.", lead=3 * G, hold=1.2, shots=[S("pex:8053314", 1.0)]),
-        dict(kind="card", vo="Quấn cán cao su Dolphin DP102.", shots=[S("pex:8053314", 4.0)]),
-        dict(kind="card", vo="Mặt nhám bám tay, thấm hút mồ hôi tốt, không nhớp dính.", shots=[S("pex:8053662", 1.0)]),
-        dict(kind="card", vo="Có vàng, xanh ngọc, đỏ, hồng, đen và trắng.", shots=[S("pex:8053487", 0.5)]),
-        dict(kind="card", vo="Một vỉ mười cuộn, cả nhóm chia nhau mỗi người một màu.", shots=[S("pex:8794912", 1.0)]),
-        dict(kind="card", vo="Người mua chấm bốn phẩy tám trên năm sao.", tail=G, shots=[S("pex:8053653", 1.0)]),
-        dict(kind="card", vo="Giờ đang giảm hai mươi phần trăm, lại miễn phí vận chuyển.", price=True, shots=[S("pex:8794913", 1.0)]),
-        dict(kind="cta", vo="Link ở giỏ hàng, bấm vào xem giá nha.", hold=1.0, shots=[S("pex:8053481", 1.0)]),
+        dict(kind="card", vo="Quấn cán cao su Dolphin DP102.", cv=("2886", 0.3), shots=[S("pex:8053314", 4.0)]),
+        dict(kind="card", vo="Mặt nhám bám tay, thấm hút mồ hôi tốt, không nhớp dính.", cv=("2891", 1.0), shots=[S("pex:8053662", 1.0)]),
+        dict(kind="card", vo="Có vàng, xanh ngọc, đỏ, hồng, đen và trắng.", cv=("2885", 0.3), shots=[S("pex:8053487", 0.5)]),
+        dict(kind="card", vo="Một vỉ mười cuộn, cả nhóm chia nhau mỗi người một màu.", cv=("2878", 0.3), shots=[S("pex:8794912", 1.0)]),
+        dict(kind="card", vo="Người mua chấm bốn phẩy tám trên năm sao.", cv=("2890", 1.0), shots=[S("pex:8053653", 1.0)]),
+        dict(kind="card", vo="Giờ đang giảm hai mươi phần trăm, lại miễn phí vận chuyển.", price=True, cv=("2884", 0.3), shots=[S("pex:8794913", 1.0)]),
+        dict(kind="card", vo="Giá có thể thay đổi theo chương trình khuyến mãi. Thấy một trăm ba mươi lăm nghìn là chốt ngay, kẻo lại về một trăm sáu mươi chín nghìn.",
+             urgent=True, tail=G, cv=("2886", 3.5), shots=[S("pex:8794912", 4.0)]),
+        dict(kind="cta", vo="Link ở giỏ hàng, bấm vào xem giá nha.", hold=1.0, cv=("2890", 6.0), shots=[S("pex:8053481", 1.0)]),
     ],
 )
 
@@ -116,7 +118,7 @@ CSS = """
 #card .sk { position:absolute; inset:0; background:#dedad3; border-radius:14px; }
 #card .ct { position:relative; height:100%; }
 #card .img { top:36px; height:270px; }
-#card .img .ct { border-radius:20px; background:url(assets/card.jpg) center/cover; }
+#cardvid { left:100px; top:318px; width:880px; height:270px; border-radius:20px; object-fit:cover; transform-origin:440px 448px; }
 #card .ttl { top:322px; height:84px; }
 #card .ttl .ct { font-weight:800; font-size:72px; line-height:84px; text-transform:uppercase; white-space:nowrap; }
 #card .pills { top:416px; height:58px; }
@@ -257,17 +259,24 @@ class Aff(Base):
                f"<div class='off'>{PRICE['off']}</div><div class='fs'>FREESHIP</div><div class='nt'>{html.escape(PRICE['note'])}</div></div></div>"
                f"<div class='f btn'><div class='fill'></div><div class='ct'>{CART.format(s=58, c='#0d0f12')}LINK Ở GIỎ HÀNG</div></div>"
                f"<div id='cur'><em>DP102</em></div></div>")
-        self.a(f"tl.fromTo('#card',{{y:60,scale:0.94,opacity:0}},{{y:0,scale:1,opacity:1,duration:0.4,ease:'expo.out'}},{c0});")
-        self.a(f"tl.to('#card',{{scale:1.03,duration:{cend-c0-0.6:.3f},ease:'sine.inOut'}},{c0+0.45:.3f});")
+        # khung ảnh = video quay thật, đặt ngay trên thẻ, đi theo đúng chuyển động của thẻ
+        self.e(f"<video id='cardvid' class='clip' src='cardvid.mp4' muted playsinline data-start='{c0}' data-duration='{cend-c0:.3f}'></video>")
+        for sel in ("#card", "#cardvid"):
+            self.a(f"tl.fromTo('{sel}',{{y:60,scale:0.94}},{{y:0,scale:1,duration:0.4,ease:'expo.out'}},{c0});")
+            self.a(f"tl.to('{sel}',{{scale:1.03,duration:{cend-c0-0.6:.3f},ease:'sine.inOut'}},{c0+0.45:.3f});")
+        self.a(f"tl.fromTo('#card',{{opacity:0}},{{opacity:1,duration:0.3}},{c0});")
+        self.a(f"tl.fromTo('#cardvid',{{opacity:0,filter:'blur(8px)'}},{{opacity:1,filter:'blur(0px)',duration:0.45,ease:'expo.out'}},{c0+0.4:.3f});")
         x, y, w, h = BOX["img"]
         self.a(f"tl.set('#cur',{{x:{x-12},y:{y-12},width:{w+24},height:{h+24}}},{c0});")
         self.A.add(sfx("whoosh"), c0 - 0.2, 0.7)
 
-        b2, b3, b4, bp, b5, bpr, b6 = B[1:8]
-        for bb in (b2, b3, b4, bp, b5, bpr, b6):
+        b2, b3, b4, bp, b5, bpr, bu, b6 = B[1:9]
+        for bb in (b2, b3, b4, bp, b5, bpr, bu, b6):
             self.vo(bb)
         w = lambda bb, word, n=1: find(word, bb["words"], self.w0(bb), n)
-        self.land("img", c0 + 0.35)
+        self.cursor_to("img", c0 + 0.35)
+        self.a(f"tl.to('#card .img .sk',{{opacity:0,duration:0.25}},{c0+0.4:.3f});")
+        self.A.add(sfx("tick"), c0 + 0.35, 0.5)
         self.land("ttl", w(b2, "Dolphin"))
         self.land("pills", w(b2, "cao"), "pop")
         # cụm sửa lỗi: hiện "cán trơn tuột" -> gạch -> "bám tay" bật lò xo
@@ -319,6 +328,15 @@ class Aff(Base):
         self.A.add(sfx("stamp"), t_g + 0.05, 0.8)
         self.A.add(sfx("ding"), t_g + 0.1, 0.4)
         self.A.add(sfx("pop"), t_m, 0.5)
+        # nhắc giá thay đổi: ghi chú sáng lên, giá mới nhấp nháy, giá gốc rung đỏ
+        t_n = w(bu, "thay")
+        self.a(f"tl.fromTo('#card .pr .nt',{{color:'#8b867f',scale:1}},{{color:'#e0262f',scale:1.15,transformOrigin:'right center',duration:0.25,ease:'back.out(2)',immediateRender:false}},{t_n:.3f});")
+        t_l = w(bu, "lăm")
+        self.a(f"tl.to('#card .pr .new',{{scale:1.15,duration:0.18,yoyo:true,repeat:3,ease:'sine.inOut'}},{t_l-0.3:.3f});")
+        self.A.add(sfx("pop"), t_l - 0.3, 0.5)
+        t_c = w(bu, "chín")
+        self.a(f"tl.fromTo('#card .pr .old',{{x:0,color:'#6d6a65'}},{{x:8,color:'#e0262f',duration:0.06,yoyo:true,repeat:7,ease:'none',immediateRender:false}},{t_c-0.5:.3f});")
+        self.A.add(sfx("tick"), t_c - 0.5, 0.6)
         # CTA: riser -> impact (đúng nhịp, đầu b6) -> sparkle; nút tô cam từ trái sang
         imp2 = b6["start"]
         self.cursor_to("btn", imp2)
@@ -335,7 +353,7 @@ class Aff(Base):
         self.A.add(sfx("impact"), imp2, 0.85)
         self.A.add(sfx("shimmer"), imp2 + 0.05, 0.6)
         self.A.add(sfx("ding"), imp2 + 0.1, 0.45)
-        for bi in range(1, 8):
+        for bi in range(1, 9):
             self.word_caps(B[bi], 100 + bi, True, "tl.fromTo('#ID',{y:14,scale:0.85},{y:0,scale:1,duration:0.08,ease:'power2.out'},T0);")
         assert slams <= 3
         # cắt cảnh b-roll: phồng nhẹ nền + swish (chỉ lớp nền, không tính là cú đập toàn màn)
@@ -380,6 +398,24 @@ def main(vid="v17"):
             cuts.append(round(b["start"] + acc, 3))
             acc += d
     assemble(parts, durs, None, HF / "bg.mp4")
+    # video quay thật cho khung ảnh của thẻ: mỗi đoạn thẻ một cảnh, đổi cảnh đúng nhịp
+    cparts = []
+    for b in beats:
+        if not b.get("cv"):
+            continue
+        n, t0 = b["cv"]
+        src = D / "proxy" / f"IMG_{n}.mp4"
+        avail = dur_of(src) - t0 - 0.05
+        slow = f"setpts={b['dur']/avail:.4f}*PTS," if avail < b["dur"] else ""
+        o = CACHE / f"cv_{n}_{t0}_{b['dur']}.mp4"
+        if not o.exists():
+            run(["ffmpeg", "-v", "error", "-y", "-ss", t0, "-i", src, "-t", b["dur"], "-vf",
+                 f"{slow}fps={FPS},scale=1320:405:force_original_aspect_ratio=increase,crop=1320:405,{LOOK['split']}",
+                 "-an", "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p", "-r", FPS, o])
+        cparts.append(o)
+    lst = HF / "cv.txt"
+    lst.write_text("".join(f"file '{p}'\n" for p in cparts))
+    run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", HF / "cardvid.mp4"])
 
     A = Mix()
     Gx = Aff(cfg, beats, cuts, total, A)
