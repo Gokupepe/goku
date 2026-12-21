@@ -32,6 +32,8 @@ def S(src, t=0, zoom="in"):
 
 
 BLUR = "gblur=sigma=26,eq=brightness=-0.28:saturation=0.8"
+# giá lấy từ trang shop (người dùng gửi ảnh): 169.000đ giảm 20% còn 135.200đ, Freeship — có thể đổi theo khuyến mãi
+PRICE = dict(old="169.000đ", new="135.200đ", off="-20%", note="*Giá theo khuyến mãi, có thể thay đổi")
 COLORS = [("Vàng", "#ffd21f", "vàng"), ("Xanh ngọc", "#3fd1b5", "ngọc"), ("Đỏ", "#e8323c", "đỏ"),
           ("Hồng", "#f7a8c4", "hồng"), ("Đen", "#15171a", "đen"), ("Trắng", "#f4f4f2", "trắng")]
 
@@ -52,6 +54,7 @@ VIDEO = dict(
         dict(kind="card", vo="Có vàng, xanh ngọc, đỏ, hồng, đen và trắng.", shots=[S("pex:8053487", 0.5)]),
         dict(kind="card", vo="Một vỉ mười cuộn, cả nhóm chia nhau mỗi người một màu.", shots=[S("pex:8794912", 1.0)]),
         dict(kind="card", vo="Người mua chấm bốn phẩy tám trên năm sao.", tail=G, shots=[S("pex:8053653", 1.0)]),
+        dict(kind="card", vo="Giờ đang giảm hai mươi phần trăm, lại miễn phí vận chuyển.", price=True, shots=[S("pex:8794913", 1.0)]),
         dict(kind="cta", vo="Link ở giỏ hàng, bấm vào xem giá nha.", hold=1.0, shots=[S("pex:8053481", 1.0)]),
     ],
 )
@@ -87,7 +90,7 @@ CSS = """
 .wd { left:40px; right:40px; top:1120px; text-align:center; font-weight:800; font-size:100px; line-height:1; text-transform:uppercase;
   color:#fff; -webkit-text-stroke:4px #0d0f12; paint-order:stroke fill; text-shadow:0 10px 30px rgba(0,0,0,0.6); }
 .wd.hl { color:var(--accent); font-size:116px; }
-.cap { left:70px; right:70px; top:1500px; text-align:center; }
+.cap { left:70px; right:70px; top:1512px; text-align:center; }
 .cap span { display:inline; background:#f4f1ec; color:#0d0f12; font-weight:700; font-size:36px; line-height:1.4; padding:3px 14px; border-radius:10px; }
 .flash { inset:0; background:#fff; }
 
@@ -107,36 +110,43 @@ CSS = """
 #stage .brand { position:absolute; left:0; right:0; top:300px; text-align:center; font-weight:800; font-size:32px; letter-spacing:0.3em; color:#8b867f; }
 
 /* ---- 2. thẻ sản phẩm tự điền ---- */
-#card { left:60px; top:290px; width:960px; height:1170px; background:#f4f1ec; color:#0d0f12; border-radius:34px;
+#card { left:60px; top:282px; width:960px; height:1210px; background:#f4f1ec; color:#0d0f12; border-radius:34px;
   box-shadow:0 40px 100px rgba(0,0,0,0.55); transform-origin:50% 40%; }
 #card .f { position:absolute; left:40px; right:40px; }
 #card .sk { position:absolute; inset:0; background:#dedad3; border-radius:14px; }
 #card .ct { position:relative; height:100%; }
-#card .img { top:40px; height:340px; }
+#card .img { top:36px; height:270px; }
 #card .img .ct { border-radius:20px; background:url(assets/card.jpg) center/cover; }
-#card .ttl { top:404px; height:84px; }
+#card .ttl { top:322px; height:84px; }
 #card .ttl .ct { font-weight:800; font-size:72px; line-height:84px; text-transform:uppercase; white-space:nowrap; }
-#card .pills { top:504px; height:58px; }
+#card .pills { top:416px; height:58px; }
 #card .pills .ct { display:flex; gap:14px; }
 #card .pill { background:#0d0f12; color:#f4f1ec; font-weight:700; font-size:32px; line-height:58px; padding:0 22px; border-radius:999px; }
-#card .fix { top:590px; height:96px; }
+#card .fix { top:490px; height:96px; }
 #card .fix .old { position:absolute; left:0; top:0; font-weight:800; font-size:66px; line-height:96px; color:#6d6a65; text-transform:uppercase; white-space:nowrap; transform-origin:left center; }
 #card .fix .old i { position:absolute; left:-6px; right:-6px; top:50%; height:9px; margin-top:-4px; background:#e0262f; border-radius:5px; transform-origin:left center; }
 #card .fix .new { position:absolute; left:0; top:0; font-weight:800; font-size:74px; line-height:96px; color:var(--accent); text-transform:uppercase; white-space:nowrap; transform-origin:left center; opacity:0; }
 #card .ln { height:58px; }
 #card .ln .ct { font-weight:700; font-size:46px; line-height:58px; white-space:nowrap; }
 #card .ln .mk { position:absolute; left:-8px; top:6px; height:46px; background:rgba(255,122,26,0.28); border-radius:6px; transform-origin:left center; }
-#card .l1 { top:706px; } #card .l2 { top:774px; }
+#card .l1 { top:596px; } #card .l2 { top:660px; }
 #card .l1 .mk { width:420px; } #card .l2 .mk { width:340px; }
-#card .sw { top:856px; height:80px; }
+#card .sw { top:734px; height:80px; }
 #card .sw .ct { display:flex; gap:22px; align-items:center; }
 #card .sw i { width:72px; height:72px; border-radius:50%; border:4px solid #fff; box-shadow:0 4px 14px rgba(0,0,0,0.25); }
-#card .rt { top:956px; height:70px; }
+#card .rt { top:830px; height:70px; }
 #card .rt .ct { display:flex; align-items:baseline; gap:18px; font-weight:800; }
 #card .rt b { font-size:66px; line-height:70px; color:var(--accent); }
 #card .rt span { font-weight:700; font-size:34px; color:#6d6a65; text-transform:uppercase; letter-spacing:0.06em; }
-#card .btn { top:1046px; height:96px; border-radius:22px; overflow:hidden; background:#d6d1c9; }
+#card .btn { top:1090px; height:96px; border-radius:22px; overflow:hidden; background:#d6d1c9; }
 #card .btn .fill { position:absolute; inset:0; background:var(--accent); transform-origin:left center; }
+#card .pr { top:916px; height:158px; }
+#card .pr .old { position:absolute; left:0; top:0; font-weight:700; font-size:50px; line-height:60px; color:#6d6a65; transform-origin:left center; }
+#card .pr .old i { position:absolute; left:-4px; right:-4px; top:50%; height:6px; margin-top:-3px; background:#e0262f; border-radius:3px; transform-origin:left center; }
+#card .pr .new { position:absolute; left:0; top:44px; font-weight:800; font-size:104px; line-height:104px; color:var(--accent); transform-origin:left 70%; opacity:0; }
+#card .pr .off { position:absolute; left:430px; top:66px; background:#e0262f; color:#fff; font-weight:800; font-size:44px; padding:2px 16px; border-radius:12px; opacity:0; }
+#card .pr .fs { position:absolute; left:590px; top:66px; background:#0d0f12; color:#f4f1ec; font-weight:800; font-size:44px; padding:2px 18px; border-radius:12px; opacity:0; }
+#card .pr .nt { position:absolute; right:0; top:14px; font-weight:500; font-size:24px; color:#8b867f; }
 #card .btn .ct { display:flex; align-items:center; justify-content:center; gap:18px; font-weight:800; font-size:54px; color:#0d0f12; }
 #cur { position:absolute; left:0; top:0; width:100px; height:100px; border:5px solid var(--accent); border-radius:18px;
   box-shadow:0 0 0 8px rgba(255,122,26,0.18), 0 0 26px rgba(255,122,26,0.55); }
@@ -145,9 +155,10 @@ CSS = """
 """
 
 # toạ độ các ô trong thẻ (left, top, width, height) — con trỏ nhảy theo bảng này
-BOX = {"img": (40, 40, 880, 340), "ttl": (40, 404, 880, 84), "pills": (40, 504, 880, 58), "fix": (40, 590, 880, 96),
-       "l1": (40, 706, 880, 58), "l2": (40, 774, 880, 58), "sw": (40, 856, 880, 80), "rt": (40, 956, 880, 70),
-       "btn": (40, 1046, 880, 96)}
+BOX = {"img": (40, 36, 880, 270), "ttl": (40, 322, 880, 84), "pills": (40, 416, 880, 58), "fix": (40, 490, 880, 96),
+       "l1": (40, 596, 880, 58), "l2": (40, 660, 880, 58), "sw": (40, 734, 880, 80), "rt": (40, 830, 880, 70),
+       "pr": (40, 916, 880, 158),
+       "btn": (40, 1090, 880, 96)}
 
 
 class Aff(Base):
@@ -242,6 +253,8 @@ class Aff(Base):
                f"<div class='f ln l2'>{sk}<div class='ct'><div class='mk'></div>Cao su mềm, êm tay</div></div>"
                f"<div class='f sw'>{sk}<div class='ct'>{sw}</div></div>"
                f"<div class='f rt'>{sk}<div class='ct'><b>★ <em style='font-style:normal' id='rv'>0,0</em>/5</b><span>Đánh giá người mua</span></div></div>"
+               f"<div class='f pr'>{sk}<div class='ct'><div class='old'>{PRICE['old']}<i></i></div><div class='new'>{PRICE['new']}</div>"
+               f"<div class='off'>{PRICE['off']}</div><div class='fs'>FREESHIP</div><div class='nt'>{html.escape(PRICE['note'])}</div></div></div>"
                f"<div class='f btn'><div class='fill'></div><div class='ct'>{CART.format(s=58, c='#0d0f12')}LINK Ở GIỎ HÀNG</div></div>"
                f"<div id='cur'><em>DP102</em></div></div>")
         self.a(f"tl.fromTo('#card',{{y:60,scale:0.94,opacity:0}},{{y:0,scale:1,opacity:1,duration:0.4,ease:'expo.out'}},{c0});")
@@ -250,8 +263,8 @@ class Aff(Base):
         self.a(f"tl.set('#cur',{{x:{x-12},y:{y-12},width:{w+24},height:{h+24}}},{c0});")
         self.A.add(sfx("whoosh"), c0 - 0.2, 0.7)
 
-        b2, b3, b4, bp, b5, b6 = B[1:7]
-        for bb in (b2, b3, b4, bp, b5, b6):
+        b2, b3, b4, bp, b5, bpr, b6 = B[1:8]
+        for bb in (b2, b3, b4, bp, b5, bpr, b6):
             self.vo(bb)
         w = lambda bb, word, n=1: find(word, bb["words"], self.w0(bb), n)
         self.land("img", c0 + 0.35)
@@ -292,6 +305,20 @@ class Aff(Base):
                f"tl.fromTo(o,{{v:0}},{{v:4.8,duration:1.1,ease:'power2.out',onUpdate:()=>{{el.textContent=o.v.toFixed(1).replace('.',',');}}}},{t_r+0.1:.3f});}})();")
         for k in range(7):
             self.A.add(sfx("tick"), t_r + 0.15 + k * 0.13, 0.3)
+        # giá: giá gốc hiện -> giữ cho đọc -> gạch, thu nhỏ -> giá mới bật lò xo + chip -20% + FREESHIP
+        t0 = bpr["start"] + 0.05
+        self.land("pr", t0)
+        t_g = max(w(bpr, "giảm"), t0 + 0.7)
+        self.a(f"tl.fromTo('#card .pr .old i',{{scaleX:0}},{{scaleX:1,duration:0.18,ease:'power2.in'}},{t_g-0.2:.3f});")
+        self.a(f"tl.to('#card .pr .old',{{scale:0.7,duration:0.2,ease:'power2.in'}},{t_g:.3f});")
+        self.a(f"tl.fromTo('#card .pr .new',{{scale:1.3,opacity:0}},{{scale:1,opacity:1,duration:0.5,ease:'back.out(2.4)',immediateRender:false}},{t_g+0.05:.3f});")
+        self.a(f"tl.fromTo('#card .pr .off',{{x:-30,opacity:0}},{{x:0,opacity:1,duration:0.25,ease:'back.out(2)',immediateRender:false}},{t_g+0.25:.3f});")
+        t_m = w(bpr, "miễn")
+        self.a(f"tl.fromTo('#card .pr .fs',{{scale:0.4,opacity:0}},{{scale:1,opacity:1,duration:0.35,ease:'back.out(2.6)',immediateRender:false}},{t_m:.3f});")
+        self.A.add(sfx("slash"), t_g - 0.2, 0.5)
+        self.A.add(sfx("stamp"), t_g + 0.05, 0.8)
+        self.A.add(sfx("ding"), t_g + 0.1, 0.4)
+        self.A.add(sfx("pop"), t_m, 0.5)
         # CTA: riser -> impact (đúng nhịp, đầu b6) -> sparkle; nút tô cam từ trái sang
         imp2 = b6["start"]
         self.cursor_to("btn", imp2)
@@ -303,12 +330,12 @@ class Aff(Base):
         self.a(f"tl.fromTo('#fl2',{{opacity:0.6}},{{opacity:0,duration:0.14,immediateRender:false}},{imp2:.3f});")
         self.a(f"tl.fromTo('#root',{{x:14,y:-8}},{{x:0,y:0,duration:0.22,ease:'rough({{strength:4,points:10}})',immediateRender:false}},{imp2:.3f});")
         slams += 1
-        self.sparkle("spk2", imp2 + 0.1, T - imp2 - 0.1, box=(80, 1462, 920, 20), n=14)
+        self.sparkle("spk2", imp2 + 0.1, T - imp2 - 0.1, box=(80, 1494, 920, 16), n=14)
         self.A.add(sfx("riser"), imp2 - 1.0, 0.8)
         self.A.add(sfx("impact"), imp2, 0.85)
         self.A.add(sfx("shimmer"), imp2 + 0.05, 0.6)
         self.A.add(sfx("ding"), imp2 + 0.1, 0.45)
-        for bi in range(1, 7):
+        for bi in range(1, 8):
             self.word_caps(B[bi], 100 + bi, True, "tl.fromTo('#ID',{y:14,scale:0.85},{y:0,scale:1,duration:0.08,ease:'power2.out'},T0);")
         assert slams <= 3
         # cắt cảnh b-roll: phồng nhẹ nền + swish (chỉ lớp nền, không tính là cú đập toàn màn)
