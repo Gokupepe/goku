@@ -1,0 +1,151 @@
+[
+ {
+  "title": "3 NĂM KHÔNG CÃI NHAU LÀ TỐT?",
+  "badge": "Trời: <b>QUANG</b>",
+  "vo": "Họ yêu nhau ba năm, chưa từng cãi nhau một câu. Rồi chia tay, sau cơn bão đầu tiên.",
+  "sfx": [
+   [
+    "thunder",
+    "vo_end",
+    0
+   ]
+  ],
+  "hold": 0.5
+ },
+ {
+  "title": "LÚC TRỜI QUANG",
+  "badge": "Sợi chỉ: <b>CHƯA THỬ</b>",
+  "vo": "Lúc trời quang, yêu nhau dễ lắm. Hẹn hò, chụp ảnh, nói thương nhau mỗi ngày. Nhưng chẳng ai biết người kia sợ gì, đau ở đâu, gục ngã thì trông thế nào."
+ },
+ {
+  "title": "CƠN GIÔNG ĐẦU TIÊN",
+  "badge": "Trời: <b>GIÔNG</b>",
+  "vo": "Rồi cơn giông đầu tiên đến. Anh mất việc, về nhà chỉ im lặng. Cô trách anh: sao chuyện gì anh cũng giấu em?",
+  "sfx": [
+   [
+    "rain",
+    0,
+    "all"
+   ],
+   [
+    "thunder",
+    0.3,
+    0
+   ]
+  ]
+ },
+ {
+  "title": "LÚC NÀY, BUÔNG TAY LÀ DỄ NHẤT",
+  "badge": "Sợi chỉ: <b>SẮP ĐỨT</b>",
+  "vo": "",
+  "silent": 2.2,
+  "caps": [
+   "Một câu “chia tay đi”…",
+   "là mọi thứ kết thúc."
+  ],
+  "sfx": [
+   [
+    "rain",
+    0,
+    "all"
+   ],
+   [
+    "creak",
+    0.4,
+    0
+   ]
+  ]
+ },
+ {
+  "title": "LẦN NÀY, CÔ Ở LẠI",
+  "badge": "Sợi chỉ: <b>1 NÚT THẮT</b>",
+  "vo": "Lần này, cô không nói chia tay. Cô đứng cạnh anh, nghiêng ô về phía anh, và chỉ hỏi: anh mệt lắm phải không?",
+  "sfx": [
+   [
+    "rain",
+    0,
+    "all"
+   ],
+   [
+    "knot",
+    "vo_end",
+    0
+   ]
+  ],
+  "hold": 0.5
+ },
+ {
+  "title": "MỘT NĂM SAU, ĐẾN LƯỢT ANH",
+  "badge": "Sợi chỉ: <b>2 NÚT THẮT</b>",
+  "vo": "Một năm sau, đến lượt cô gục ngã. Anh không hỏi gì nhiều, chỉ đứng đó che mưa cho cô, như cô từng che cho anh.",
+  "sfx": [
+   [
+    "rain",
+    0,
+    "all"
+   ],
+   [
+    "knot",
+    "vo_end",
+    0
+   ]
+  ],
+  "hold": 0.5
+ },
+ {
+  "title": "SỢI CHỈ CÓ NÚT THẮT",
+  "badge": "Sợi chỉ: <b>3 NÚT THẮT</b>",
+  "vo": "Sợi chỉ đi qua giông bão, không còn trơn láng nữa. Nó có những nút thắt. Nhưng mỗi nút thắt, là một lần cả hai đã không buông tay.",
+  "hold": 0.4
+ },
+ {
+  "title": "CHƯA QUA BÃO · ĐÃ QUA BÃO",
+  "badge": "",
+  "vo": "",
+  "silent": 2.6,
+  "caps": [
+   "Chưa qua bão: ngọt, chưa hiểu",
+   "Qua bão rồi: hiểu nhau sợ gì"
+  ]
+ },
+ {
+  "title": "THẤU HIỂU ĐẾN TỪ ĐÂU?",
+  "badge": "Trời: <b>TẠNH</b>",
+  "vo": "Thấu hiểu không đến từ những ngày vui. Nó đến từ những đêm cả hai cùng ướt mưa, mà không ai bỏ đi."
+ },
+ {
+  "title": "ĐỪNG SỢ CÃI NHAU",
+  "badge": "",
+  "vo": "Vậy nên, đừng sợ cãi nhau. Hãy sợ ngày giông bão đến, mà một trong hai đã buông tay trước.",
+  "katana": [
+   "ĐỪNG SỢ",
+   "“CÃI NHAU”",
+   "HÃY SỢ",
+   "“BUÔNG TAY”"
+  ],
+  "sfx": [
+   [
+    "whoosh",
+    1.45,
+    0
+   ]
+  ]
+ },
+ {
+  "title": "NGƯỜI CÙNG BẠN QUA BÃO",
+  "badge": "Sợi chỉ: <b>BỀN</b>",
+  "vo": "Người cùng bạn đi qua giông bão, mới là người hiểu bạn nhất. Còn bạn, đã cùng ai đi qua cơn bão nào chưa?",
+  "cta": [
+   "Hai bạn đã qua mấy cơn bão?",
+   "1 con số",
+   "+ kể cơn bão lớn nhất"
+  ],
+  "sfx": [
+   [
+    "chime",
+    0.6,
+    0
+   ]
+  ]
+ }
+]
