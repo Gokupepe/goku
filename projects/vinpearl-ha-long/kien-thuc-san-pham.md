@@ -4,6 +4,12 @@
 **Đã đọc:** trang 1–11 và 20–26. **Chưa có:** trang 12–19 (có lẽ là sảnh tiệc, hội nghị, spa) và trang 27–28.
 **Quy tắc:** video chỉ dùng số liệu có trong file này. Chỗ đánh dấu ⚠️ phải hỏi lại trước khi đưa lên hình.
 
+## Điểm nhấn do người dùng chốt (21/12/2026)
+- **Chỉ có 2 phòng Tổng thống (President Suites, 350 m²)**: điểm khan hiếm, dùng làm hook.
+- **Hồ bơi có diện tích lớn nhất** (bể ngoài trời 1.200 m²). ⚠️ Luật Quảng cáo cấm dùng "nhất", "duy nhất", "số một" nếu không có tài liệu hợp pháp chứng minh. Cần xác định "lớn nhất" so với phạm vi nào (Hạ Long? Quảng Ninh?) và có giấy tờ chứng minh không. Chưa có chứng minh thì trên video chỉ nói con số "1.200 m²".
+- Không ghi tầng (thấp/trung/cao) và không nhắc tên bếp trưởng: chỉ dùng **tên hạng phòng**.
+- Mọi đơn vị diện tích là **m²**.
+
 ## Định vị
 - **Slogan tiếng Anh:** *A PRIVATE ISLAND PARADISE IN THE HEART OF HA LONG*
 - **Slogan tiếng Việt:** *Lâu đài nghỉ dưỡng tráng lệ giữa vịnh biển kỳ quan*
@@ -25,19 +31,19 @@
 ## Vị trí và tổng quan (trang 3)
 - Nằm trên **đảo Rều, giữa vịnh Hạ Long**, có **tầm nhìn 360°** ra toàn vịnh.
 - Gần: vịnh Hạ Long (di sản thế giới), Bãi Cháy (trung tâm du lịch), Sun World Hạ Long, các hang động và đảo.
-- **Diện tích:** 78,235 m ⚠️ (tài liệu ghi "m", có lẽ là 78.235 m²)
+- **Diện tích:** 78.235 m²
 - **Số phòng:** 376
 - **Ẩm thực:** 03 nhà hàng + 02 quầy bar
 - **Hội họp:** 07 sảnh tiệc và phòng họp, phục vụ tối đa **670 khách**
-- **Bể bơi:** 01 bể trong nhà 302 m, 01 bể ngoài trời 1.200 m, 01 bể trẻ em 95 m ⚠️ (có lẽ là m²)
+- **Bể bơi:** 01 bể trong nhà 302 m², 01 bể ngoài trời **1.200 m²**, 01 bể trẻ em 95 m²
 - **Tiện ích khác:** Vincharm Spa, trung tâm thể hình, khu vui chơi trẻ em, sân tennis, sân pickleball…
 
 ## Hạng phòng (trang 5–10), tổng 117 + 205 + 20 + 20 + 2 + 12 = 376 ✔
 | Hạng phòng | Số phòng | Diện tích | Hướng / vị trí | Giường | Sức chứa |
 |---|---|---|---|---|---|
-| Deluxe Garden | 117 | 38 m² | Hướng vườn, tầng thấp & trung | 1 đôi / 2 đơn | tối đa 4 người ⚠️ |
-| Deluxe Ocean View | 205 | 38 m² | Tầng cao, nhìn ra biển | 1 King / 2 đơn | 2 NL + 1 TE |
-| Deluxe Terrace | 20 | 38 m² | Có sân hiên riêng, "tầng 1 gần sát biển, vài bước chân tới bãi cát" ⚠️ (dòng thông số lại ghi "tầng cao") | 2 đơn | 2 NL + 1 TE |
+| Deluxe Garden | 117 | 38 m² | Hướng vườn | 1 đôi / 2 đơn | tối đa 4 người |
+| Deluxe Ocean View | 205 | 38 m² | Nhìn ra biển | 1 King / 2 đơn | 2 NL + 1 TE |
+| Deluxe Terrace | 20 | 38 m² | Có sân hiên riêng, vài bước chân tới bãi cát | 2 đơn | 2 NL + 1 TE |
 | Executive Suites | 20 | 72–76 m² | Nhìn ra thành phố; phòng ngủ + phòng khách riêng | 1 King | 2 NL + 1 TE |
 | President Suites (Tổng thống) | **2** | **350 m²** | Nhìn ra biển; phòng khách + khu ăn + phòng ngủ riêng, bồn ngâm | 1 King | 2 NL + khách phụ (tối đa 4) |
 | Family Suites | 12 | 76 m² | Nhìn ra thành phố; giường tầng cho trẻ em | 1 King / 1 giường tầng | 2 NL + 2 TE |
@@ -45,7 +51,7 @@
 **Tiện nghi chung trong phòng:** két sắt điện tử, Smart TV, điện thoại trong nước và quốc tế, ấm đun nước, trà & cà phê, bàn là, cầu là, buồng tắm đứng & bồn tắm nằm, tủ quần áo, bàn làm việc, minibar, wifi.
 
 ## Ẩm thực (trang 20–26): "Tinh hoa ẩm thực quốc tế"
-- Có buffet quốc tế, món gọi theo thực đơn (à la carte) và set menu do bếp trưởng chế biến ⚠️ (tên bếp trưởng trong ảnh mờ, đọc được là "Khổng Quốc Thụy", cần xác nhận). Có set trà chiều kết hợp tinh hoa vùng miền.
+- Có buffet quốc tế, món gọi theo thực đơn (à la carte), set menu và set trà chiều kết hợp tinh hoa vùng miền.
 - Các điểm ăn uống:
 
 | Điểm | Vị trí | Giờ mở cửa | Nổi bật |
