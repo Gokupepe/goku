@@ -13,6 +13,6 @@ Chi tiết và bảng kiểm tra bước 4 (hook, giữ chân người xem, mâu
 
 ## Kênh
 - 5 nhân vật, mỗi nhân vật một series, mỗi video chỉ một phong cách. Bảng phân vai nằm trong skill quy-trinh-video.
-- Series chính: **Sợi chỉ đỏ** (Nét + bạn gái, nét mực trên giấy kem, sợi chỉ đỏ là đồ vật xuyên suốt).
+- Series chính: **Sợi chỉ đỏ** (anh hoodie xanh than + cô áo len kem, tóc nâu; minh họa phẳng có màu, toàn thân — `projects/soi-chi-do-lan-thu-10/chars.py`; sợi chỉ đỏ là đồ vật xuyên suốt, luôn buộc vào neo bàn tay). Bản nét mực cũ bị chê xấu, không dùng nữa.
 - Mẫu dựng video: `projects/soi-chi-do-tap-1/` (`./build.sh`).
 - Viết tiếng Việt có dấu đầy đủ. Không dùng nhạc hay hình có bản quyền. Không quy chụp, xúc phạm cả một giới khi tạo mâu thuẫn.

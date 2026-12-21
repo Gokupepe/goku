@@ -4,8 +4,7 @@ nhịp im lặng "diễn được thì đừng nói" (cảnh 3, 7), hồi tưở
 Chạy: python3 scenes.py script.json out/vo_fast out/html"""
 import json, os, random, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ink import boy, girl, nest, INK, RED, PAPER
-from base import bubble, knot, hand, L, R, TH, CSS as BASE
+from base import CSS as BASE
 
 LEAD, TAIL = 0.15, 0.15
 def lead(i): return 0.05 if i == 0 else LEAD
@@ -69,111 +68,7 @@ def static_caps(lines, dur):
         html += f'<div class="cap sil" style="animation-delay:{n*step:.2f}s;animation-duration:{step+0.05:.2f}s">{t}</div>'
     return html
 
-# ---------- cảnh ----------
-def rain(x0=0, x1=400, y1=400, n=34, seed=1):
-    r = random.Random(seed)
-    return "".join(f'<path class="rain" style="animation-delay:-{r.uniform(0,.8):.2f}s;animation-duration:{r.uniform(.55,.8):.2f}s" '
-                   f'd="M{r.uniform(x0,x1):.0f} {r.uniform(-60,y1):.0f} l-6 18" stroke="#8FA6BF" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>' for _ in range(n))
-
-def frayed(x, y, dx):  # đầu chỉ đứt, tua ra
-    return "".join(f'<path d="M{x} {y} q{dx*0.5} {o} {dx} {o*1.6}" stroke="{RED}" stroke-width="1.4" fill="none"/>' for o in (-3, 0, 3))
-
-def scene(i, ctx):
-    d = ctx["dur"]
-    if i == 0:   # kết cục trước: cô khóc cầm đầu chỉ đứt, anh quay lưng đi
-        p = R(-4)
-        return (f'<g class="walk">{nest(boy("back"), 228)}</g>{nest(girl("cry"), -4)}'
-                f'<path class="sway" d="M{p[0]} {p[1]} Q{p[0]+26} {p[1]-6} {p[0]+40} {p[1]+10}" {TH}/>{knot(*p)}{frayed(p[0]+40, p[1]+10, 10)}'
-                f'<text x="200" y="104" text-anchor="middle" font-size="96" font-weight="900" fill="{RED}" class="thump" style="transform-origin:200px 70px">10</text>'
-                f'<text x="200" y="132" text-anchor="middle" font-size="16" font-weight="800" fill="#6b625a">lần nói chia tay</text>')
-    if i == 1:   # hồi tưởng: đứng dưới mưa trước cửa sổ
-        q = L(196)
-        return (f'<rect x="22" y="40" width="150" height="130" rx="6" fill="#F6C98A" stroke="{INK}" stroke-width="2.4"/>'
-                f'<path d="M97 40 L97 170 M22 105 L172 105" stroke="{INK}" stroke-width="2"/>'
-                f'<path d="M22 40 Q50 90 34 170 M172 40 Q146 90 160 170" fill="none" stroke="{INK}" stroke-width="1.6" opacity=".6"/>'
-                f'<g class="glow"><circle cx="97" cy="105" r="70" fill="url(#warm)"/></g>'
-                f'{nest(boy("plead"), 196)}'
-                f'<path class="sway" d="M150 170 C 170 280 180 360 {q[0]} {q[1]}" {TH} style="filter:drop-shadow(0 0 3px #FF8A6B)"/>{knot(150,170)}{knot(*q)}'
-                + rain(0, 400, 400, 40, 3)
-                + bubble(200, 40, 150, "Anh xin lỗi…", "pop1") + bubble(186, 96, 190, "Em mở cửa đi mà", "pop2"))
-    if i == 2:   # muộn 10 phút, chỉ bắt đầu sờn
-        p, q = R(-14), L(204); mx = (p[0]+q[0])/2
-        clock = (f'<g class="pop1" style="transform-origin:330px 70px"><circle cx="330" cy="70" r="36" fill="#fff" stroke="{INK}" stroke-width="2.4"/>'
-                 f'<path d="M330 70 L330 46 M330 70 L348 78" stroke="{INK}" stroke-width="2.6" stroke-linecap="round"/>'
-                 f'<text x="330" y="132" text-anchor="middle" font-size="17" font-weight="800" fill="{RED}">+10 phút</text></g>')
-        return (f'{nest(girl("pout"), -14)}{nest(boy("plead"), 204)}{clock}'
-                f'<path d="M{p[0]} {p[1]} Q{mx} {p[1]-14} {q[0]} {q[1]}" {TH}/>{knot(*p)}{knot(*q)}'
-                f'<path d="M{mx-8} {p[1]-8} q8 -9 16 0" stroke="{RED}" stroke-width="1.3" fill="none"/>'
-                + bubble(60, 40, 130, "Xin lỗi em", "pop2"))
-    if i == 3:   # nhịp im lặng: hai tay kéo, chỉ tua ra
-        TT = f'stroke="{RED}" stroke-width="4" fill="none" stroke-linecap="round"'
-        strands = "".join(f'<path class="fray{k}" d="M165 210 Q200 {210+o} 235 210" stroke="{RED}" stroke-width="1.6" fill="none"/>' for k, o in enumerate([-18, -7, 7, 18]))
-        return (f'<g class="pull-l"><g transform="translate(70 210) scale(1.4) translate(-70 -210)">{hand(70, 210)}</g><path d="M70 210 L165 210" {TT}/></g>'
-                f'<g class="pull-r"><g transform="translate(330 210) scale(1.4) translate(-330 -210)">{hand(330, 210, True)}</g><path d="M235 210 L330 210" {TT}/></g>{strands}')
-    if i == 4:   # màn hình chat: xin lỗi ngắn dần
-        msgs = [("g", "Chia tay đi."), ("b", "Anh xin lỗi em nhiều lắm"), ("g", "Chia tay đi."), ("b", "Anh xin lỗi"),
-                ("g", "Chia tay đi."), ("b", "Xin lỗi"), ("g", "…")]
-        n = len(msgs); t0, t1 = 0.4, max(d - 1.2, 3)
-        rows = ""
-        for k, (who, t) in enumerate(msgs):
-            y = 76 + k * 42; w = 22 + len(t) * 8.6
-            x = 272 - w if who == "g" else 128
-            fill, col = ("#C8402F", "#fff") if who == "g" else ("#E8E2D8", INK)
-            dl = t0 + (t1 - t0) * k / (n - 1)
-            rows += (f'<g class="msg" style="animation-delay:{dl:.2f}s;transform-origin:{x + w/2}px {y}px">'
-                     f'<rect x="{x}" y="{y-16}" width="{w}" height="30" rx="14" fill="{fill}"/>'
-                     f'<text x="{x + w/2}" y="{y+4}" text-anchor="middle" font-size="14" font-weight="600" fill="{col}">{t}</text></g>')
-        return (f'<rect x="112" y="18" width="176" height="370" rx="26" fill="#fff" stroke="{INK}" stroke-width="2.6"/>'
-                f'<rect x="170" y="28" width="60" height="8" rx="4" fill="{INK}" opacity=".7"/>'
-                f'<text x="200" y="56" text-anchor="middle" font-size="12" fill="#8a8278">Em ♥</text>{rows}')
-    if i == 5:   # câu cô muốn nghe
-        p = R(40)
-        return (f'{nest(girl("hope"), 40)}'
-                f'<path class="sway" d="M{p[0]} {p[1]} C 250 370 330 400 410 372" {TH}/>{knot(*p)}'
-                f'<g class="pop1" style="transform-origin:250px 150px;animation-delay:{max(d-3.4,0.8):.2f}s">'
-                f'<circle cx="222" cy="170" r="5" fill="#fff" stroke="{INK}" stroke-width="2"/>'
-                f'<circle cx="238" cy="150" r="8" fill="#fff" stroke="{INK}" stroke-width="2"/>'
-                f'<path d="M226 126 Q204 96 236 80 Q248 44 296 52 Q336 36 364 66 Q398 80 384 112 Q392 142 352 142 L262 142 Q222 144 226 126 Z" fill="#fff" stroke="{INK}" stroke-width="2"/>'
-                f'<text x="304" y="92" text-anchor="middle" font-size="15" font-weight="700" fill="{RED}">Anh không cho em</text>'
-                f'<text x="304" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="{RED}">đi đâu cả.</text></g>')
-    if i == 6:   # chỉ căng → đứt đúng lúc "dừng lại đi"
-        p, q = R(-14), L(204); s = ctx["snap"]
-        return (f'{nest(girl("back"), -14)}{nest(boy("calm"), 204)}'
-                f'<g class="whole" style="animation-delay:{s:.2f}s"><path d="M{p[0]} {p[1]} L{q[0]} {q[1]}" stroke="{RED}" stroke-width="2.2" fill="none" class="taut"/></g>'
-                f'<g class="brk drop-l" style="transform-origin:{p[0]}px {p[1]}px;animation-delay:{s:.2f}s"><path d="M{p[0]} {p[1]} Q{p[0]+30} {p[1]-8} {p[0]+50} {p[1]-4}" {TH}/>{frayed(p[0]+50, p[1]-4, 8)}</g>'
-                f'<g class="brk drop-r" style="transform-origin:{q[0]}px {q[1]}px;animation-delay:{s:.2f}s"><path d="M{q[0]} {q[1]} Q{q[0]-30} {q[1]-8} {q[0]-50} {q[1]-4}" {TH}/>{frayed(q[0]-50, q[1]-4, -8)}</g>'
-                f'{knot(*p)}{knot(*q)}<rect class="snapfl" style="animation-delay:{s:.2f}s" x="0" y="0" width="400" height="400" fill="#fff"/>')
-    if i == 7:   # XƯA (ấm, mưa) / NAY (lạnh, quay lưng)
-        q = L(140)
-        top = (f'<g clip-path="url(#top)"><rect width="400" height="198" fill="#F3E2C4"/>'
-               f'<g transform="translate(0 -122) scale(1)">{nest(boy("plead"), 110, 148, 180)}</g>'
-               f'{rain(0, 400, 198, 22, 9)}<text x="22" y="34" font-size="20" font-weight="900" fill="#A0522D">XƯA</text></g>')
-        bot = (f'<g clip-path="url(#bot)"><rect y="202" width="400" height="198" fill="#D9DEE6"/>'
-               f'<g class="walk2">{nest(boy("back"), 110, 236, 180)}</g>'
-               f'<text x="22" y="236" font-size="20" font-weight="900" fill="#3F5A7A">NAY</text></g>')
-        return (f'<defs><clipPath id="top"><rect width="400" height="198"/></clipPath><clipPath id="bot"><rect y="202" width="400" height="198"/></clipPath></defs>'
-                f'{top}{bot}<rect y="198" width="400" height="4" fill="{RED}"/>')
-    if i == 8:   # 10 lần vs 1 lần
-        p = R(96)
-        tally = lambda x, y, n, col: "".join(
-            f'<path d="M{x + k*14} {y} l0 34" stroke="{col}" stroke-width="3.2" stroke-linecap="round" class="tl" style="animation-delay:{0.3 + k*0.12:.2f}s"/>' for k in range(n))
-        return (f'<text x="30" y="76" font-size="15" font-weight="800" fill="{INK}">Cô nói chia tay</text>{tally(30, 88, 10, RED)}'
-                f'<text x="370" y="76" text-anchor="end" font-size="15" font-weight="800" fill="{INK}">Anh nói</text>{tally(356, 88, 1, "#3F5A7A")}'
-                f'{nest(girl("cry"), 96)}'
-                f'<path class="sway" d="M{p[0]} {p[1]} Q{p[0]+20} {p[1]-6} {p[0]+30} {p[1]+10}" {TH}/>{knot(*p)}{frayed(p[0]+30, p[1]+10, 8)}')
-    if i == 9:   # nền cho katana: hai người, chỉ được nối lại thành nơ
-        p, q = R(-10), L(200); m = ((p[0]+q[0])/2, p[1]-4)
-        return (f'<circle class="glow" cx="200" cy="230" r="170" fill="url(#warm)"/>{nest(girl("smile"), -10)}{nest(boy("smile"), 200)}'
-                f'<path d="M{p[0]} {p[1]} Q{m[0]-14} {m[1]-6} {m[0]} {m[1]} Q{m[0]+14} {m[1]-6} {q[0]} {q[1]}" {TH}/>{knot(*p)}{knot(*q)}')
-    if i == 10:  # buông bỏ trong tử tế: mỗi người giữ một đầu chỉ, đứng xa nhau
-        p, q = R(-40), L(236)
-        return (f'{nest(girl("neutral"), -40)}{nest(boy("calm"), 236)}'
-                f'<path d="M{p[0]} {p[1]} Q{p[0]+20} {p[1]+6} {p[0]+30} {p[1]+18}" {TH}/>{frayed(p[0]+30, p[1]+18, 6)}{knot(*p)}'
-                f'<path d="M{q[0]} {q[1]} Q{q[0]-20} {q[1]+6} {q[0]-30} {q[1]+18}" {TH}/>{frayed(q[0]-30, q[1]+18, -6)}{knot(*q)}'
-                f'<text x="200" y="64" text-anchor="middle" font-size="22" font-weight="800" fill="{INK}">Anh không hết thương.</text>'
-                f'<text x="200" y="96" text-anchor="middle" font-size="22" font-weight="800" fill="{RED}" class="fadein" style="animation-delay:1.4s">Anh chỉ hết sức.</text>'
-                f'<text x="200" y="140" text-anchor="middle" font-size="13" fill="#6b625a" class="fadein" style="animation-delay:{max(d-END_HOLD,2):.2f}s">Tập sau: nếu được nói lại lần thứ mười…</text>')
-    return ""
+from canh import scene  # cảnh v2: nhân vật màu, toàn thân (chars.py)
 
 CSS2 = """
 .s0 .title,.s0 .frame{animation:none!important}
@@ -201,7 +96,7 @@ CSS2 = """
  font-size:13px;font-weight:700;letter-spacing:.5px;display:flex;gap:6px;align-items:center}
 .state b{color:#FF6B57;font-weight:900}.state i{width:16px;height:3px;border-radius:2px;background:#C8402F;display:block}
 /* hồi tưởng */
-.s1 .frame svg.sc{filter:sepia(.55) saturate(1.1)}
+.s1 .frame svg.sc{filter:sepia(.35) saturate(1.05)}
 .stamp{position:absolute;left:14px;top:12px;z-index:3;padding:4px 10px;border:2px solid #A0522D;color:#A0522D;font-weight:900;font-size:15px;letter-spacing:2px;border-radius:6px;transform:rotate(-6deg);background:rgba(246,239,230,.85)}
 .rain{animation:rain linear infinite}@keyframes rain{from{transform:translate(0,0)}to{transform:translate(-14px,60px)}}
 /* chat */
