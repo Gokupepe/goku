@@ -1,0 +1,67 @@
+[
+ {
+  "title": "LẦN THỨ 10 CÔ NÓI CHIA TAY",
+  "state": "ĐỨT",
+  "vo": "Lần thứ mười cô nói chia tay, anh ấy gật đầu thật."
+ },
+ {
+  "title": "QUAY LẠI LẦN THỨ 1",
+  "state": "LÀNH",
+  "vo": "Quay lại lần thứ nhất. Chỉ vì anh quên nhắn tin chúc ngủ ngon. Nửa đêm, anh đạp xe sang nhà cô, đứng dưới mưa xin lỗi, đến khi cô mở cửa. Cô cười, bảo: lần sau đừng để em buồn nữa."
+ },
+ {
+  "title": "LẦN THỨ 5",
+  "state": "SỜN",
+  "vo": "Lần thứ năm, vì anh đến muộn mười phút. Anh vẫn xin lỗi, vẫn nhận hết lỗi về mình. Nhưng lần này, anh không còn chạy nữa."
+ },
+ {
+  "title": "MỖI LẦN XIN LỖI, SỢI CHỈ MÒN THÊM",
+  "state": "MÒN",
+  "vo": "",
+  "silent": 2.0,
+  "caps": [
+   "Không ai nói ra…",
+   "nhưng sợi chỉ thì nhớ hết."
+  ]
+ },
+ {
+  "title": "LẦN THỨ 9",
+  "state": "MÒN",
+  "vo": "Lần thứ chín, anh xin lỗi mà không còn biết mình sai ở đâu. Câu xin lỗi ngắn dần. Còn cô, vẫn đợi một câu khác."
+ },
+ {
+  "title": "CÂU CÔ ẤY MUỐN NGHE",
+  "state": "MÒN",
+  "vo": "Cô không muốn đi. Mỗi lần nói chia tay, cô chỉ chờ anh nói: anh không cho em đi đâu cả."
+ },
+ {
+  "title": "LẦN THỨ 10",
+  "state": "CĂNG",
+  "vo": "Lần thứ mười, cô lại nói câu quen thuộc. Anh im lặng rất lâu. Rồi anh nói: ừ. Mình dừng lại đi."
+ },
+ {
+  "title": "XƯA · NAY",
+  "state": "",
+  "vo": "",
+  "silent": 2.5,
+  "caps": [
+   "XƯA: anh đứng dưới mưa chờ em",
+   "NAY: anh quay lưng, không níu nữa"
+  ]
+ },
+ {
+  "title": "NGƯỜI NÓI 10 LẦN LẠI KHÓC",
+  "state": "ĐỨT",
+  "vo": "Người nói chia tay mười lần, lại là người khóc. Còn người chỉ nói một lần, đã đau đủ chín lần trước đó."
+ },
+ {
+  "title": "ĐỪNG ĐEM CHIA TAY RA THỬ LÒNG",
+  "state": "",
+  "vo": "Con gái à, buồn thì nói em buồn, đừng nói chia tay. Con trai à, xin lỗi cho xong chuyện, không bằng hỏi một câu: vì sao em buồn?"
+ },
+ {
+  "title": "ANH KHÔNG HẾT THƯƠNG",
+  "state": "ĐỨT",
+  "vo": "Anh không hết thương. Anh chỉ hết sức, để níu thêm một lần nữa. Còn bạn, nếu được nói lại lần thứ mười, bạn sẽ nói gì?"
+ }
+]

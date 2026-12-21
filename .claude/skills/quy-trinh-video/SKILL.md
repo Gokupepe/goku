@@ -26,6 +26,14 @@ Khung chung của kênh: nền tối có hạt sáng, tiêu đề IN HOA 5–8 c
 - Bản dài (2–3 phút) thêm **trích dẫn người nổi tiếng** sau hồi 3.
 - Tham khảo `short-drama-develop` (references/genre-and-hook-playbook.md, chủ đề tình cảm: "độc thoại ngắn + hình ảnh tương phản") và `short-drama-write` (thoại, `scripts/duration_estimate.py`).
 - **Một đồ vật mang ý nghĩa xuyên suốt** đổi trạng thái theo mạch truyện; mỗi câu trừu tượng có một hình ảnh cụ thể.
+- **Áp dụng drama-skills cho bản ≥ 1 phút** (mẫu: `projects/soi-chi-do-lan-thu-10/`, đọc `kich-ban.md` để xem bảng đối chiếu):
+  - Kể ngược: cảnh 0 là kết cục, có một con số hoặc hình đập vào mắt; cảnh 1 bắt đầu bằng "Quay lại…" (script-craft §7.1).
+  - Đếm mốc thời gian (lần 1 → 5 → 9 → 10) để người xem chờ tới mốc cuối.
+  - Mỗi cảnh trả lời 4 câu: muốn gì / ai cản / phá thế nào / **dừng ở đâu** (script-craft §3). Cảnh kết thúc ở một câu treo.
+  - Diễn được thì đừng nói (§4.4): 1–2 nhịp im lặng ≤ 2,5 giây, chỉ hình + chữ + tiếng động; các đoạn không lời cộng lại không quá 4 giây liên tục.
+  - Thẻ 破镜重圆: lý do cụ thể (không dùng "tính không hợp"), hồi tưởng tương phản XƯA ấm / NAY lạnh, nhãn trạng thái đồ vật (LÀNH → SỜN → MÒN → CĂNG → ĐỨT), kết buông bỏ trong tử tế.
+  - Cuối video có móc tập sau + CTA dễ trả lời (comment một con số).
+  - Đo nhịp: `python3 -I ~/.claude/skills/short-drama-breakdown/scripts/breakdown_tool.py measure <mp4> --out <dir> --scene-threshold 0.08`. Mốc tham chiếu: video mẫu 4,0 chữ/giây, video của kênh 4,3–4,5 chữ/giây.
 - Hải Đăng đọc nhanh: khoảng 5 âm tiết/giây sau khi tăng tốc 7%. Video 45–55 giây ≈ 220–260 âm tiết.
 - Lưu `projects/<series>-tap-N/kich-ban.md` + `script.json` (`[[tiêu đề, lời đọc], ...]`).
 
