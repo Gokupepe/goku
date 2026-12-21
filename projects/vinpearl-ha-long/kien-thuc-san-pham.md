@@ -5,8 +5,9 @@
 **Quy tắc:** video chỉ dùng số liệu có trong file này. Chỗ đánh dấu ⚠️ phải hỏi lại trước khi đưa lên hình.
 
 ## Điểm nhấn do người dùng chốt (21/12/2026)
-- **Chỉ có 2 phòng Tổng thống (President Suites, 350 m²)**: điểm khan hiếm, dùng làm hook.
-- **Hồ bơi có diện tích lớn nhất** (bể ngoài trời 1.200 m²). ⚠️ Luật Quảng cáo cấm dùng "nhất", "duy nhất", "số một" nếu không có tài liệu hợp pháp chứng minh. Cần xác định "lớn nhất" so với phạm vi nào (Hạ Long? Quảng Ninh?) và có giấy tờ chứng minh không. Chưa có chứng minh thì trên video chỉ nói con số "1.200 m²".
+- **Câu chữ đã chốt cho video (dùng nguyên văn):**
+  - "**Hồ bơi rộng tới 1.200 m²**" (bể ngoài trời). Không dùng chữ "lớn nhất".
+  - "**Có tới 2 phòng Tổng thống President Suite**" (mỗi phòng 350 m²). Không dùng chữ "duy nhất".
 - Không ghi tầng (thấp/trung/cao) và không nhắc tên bếp trưởng: chỉ dùng **tên hạng phòng**.
 - Mọi đơn vị diện tích là **m²**.
 
