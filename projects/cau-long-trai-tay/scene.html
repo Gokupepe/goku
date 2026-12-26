@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Trái tay chéo sân · phân tích 3D</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;800;900&family=JetBrains+Mono:wght@600;800&display=block">
+  <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+// Phân tích 3D cú trái tay chéo sân (cầu lông) — dựng bằng engine doorlessai/explainer-video.
+// Người mô hình dùng IK hai đoạn; đường bay cầu mô phỏng có lực cản không khí (vận tốc giới hạn 6,8 m/s).
+// Số liệu hiển thị TÍNH TỪ MÔ PHỎNG này, là ước tính minh hoạ.
+import * as THREE from "three";
+import { ExplainerStage } from "/core/runtime/stage.js";
+import { clamp, lerp, smoothstep } from "/core/runtime/motion.js";
+
+const VO = __VO__;
+const DUR = VO.total, L = VO.lines;
+await document.fonts.load('900 80px "Be Vietnam Pro"'); await document.fonts.load('800 40px "Be Vietnam Pro"'); await document.fonts.load('800 40px "JetBrains Mono"');
+const face = '"Be Vietnam Pro", sans-serif', mono = '"JetBrains Mono", monospace';
+const B = L.map((l, i) => [i ? l.start - .15 : 0, i + 1 < L.length ? L[i + 1].start - .15 : DUR]); // khung thời gian từng nhịp
+const beatOf = t => { for (let i = B.length - 1; i >= 0; i--) if (t >= B[i][0]) return i; return 0; };
+const TAU = Math.PI * 2, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0);
+const CY = "#5ff3e6", OR = "#ff8a3d";
+
+const stage = new ExplainerStage({ id: "cau-long-trai-tay", title: "Trái tay chéo sân · phân tích 3D", duration: DUR, fps: 30,
+  events: [
+    ...B.slice(1).map(([a]) => ({ t: a, sfx: "whoosh", gain: .45 })),
+    { t: B[3][0] + .1, sfx: "pop", gain: .6 }, { t: B[7][0] + .05, sfx: "click", gain: .8 },
+    { t: B[9][0] + .4, sfx: "data_tick", gain: .6 }, { t: B[10][0] + .3, sfx: "chime", gain: .6 }, { t: B[12][0] + .1, sfx: "pop", gain: .6 },
+  ] });
+stage.meta.bgm = "cyber_grid";
+
+// ---------- renderer riêng (nền tối, ánh hologram) ----------
+const canvas3 = document.createElement("canvas");
+const renderer = new THREE.WebGLRenderer({ canvas: canvas3, antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); scene.fog = new THREE.FogExp2("#062a2e", .035);
+const camera = new THREE.PerspectiveCamera(42, 9 / 16, .05, 200);
+scene.add(new THREE.HemisphereLight("#bffcff", "#04191b", 1.1));
+const key = new THREE.DirectionalLight("#e8ffff", 1.6); key.position.set(4, 9, 6); scene.add(key);
+const holo = (c = CY, o = .9) => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: .35, roughness: .35, metalness: .15, transparent: true, opacity: o });
+const lineMat = (c = CY, o = .8) => new THREE.LineBasicMaterial({ color: c, transparent: true, opacity: o });
+
+// ---------- sân cầu lông (13,40 × 6,10 m), lưới ở z = 0 ----------
+function seg(a, b, mat) { const g = new THREE.BufferGeometry().setFromPoints([a, b]); const l = new THREE.Line(g, mat); scene.add(l); return l; }
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: "#07343a", roughness: .9 }));
+floor.rotation.x = -Math.PI / 2; scene.add(floor);
+const grid = new THREE.GridHelper(60, 120, "#0d5a60", "#0b484d"); grid.position.y = .001; scene.add(grid);
+const CL = lineMat("#9ffff6", .95);
+const X = [-3.05, -2.59, 2.59, 3.05], Z = [-6.7, -5.94, -1.98, 1.98, 5.94, 6.7];
+for (const x of X) seg(V(x, .005, -6.7), V(x, .005, 6.7), CL);
+for (const z of Z) seg(V(-3.05, .005, z), V(3.05, .005, z), CL);
+seg(V(0, .005, 1.98), V(0, .005, 6.7), CL); seg(V(0, .005, -1.98), V(0, .005, -6.7), CL);
+for (const x of [-3.05, 3.05]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(.02, .02, 1.55, 8), holo("#d8fffb", .9)); p.position.set(x, .775, 0); scene.add(p); }
+const net = []; for (let i = 0; i <= 61; i++) net.push(V(-3.05 + i * .1, .79, 0), V(-3.05 + i * .1, 1.524, 0));
+for (let j = 0; j <= 7; j++) net.push(V(-3.05, .79 + j * .105, 0), V(3.05, .79 + j * .105, 0));
+scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(net), lineMat("#7fe9e0", .28)));
+seg(V(-3.05, 1.524, 0), V(3.05, 1.524, 0), lineMat("#ffffff", 1));
+
+// ---------- khung xương: keyframe theo thời gian chuyển động m ----------
+const N = (x, y, z) => V(x, y, z).normalize();
+const KEYS = [ // m, pelvis, hướng mặt, chân trái, chân phải, hướng bàn chân phải, cúi người
+  { m: 0.00, P: V(0, .86, 4.2), f: N(0, 0, -1), LF: V(-.27, 0, 4.3), RF: V(.27, 0, 4.2), rfd: N(0, 0, -1), lean: .08 },
+  { m: 0.35, P: V(-.62, .80, 3.6), f: N(-.45, 0, -.9), LF: V(-.78, 0, 3.8), RF: V(.12, 0, 4.05), rfd: N(-.3, 0, -.95), lean: .12 },
+  { m: 0.70, P: V(-1.38, .68, 2.72), f: N(-.8, 0, .6), LF: V(-.98, 0, 2.95), RF: V(-1.97, 0, 2.31), rfd: N(-.89, 0, -.45), lean: .18 },
+  { m: 0.85, P: V(-1.5, .62, 2.6), f: N(-.8, 0, .6), LF: V(-.98, 0, 2.95), RF: V(-1.99, 0, 2.30), rfd: N(-.89, 0, -.45), lean: .2 },
+  { m: 1.10, P: V(-1.46, .66, 2.62), f: N(-.6, 0, .2), LF: V(-.98, 0, 2.95), RF: V(-1.99, 0, 2.30), rfd: N(-.89, 0, -.45), lean: .16 },
+];
+const CONTACT = V(-2.45, 1.66, 1.90), RD_CONTACT = N(-.70, .62, -.36);
+const TARGET = V(1.55, 0, -1.95);
+function interp(m, k) {
+  let i = 0; while (i < KEYS.length - 2 && m > KEYS[i + 1].m) i++;
+  const a = KEYS[i], b = KEYS[i + 1], u = clamp((m - a.m) / (b.m - a.m), 0, 1), e = u * u * (3 - 2 * u);
+  const v = a[k]; return typeof v === "number" ? lerp(v, b[k], e) : v.clone().lerp(b[k], e);
+}
+function footLift(m, k) { // bàn chân nhấc lên khi đang bước
+  let i = 0; while (i < KEYS.length - 2 && m > KEYS[i + 1].m) i++;
+  const a = KEYS[i][k], b = KEYS[i + 1][k], u = clamp((m - KEYS[i].m) / (KEYS[i + 1].m - KEYS[i].m), 0, 1);
+  return a.distanceTo(b) > .05 ? .14 * Math.sin(Math.PI * u) : 0;
+}
+// tay cầm vợt: tư thế chờ → kéo vợt → chạm cầu → theo đà
+function racketAt(m, chest, f, r) {
+  const rel = (o, a, b, c) => o.clone().addScaledVector(r, a).addScaledVector(UP, b).addScaledVector(f, c);
+  const K = [
+    [0.00, rel(chest, .2, .02, .3), N(.1, .85, -.5)],
+    [0.35, rel(chest, .1, .08, .3), N(-.2, .85, -.4)],
+    [0.70, rel(chest, -.18, .22, .12), N(.35, .75, .55)],
+    [0.85, CONTACT.clone().addScaledVector(RD_CONTACT, -.48), RD_CONTACT.clone()],
+    [1.10, rel(chest, .32, .12, .25), N(.55, .45, -.7)],
+  ];
+  let i = 0; while (i < K.length - 2 && m > K[i + 1][0]) i++;
+  const u = clamp((m - K[i][0]) / (K[i + 1][0] - K[i][0]), 0, 1), e = u * u * (3 - 2 * u);
+  return [K[i][1].clone().lerp(K[i + 1][1], e), K[i][2].clone().lerp(K[i + 1][2], e).normalize()];
+}
+function ik(A, T, l1, l2, pole) {
+  const d = T.clone().sub(A); let Ld = clamp(d.length(), Math.abs(l1 - l2) + 1e-3, l1 + l2 - 1e-3); const dir = d.normalize();
+  const a = (l1 * l1 + Ld * Ld - l2 * l2) / (2 * Ld), h = Math.sqrt(Math.max(0, l1 * l1 - a * a));
+  const pp = pole.clone().sub(A); pp.addScaledVector(dir, -pp.dot(dir)).normalize();
+  return [A.clone().addScaledVector(dir, a).addScaledVector(pp, h), A.clone().addScaledVector(dir, Ld)];
+}
+function pose(m) {
+  const P = interp(m, "P"), f = interp(m, "f").normalize(), lean = interp(m, "lean"), r = V(-f.z, 0, f.x);
+  const chest = P.clone().addScaledVector(UP, .47).addScaledVector(f, lean);
+  const J = { P, chest, f, r };
+  J.neck = chest.clone().addScaledVector(UP, .12); J.head = chest.clone().addScaledVector(UP, .27).addScaledVector(f, .03);
+  J.rs = chest.clone().addScaledVector(r, .19); J.ls = chest.clone().addScaledVector(r, -.19);
+  J.rh0 = P.clone().addScaledVector(r, .11); J.lh0 = P.clone().addScaledVector(r, -.11);
+  const [hand, rd] = racketAt(m, chest, f, r); J.rd = rd;
+  [J.re, J.rw] = ik(J.rs, hand, .30, .28, J.rs.clone().addScaledVector(UP, -.6).addScaledVector(f, -.25));
+  const lht = chest.clone().addScaledVector(r, -.5).addScaledVector(UP, -.22).addScaledVector(f, -.12);
+  [J.le, J.lw] = ik(J.ls, lht, .30, .28, J.ls.clone().addScaledVector(UP, -.6));
+  const LF = interp(m, "LF"), RF = interp(m, "RF"); LF.y += footLift(m, "LF"); RF.y += footLift(m, "RF");
+  const rfd = interp(m, "rfd").normalize();
+  J.la = LF.clone().setY(LF.y + .08); J.ra = RF.clone().setY(RF.y + .08);
+  [J.lk, J.la] = ik(J.lh0, J.la, .45, .44, J.lh0.clone().addScaledVector(f, .8).addScaledVector(r, -.2));
+  [J.rk, J.ra] = ik(J.rh0, J.ra, .45, .44, J.rh0.clone().addScaledVector(rfd, .8));
+  J.lt = J.la.clone().addScaledVector(f, .2).setY(Math.max(.02, J.la.y - .06)); J.rt = J.ra.clone().addScaledVector(rfd, .2).setY(Math.max(.02, J.ra.y - .06));
+  J.racketHead = J.rw.clone().addScaledVector(rd, .48);
+  return J;
+}
+
+// ---------- mô hình người hologram ----------
+const man = new THREE.Group(); scene.add(man);
+const MB = holo(CY, .88), MJ = holo("#c9fffa", .95);
+const bones = [["P", "chest", .045], ["chest", "neck", .04], ["rs", "re", .034], ["re", "rw", .028], ["ls", "le", .034], ["le", "lw", .028],
+  ["rh0", "rk", .05], ["rk", "ra", .038], ["lh0", "lk", .05], ["lk", "la", .038], ["ra", "rt", .03], ["la", "lt", .03], ["rs", "ls", .035], ["rh0", "lh0", .045]];
+const boneMesh = bones.map(([a, b, rad]) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad * .85, 1, 14), MB); man.add(m); return m; });
+const jointNames = ["rs", "ls", "re", "le", "rw", "lw", "rh0", "lh0", "rk", "lk", "ra", "la"];
+const jointMesh = jointNames.map(() => { const m = new THREE.Mesh(new THREE.SphereGeometry(.042, 14, 10), MJ); man.add(m); return m; });
+const torso = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), MB); man.add(torso);
+const pelvisM = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 12), MB); man.add(pelvisM);
+const headM = new THREE.Mesh(new THREE.SphereGeometry(.105, 20, 14), MB); man.add(headM);
+const headW = new THREE.Mesh(new THREE.SphereGeometry(.11, 12, 8), new THREE.MeshBasicMaterial({ color: "#d8fffb", wireframe: true, transparent: true, opacity: .35 })); man.add(headW);
+const racket = new THREE.Group(); man.add(racket);
+racket.add(new THREE.Mesh(new THREE.CylinderGeometry(.016, .016, .22, 8), holo("#e8fffd", 1))); racket.children[0].position.set(0, .11, 0);
+racket.add(new THREE.Mesh(new THREE.CylinderGeometry(.006, .006, .16, 6), holo("#e8fffd", 1))); racket.children[1].position.set(0, .3, 0);
+const ringG = new THREE.TorusGeometry(1, .06, 6, 40); const ring = new THREE.Mesh(ringG, holo("#ffffff", 1)); ring.scale.set(.105, .13, .1); ring.position.y = .5; racket.add(ring);
+const strings = []; for (let i = -4; i <= 4; i++) { const w = .105 * Math.sqrt(1 - (i / 5) ** 2), h = .13 * Math.sqrt(1 - (i / 5) ** 2); strings.push(V(-w, .5 + i * .026, 0), V(w, .5 + i * .026, 0), V(i * .021, .5 - h, 0), V(i * .021, .5 + h, 0)); }
+racket.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(strings), lineMat("#e8fffd", .5)));
+const footRing = [0, 1].map(() => { const m = new THREE.Mesh(new THREE.RingGeometry(.16, .19, 40), new THREE.MeshBasicMaterial({ color: "#bffcf6", transparent: true, opacity: .7, side: THREE.DoubleSide })); m.rotation.x = -Math.PI / 2; scene.add(m); return m; });
+function place(mesh, a, b) { const d = b.clone().sub(a), l = d.length(); mesh.position.copy(a).add(b).multiplyScalar(.5); mesh.quaternion.setFromUnitVectors(UP, d.normalize()); mesh.scale.set(1, l, 1); }
+function setPose(J) {
+  bones.forEach(([a, b], i) => place(boneMesh[i], J[a], J[b]));
+  jointNames.forEach((n, i) => jointMesh[i].position.copy(J[n]));
+  torso.position.copy(J.chest).addScaledVector(UP, .02); torso.scale.set(.15, .23, .09); torso.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(J.r, UP, J.f));
+  pelvisM.position.copy(J.P).addScaledVector(UP, .05); pelvisM.scale.set(.14, .09, .08); pelvisM.quaternion.copy(torso.quaternion);
+  headM.position.copy(J.head); headW.position.copy(J.head);
+  racket.position.copy(J.rw);
+  const toT = TARGET.clone().sub(CONTACT).setY(0).normalize(); let n = toT.clone().addScaledVector(J.rd, -toT.dot(J.rd)).normalize();
+  const side = V().crossVectors(J.rd, n).normalize();
+  racket.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(side, J.rd, n));
+  footRing[0].position.set(J.lt.x * .5 + J.la.x * .5, .01, J.lt.z * .5 + J.la.z * .5); footRing[1].position.set(J.rt.x * .5 + J.ra.x * .5, .01, J.rt.z * .5 + J.ra.z * .5);
+}
+
+// ---------- cầu: đường bay đến và mô phỏng đường bay đi ----------
+const shuttle = new THREE.Group(); scene.add(shuttle);
+shuttle.add(new THREE.Mesh(new THREE.SphereGeometry(.035, 12, 8), holo("#ffd6b0", 1)));
+const skirt = new THREE.Mesh(new THREE.ConeGeometry(.055, .09, 14, 1, true), new THREE.MeshStandardMaterial({ color: "#ffffff", emissive: "#ffffff", emissiveIntensity: .4, transparent: true, opacity: .85, side: THREE.DoubleSide }));
+skirt.position.y = .06; skirt.rotation.x = Math.PI; shuttle.add(skirt);
+const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d"); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, "rgba(255,170,90,.95)"); gr.addColorStop(1, "rgba(255,120,40,0)"); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })(), transparent: true, depthWrite: false }));
+glow.scale.set(.28, .28, 1); shuttle.add(glow);
+const INC0 = V(-.9, 2.3, -5.6);
+const incoming = new THREE.QuadraticBezierCurve3(INC0, V(-1.7, 3.1, -1.6), CONTACT);
+// mô phỏng: v0 = 46 km/h, góc nâng 9°, lực cản bậc hai
+const V0 = 46 / 3.6, TH = 9 * Math.PI / 180, g = 9.81, kd = g / (6.8 * 6.8);
+const hdir = TARGET.clone().sub(CONTACT).setY(0).normalize();
+const FL = []; { let p = CONTACT.clone(), v = hdir.clone().multiplyScalar(V0 * Math.cos(TH)).setY(V0 * Math.sin(TH)), t = 0; const dt = 1 / 600;
+  while (p.y > 0 && t < 3) { FL.push({ t, p: p.clone(), v: v.length() }); const s = v.length(); const a = v.clone().multiplyScalar(-kd * s); a.y -= g; p.addScaledVector(v, dt); v.addScaledVector(a, dt); t += dt; }
+  FL.push({ t, p: p.clone().setY(0), v: v.length() }); }
+const FT = FL[FL.length - 1].t, LAND = FL[FL.length - 1].p;
+const APEX = FL.reduce((a, b) => b.p.y > a.p.y ? b : a);
+const NETX = FL.find(q => q.p.z <= 0);
+const flightAt = tt => { const i = clamp(Math.floor(tt / FT * (FL.length - 1)), 0, FL.length - 1); return FL[i]; };
+const trail = new THREE.Line(new THREE.BufferGeometry().setFromPoints(FL.map(q => q.p)), new THREE.LineDashedMaterial({ color: OR, dashSize: .12, gapSize: .07, transparent: true, opacity: .95 }));
+trail.computeLineDistances(); scene.add(trail);
+const incTrail = new THREE.Line(new THREE.BufferGeometry().setFromPoints(incoming.getPoints(80)), lineMat("#ffffff", .55)); scene.add(incTrail);
+const landRing = new THREE.Mesh(new THREE.RingGeometry(.2, .26, 48), new THREE.MeshBasicMaterial({ color: OR, transparent: true, opacity: .9, side: THREE.DoubleSide })); landRing.rotation.x = -Math.PI / 2; landRing.position.copy(LAND).setY(.012); scene.add(landRing);
+// vệt đầu vợt (quỹ đạo vung)
+const swingPts = []; for (let i = 0; i <= 60; i++) swingPts.push(pose(.6 + .5 * i / 60).racketHead);
+const swingTrail = new THREE.Line(new THREE.BufferGeometry().setFromPoints(swingPts), lineMat(OR, .95)); scene.add(swingTrail);
+// dấu chân theo các mốc
+const steps = [KEYS[0].RF, KEYS[1].LF, KEYS[2].RF];
+const stepMarks = steps.map((p, i) => { const m = new THREE.Mesh(new THREE.RingGeometry(.1, .13, 32), new THREE.MeshBasicMaterial({ color: i ? OR : "#bffcf6", transparent: true, opacity: .85, side: THREE.DoubleSide })); m.rotation.x = -Math.PI / 2; m.position.copy(p).setY(.011); scene.add(m); return m; });
+const pathPts = []; for (let i = 0; i <= 40; i++) pathPts.push(interp(.85 * i / 40, "P").setY(.012));
+const pathLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pathPts), lineMat("#bffcf6", .8)); scene.add(pathLine);
+let MOVE = 0; for (let i = 1; i < pathPts.length; i++) MOVE += pathPts[i].distanceTo(pathPts[i - 1]);
+
+// ---------- số đo (tính từ mô hình) ----------
+const JC = pose(.85);
+const ELBOW = THREE.MathUtils.radToDeg(JC.rs.clone().sub(JC.re).angleTo(JC.rw.clone().sub(JC.re)));
+const LAT = Math.hypot(CONTACT.x - JC.P.x, CONTACT.z - JC.P.z);
+const inDir = CONTACT.clone().sub(incoming.getPoint(.97)).setY(0).normalize();
+const TURN = THREE.MathUtils.radToDeg(inDir.angleTo(hdir));
+window.METRICS = { MOVE, ELBOW, LAT, TURN, V0: V0 * 3.6, APEX: APEX.p.y, CLEAR: (NETX.p.y - 1.524) * 100, VNET: NETX.v * 3.6, FT, LANDZ: -LAND.z, LANDX: LAND.x, VEND: FL[FL.length - 1].v * 3.6 };
+const fmt = (v, d = 2) => v.toFixed(d).replace(".", ",");
+
+// ---------- máy quay theo nhịp ----------
+const LOOK_C = V(-1.6, 1.05, 2.5);
+function orbitCam(target, az, el, dist) { const a = az * Math.PI / 180, e = el * Math.PI / 180; return [target.clone().add(V(Math.sin(a) * Math.cos(e) * dist, Math.sin(e) * dist, Math.cos(a) * Math.cos(e) * dist)), target]; }
+const SH = [ // nhịp: [mục tiêu, góc phương vị đầu→cuối, góc ngẩng, khoảng cách]
+  [V(-.2, .9, 2.4), [15, 0], [14, 12], [8.5, 7.2]],          // 0 mở đầu: sau lưng người chơi nhìn ra lưới
+  [V(0, .85, 4.1), [40, 25], [12, 12], [5.6, 5.2]],           // 1 tư thế
+  [V(-.8, .8, 3.3), [70, 95], [24, 20], [6.6, 6.2]],          // 2 di chuyển
+  [LOOK_C, [-30, 6], [8, 10], [5.0, 4.8]],                    // 3 độ cao
+  [LOOK_C, [40, 105], [26, 30], [5.2, 5.4]],                  // 4 khoảng cách
+  [V(-1.8, 1.2, 2.3), [150, 200], [12, 16], [4.6, 4.6]],      // 5 vung vợt
+  [V(-1.6, 1.0, 1.0), [250, 320], [52, 58], [6.2, 6.4]],      // 6 hướng cầu
+  [V(-1.4, 1.4, 1.2), [-60, -35], [12, 14], [5.4, 6.0]],      // 7 tốc độ
+  [V(-.6, 1.3, .3), [-80, -70], [8, 9], [6.6, 6.6]],          // 8 đường bay
+  [V(-.1, 1.5, 0), [-95, -85], [4, 6], [3.2, 3.0]],           // 9 qua lưới
+  [V(1.0, .4, -1.4), [-140, -120], [32, 36], [4.6, 4.2]],     // 10 điểm rơi
+  [V(0, 0, .4), [0, 8], [74, 78], [18, 18]],              // 11 toàn cảnh
+  [V(-1.6, 1.1, 2.4), [20, 70], [10, 12], [5.6, 5.2]],        // 12 kết
+];
+function cam(t) {
+  const i = beatOf(t), [a, b] = B[i], u = smoothstep(a, b, t), s = SH[i];
+  return [...orbitCam(s[0], lerp(s[1][0], s[1][1], u), lerp(s[2][0], s[2][1], u), lerp(s[3][0], s[3][1], u)), lerp(s[1][0], s[1][1], u)];
+}
+// thời gian chuyển động và thời gian bay theo nhịp
+function motion(t) {
+  const i = beatOf(t), [a, b] = B[i], u = clamp((t - a) / (b - a), 0, 1);
+  if (i <= 1) return 0;
+  if (i === 2) return .7 * smoothstep(.05, .95, u);
+  if (i === 3) return lerp(.7, .85, smoothstep(0, .12, u));
+  if (i === 5) return .6 + .5 * smoothstep(.05, .9, u);
+  if (i === 7) return lerp(.85, 1.1, smoothstep(0, .5, u));
+  if (i >= 8) return 1.1;
+  return .85;
+}
+const F0 = B[7][0], F1 = B[10][0] + 1.2; // bay chậm từ nhịp 7 tới đầu nhịp 10
+const flightT = t => t < F0 ? -1 : FT * clamp((t - F0) / (F1 - F0), 0, 1);
+const incT = t => clamp((t - B[1][0]) / (B[3][0] + .3 - B[1][0]), 0, 1);
+
+// ---------- chữ 2D ----------
+function project(st, v) { const p = v.clone().project(camera); return { x: (p.x + 1) * st.W / 2, y: (1 - p.y) * st.H / 2, z: p.z }; }
+function tag(st, text, v, dx, dy, col = "#ffffff", size = 34, alpha = 1) {
+  const p = project(st, v); if (p.z > 1) return; const c = st.ctx, s = st.safe;
+  c.save(); c.font = `800 ${size}px ${face}`; const w = c.measureText(text).width + size * .6; c.restore();
+  const x = clamp(p.x + dx, s.left + w / 2, s.right - w / 2), y = clamp(p.y + dy, s.top + 330, s.bottom - 330);
+  c.save(); c.globalAlpha = alpha; c.strokeStyle = col; c.lineWidth = 2; c.setLineDash([6, 5]); c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(x, y); c.stroke(); c.setLineDash([]);
+  c.fillStyle = "rgba(3,22,25,.82)"; c.fillRect(x - w / 2, y - size * .95, w, size * 1.35); c.fillStyle = col; c.fillRect(x - w / 2, y + size * .4 - 4, w, 4);
+  c.beginPath(); c.arc(p.x, p.y, 7, 0, TAU); c.fill(); c.restore();
+  st.drawText(text, x, y, { size, weight: 800, family: face, color: col, align: "center", alpha, role: "label" });
+}
+const TITLES = [
+  ["TRÁI TAY CHÉO SÂN", "Cầu chuyển tiếp · phân tích 3D"], ["Tư thế ban đầu", "Đứng giữa sân, trọng tâm thấp"],
+  ["Di chuyển & lấy đà", "Đường đi của trọng tâm và các bước chân"], ["Độ cao chạm cầu", "Chiếu điểm chạm thẳng xuống sàn"],
+  ["Khoảng cách thân – cầu", "Lấy tâm hông làm gốc, đo theo phương ngang"], ["Đường vung vợt", "Vai, khuỷu, cổ tay và đầu vợt"],
+  ["Hướng cầu", "Cầu đến và cầu đi, nhìn từ trên xuống"], ["Tốc độ rời vợt", "Mô phỏng có lực cản không khí"],
+  ["Đường bay", "Quay chậm"], ["Qua lưới", "Khoảng hở so với mép lưới 1,524 m"], ["Điểm rơi", "Thời gian bay từ lúc chạm vợt"],
+  ["Toàn cảnh", "Xanh: di chuyển · Cam: đường cầu"], ["BẠN MUỐN XEM CÚ NÀO?", "Bình luận bên dưới nhé"],
+];
+function hud(st, t, az) {
+  const { W, safe, ctx: c } = st, i = beatOf(t), a = smoothstep(B[i][0], B[i][0] + .25, t);
+  st.drawText("— TRÁI TAY CHÉO SÂN", safe.left, safe.top + 40, { size: 28, weight: 800, family: face, color: OR, role: "eyebrow" });
+  const big = i === 0 || i === 12;
+  st.drawText(TITLES[i][0], safe.left, safe.top + (big ? 130 : 118), { size: big ? 70 : 64, weight: 900, family: face, color: big ? "#ffd34d" : "#ffffff", alpha: a, role: "title", maxWidth: safe.w - 170 });
+  st.drawText(TITLES[i][1], safe.left, safe.top + (big ? 185 : 170), { size: 30, weight: 700, family: face, color: "#9fe9e2", alpha: a, role: "sub", maxWidth: safe.w - 170 });
+  // la bàn góc máy
+  const cx = safe.right - 62, cy = safe.top + 70; c.save(); c.strokeStyle = "#5ff3e6aa"; c.lineWidth = 3; c.beginPath(); c.arc(cx, cy, 50, 0, TAU); c.stroke();
+  const ang = ((az % 360) + 360) % 360; c.strokeStyle = OR; c.lineWidth = 5; c.beginPath(); c.arc(cx, cy, 50, -Math.PI / 2, -Math.PI / 2 + ang * Math.PI / 180); c.stroke(); c.restore();
+  st.drawText(String(Math.round(ang)).padStart(3, "0") + "°", cx, cy + 11, { size: 28, weight: 800, family: mono, color: "#ffffff", align: "center", role: "compass" });
+}
+function stats(st, cells) {
+  const { W, safe, ctx: c } = st, y = safe.bottom - 70, w = safe.w / 3;
+  c.save(); c.strokeStyle = "#5ff3e655"; c.lineWidth = 2; c.beginPath(); c.moveTo(safe.left, y - 72); c.lineTo(safe.right, y - 72); c.stroke(); c.restore();
+  cells.forEach(([lab, val], k) => {
+    const x = safe.left + w * (k + .5);
+    st.drawText(lab, x, y - 34, { size: 24, weight: 700, family: face, color: "#8fd8d1", align: "center", role: "stat-label" });
+    st.drawText(val, x, y + 18, { size: 44, weight: 800, family: mono, color: "#ffffff", align: "center", role: "stat" });
+  });
+}
+// phụ đề theo từng chữ
+const CAPS = [];
+for (const ln of L) {
+  const w = ln.text.split(" "), wt = w.map(x => x.length + 2), tot = wt.reduce((p, q) => p + q, 0); let acc = 0, cur = []; const ch = [];
+  w.forEach((x, i) => { cur.push([x, ln.start + (ln.end - ln.start) * acc / tot]); acc += wt[i]; if (cur.length >= 5 || /[,.?]$/.test(x)) { ch.push(cur); cur = []; } });
+  if (cur.length) ch.push(cur);
+  ch.forEach((q, i) => CAPS.push({ a: q[0][1] - .05, b: i + 1 < ch.length ? ch[i + 1][0][1] - .05 : ln.end + .3, q }));
+}
+function captions(st, t) {
+  const cue = CAPS.find(q => t >= q.a && t < q.b); if (!cue) return; const c = st.ctx, size = 50;
+  c.save(); c.font = `800 ${size}px ${face}`; const ws = cue.q.map(([w]) => c.measureText(w + " ").width); c.restore();
+  let x = st.W / 2 - ws.reduce((p, q) => p + q, 0) / 2; const y = st.safe.bottom - 215;
+  cue.q.forEach(([w, wa], i) => { const on = t >= wa;
+    st.drawText(w, x, y, { size, weight: 800, family: face, color: on ? (/\d|độ|mét|km|xăng|giây|chéo/.test(w) ? "#ffd34d" : "#ffffff") : "rgba(255,255,255,.55)", strokeColor: "#031618", strokeWidth: 8, role: "caption" });
+    x += ws[i]; });
+}
+
+stage.start((t, st) => {
+  const i = beatOf(t), m = motion(t), J = pose(m); setPose(J);
+  // cầu
+  const ft = flightT(t);
+  if (ft >= 0) { const q = flightAt(ft); shuttle.position.copy(q.p); const nx = flightAt(Math.min(FT, ft + .01)).p.clone().sub(q.p); if (nx.lengthSq() > 1e-8) shuttle.quaternion.setFromUnitVectors(V(0, -1, 0), nx.normalize()); }
+  else { const u = incT(t); shuttle.position.copy(incoming.getPoint(u)); const nx = incoming.getTangent(Math.min(.999, u)); shuttle.quaternion.setFromUnitVectors(V(0, -1, 0), nx); }
+  shuttle.visible = !(i === 11 || i === 12) || ft >= 0;
+  const fu = ft < 0 ? 0 : ft / FT;
+  trail.geometry.setDrawRange(0, i >= 11 ? FL.length : Math.floor(fu * FL.length)); trail.visible = ft >= 0;
+  incTrail.visible = i === 0 || i === 1 || i === 2 || i === 3 || i === 6;
+  landRing.visible = i >= 10; landRing.scale.setScalar(1 + .25 * Math.sin(t * 6));
+  swingTrail.visible = i === 5; swingTrail.geometry.setDrawRange(0, Math.floor(clamp((m - .6) / .5, 0, 1) * 61));
+  stepMarks.forEach((s, k) => s.visible = i === 2 || i === 11); pathLine.visible = i === 2 || i === 11;
+  const [p, look, az] = cam(t); camera.position.copy(p); camera.lookAt(look);
+  // vẽ 3D
+  if (canvas3.width !== st.W) { renderer.setSize(st.W, st.H, false); camera.aspect = st.W / st.H; camera.updateProjectionMatrix(); }
+  const c = st.ctx, gr = c.createLinearGradient(0, 0, 0, st.H); gr.addColorStop(0, "#04181b"); gr.addColorStop(1, "#0a3a3f"); c.fillStyle = gr; c.fillRect(0, 0, st.W, st.H);
+  renderer.setClearColor(0x000000, 0); renderer.render(scene, camera); c.drawImage(canvas3, 0, 0, st.W, st.H);
+  const vg = c.createLinearGradient(0, st.H * .62, 0, st.H); vg.addColorStop(0, "#03161800"); vg.addColorStop(1, "#031618ee"); c.fillStyle = vg; c.fillRect(0, st.H * .62, st.W, st.H * .38);
+  const tg = c.createLinearGradient(0, 0, 0, 420); tg.addColorStop(0, "#031618dd"); tg.addColorStop(1, "#03161800"); c.fillStyle = tg; c.fillRect(0, 0, st.W, 420);
+  hud(st, t, az);
+  // nhãn theo nhịp
+  if (i === 1) stats(st, [["Di chuyển", "0,00 m"], ["Số bước", "00"], ["Tốc độ", "0,0 m/s"]]);
+  if (i === 2) { const u = clamp(m / .7, 0, 1); stats(st, [["Di chuyển", fmt(MOVE * u) + " m"], ["Số bước", String(m > .62 ? 2 : m > .3 ? 1 : 0).padStart(2, "0")], ["Tốc độ", fmt(MOVE / ((B[2][1] - B[2][0]) * .9) * Math.sin(Math.PI * u) * 1.2, 1) + " m/s"]]);
+    tag(st, "BƯỚC 1", KEYS[1].LF, -120, 90, OR, 30); tag(st, "BƯỚC 2", KEYS[2].RF, 130, 110, OR, 30); }
+  if (i === 3) { const fl = CONTACT.clone().setY(0); seg3(st, CONTACT, fl); tag(st, "CHẠM CẦU", CONTACT, 150, -90, OR); tag(st, fmt(CONTACT.y) + " m", CONTACT.clone().setY(.83), -190, 0, "#ffd34d", 40); }
+  if (i === 4) { const a0 = JC.P.clone().setY(.02), b0 = CONTACT.clone().setY(.02); seg3(st, a0, b0, "#ffd34d"); seg3(st, CONTACT, b0); tag(st, "NGANG " + fmt(LAT) + " m", a0.clone().lerp(b0, .5), -60, 260, "#ffd34d", 38); tag(st, "TÂM HÔNG", a0, 210, -170, "#bffcf6", 28); }
+  if (i === 5) { tag(st, "VAI", J.rs, 140, -60, "#bffcf6", 28); tag(st, "KHUỶU " + Math.round(ELBOW) + "°", J.re, 170, 70, "#ffd34d", 32); tag(st, "ĐẦU VỢT", J.racketHead, -150, -90, OR, 28); }
+  if (i === 6) { tag(st, "CẦU ĐẾN", incoming.getPoint(.5), -170, 40, "#ffffff", 30); const out = CONTACT.clone().addScaledVector(hdir, 2.2).setY(1.7); seg3(st, CONTACT, out, OR); tag(st, "CẦU ĐI", out, 150, 60, OR, 30); tag(st, "ĐỔI HƯỚNG " + Math.round(TURN) + "°", CONTACT, -40, 170, "#ffd34d", 36); }
+  if (i >= 7 && i <= 10) { const q = flightAt(Math.max(0, ft)); stats(st, [["Tốc độ cầu", Math.round(q.v * 3.6) + " km/h"], ["Độ cao", fmt(q.p.y) + " m"], ["Thời gian bay", fmt(Math.max(0, ft)) + " s"]]);
+    st.drawText("QUAY CHẬM", st.safe.right, st.safe.top + 180, { size: 26, weight: 800, family: mono, color: OR, align: "right", role: "badge" }); }
+  if (i === 7) tag(st, "RỜI VỢT " + Math.round(V0 * 3.6) + " km/h", CONTACT, 120, -120, OR, 34);
+  if (i === 8 && ft >= APEX.t) tag(st, "CAO NHẤT " + fmt(APEX.p.y) + " m", APEX.p, 30, -110, "#ffd34d", 34);
+  if (i === 9 && ft >= NETX.t) tag(st, "CAO HƠN LƯỚI " + Math.round((NETX.p.y - 1.524) * 100) + " cm", NETX.p, 120, -110, "#ffd34d", 34);
+  if (i === 10 && ft >= FT - 1e-3) tag(st, "ĐIỂM RƠI · " + fmt(FT) + " s", LAND, -60, -130, OR, 34);
+  if (i === 11) { tag(st, "ĐIỂM RƠI", LAND, 90, -90, OR, 30); tag(st, "CÁCH LƯỚI " + fmt(-LAND.z, 1) + " m", V(LAND.x, 0, LAND.z / 2), 160, 60, "#ffd34d", 30); tag(st, "NGƯỜI ĐÁNH", JC.P.clone().setY(0), -60, 140, "#bffcf6", 30); }
+  if (i === 12) { const cs = ["ĐẬP CẦU", "BỎ NHỎ", "PHÔNG CẦU"]; cs.forEach((s, k) => { const a = smoothstep(B[12][0] + .4 + k * .25, B[12][0] + .6 + k * .25, t); if (a > 0) plate(st, s, st.W / 2, st.safe.top + 300 + k * 100, a); }); }
+  captions(st, t);
+});
+function seg3(st, a, b, col = "#ffffff") { const p = project(st, a), q = project(st, b), c = st.ctx; c.save(); c.strokeStyle = col; c.lineWidth = 3; c.setLineDash([10, 7]); c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(q.x, q.y); c.stroke(); c.restore(); }
+function plate(st, text, x, y, a) { const c = st.ctx, size = 46; c.save(); c.font = `900 ${size}px ${face}`; const w = c.measureText(text).width + 70; c.globalAlpha = a;
+  c.fillStyle = "rgba(3,22,25,.85)"; c.strokeStyle = CY; c.lineWidth = 3; c.beginPath(); c.roundRect(x - w / 2, y - 52, w, 76, 38); c.fill(); c.stroke(); c.restore();
+  st.drawText(text, x, y, { size, weight: 900, family: face, color: "#ffffff", align: "center", alpha: a, role: "cta" }); }
+</script>
+</body>
+</html>
